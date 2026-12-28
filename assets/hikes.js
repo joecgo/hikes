@@ -24,8 +24,8 @@ for (const flight of document.querySelectorAll('.flight')) {
     return b;
   };
 
-  const show = () => {
-    const live = video.currentTime > 0.05, part = live ? partAt(video.currentTime) : 0;
+  const show = (t) => {
+    const live = t > 0.05, part = live ? partAt(t) : 0;
     const i = part * (profile.length - 1), a = Math.floor(i), b = Math.min(a + 1, profile.length - 1), f = i - a;
     const mix = (p, q) => p + (q - p) * f;
     const h = mix(profile[a][1], profile[b][1]), x = mix(route[a][0], route[b][0]), y = mix(route[a][1], route[b][1]);
@@ -38,8 +38,27 @@ for (const flight of document.querySelectorAll('.flight')) {
     here.setAttribute('cx', x); here.setAttribute('cy', y);
     done.setAttribute('points', live ? route.slice(0, a + 1).concat([[x, y]]).join(' ') : '');
   };
-  const tick = () => { show(); if (!video.paused && !video.ended) requestAnimationFrame(tick); };
-  for (const e of ['play', 'seeking', 'seeked', 'timeupdate', 'loadedmetadata']) video.addEventListener(e, e === 'play' ? tick : show);
+  const now = () => show(video.currentTime);
+  if (video.requestVideoFrameCallback) {
+    // Follow the frame on screen: on a slow phone the picture can lag behind the video's clock.
+    let last = 0;
+    const frame = (at, { mediaTime }) => { last = at; show(mediaTime); video.requestVideoFrameCallback(frame); };
+    video.requestVideoFrameCallback(frame);
+    video.addEventListener('timeupdate', () => { if (performance.now() - last > 1000) now(); }); // no frames are drawn while the video is out of view
+  } else {
+    const tick = () => { now(); if (!video.paused && !video.ended) requestAnimationFrame(tick); };
+    video.addEventListener('play', tick);
+    for (const e of ['seeked', 'timeupdate']) video.addEventListener(e, now);
+  }
+  for (const e of ['seeking', 'loadedmetadata']) video.addEventListener(e, now);
+
+  // A saved page can ask for a video that has since been replaced: fetch the current page, once per video.
+  video.addEventListener('error', () => {
+    try {
+      const key = 'refreshed ' + video.getAttribute('src');
+      if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, '1'); location.reload(); }
+    } catch { /* no storage: leave the page as it is */ }
+  });
 
   const reach = () => { // a stop past the end of the video can't be jumped to
     if (isFinite(video.duration)) for (const s of stops) s.disabled = timeAt(+s.dataset.part) > video.duration;
@@ -53,5 +72,5 @@ for (const flight of document.querySelectorAll('.flight')) {
   plot.addEventListener('pointerdown', (e) => { plot.setPointerCapture(e.pointerId); drag(e); });
   plot.addEventListener('pointermove', (e) => { if (plot.hasPointerCapture(e.pointerId)) drag(e); });
   for (const s of stops) s.addEventListener('click', () => { jump(+s.dataset.part); video.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
-  reach(); show();
+  reach(); now();
 }

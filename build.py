@@ -7,9 +7,10 @@ here = os.path.dirname(os.path.abspath(__file__)); out = sys.argv[1]; preview = 
 def read(p): return open(os.path.join(here, p), encoding='utf-8').read()
 e = lambda s: html.escape(str(s))
 def rich(s): return re.sub(r'\[([^\]]+)\]\((https://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', e(s))   # [words](address) becomes a link
-def mark(*paths):
-    """changes when a file does, so a browser fetches the new one"""
-    return '?v=' + hashlib.sha256(b''.join(open(os.path.join(here, p), 'rb').read() for p in paths)).hexdigest()[:8]
+def named(p):
+    """the file's name with a mark that changes when the file does, so a saved page can never pick up a newer video or script"""
+    stem, dot = os.path.splitext(os.path.basename(p))
+    return f"{stem}-{hashlib.sha256(open(os.path.join(here, p), 'rb').read()).hexdigest()[:8]}{dot}"
 site = json.loads(read('site.json')); HOME = 'https://joecgo.com/'
 FONTS = [('Bai Jamjuree', '500', 'bai-jamjuree-500'), ('Bai Jamjuree', '600', 'bai-jamjuree-600'), ('Nunito Sans', '200 1000', 'nunito-sans'), ('JetBrains Mono', '100 800', 'jetbrains-mono')]
 
@@ -17,8 +18,8 @@ def fonts(url): return ''.join(f'@font-face{{font-family:"{f}";font-weight:{w};f
 def ext(url, text, cls=''): return f'<a{cls} href="{e(url)}" target="_blank" rel="noopener">{e(text)} ↗</a>'
 
 def page(title, description, body, up, image=None, address=''):
-    style = f'<style>\n{fonts(lambda n: "data:font/woff2;base64," + base64.b64encode(open(f"{here}/assets/fonts/{n}.woff2", "rb").read()).decode())}{read("assets/hikes.css")}</style>' if preview else f'<link rel="stylesheet" href="{up}assets/hikes.css{mark("assets/hikes.css")}">'
-    script = f'<script>\n{read("assets/hikes.js")}{ROUTER}</script>' if preview else f'<script src="{up}assets/hikes.js{mark("assets/hikes.js")}" defer></script>'
+    style = f'<style>\n{fonts(lambda n: "data:font/woff2;base64," + base64.b64encode(open(f"{here}/assets/fonts/{n}.woff2", "rb").read()).decode())}{read("assets/hikes.css")}</style>' if preview else f'<link rel="stylesheet" href="{up}assets/{named("assets/hikes.css")}">'
+    script = f'<script>\n{read("assets/hikes.js")}{ROUTER}</script>' if preview else f'<script src="{up}assets/{named("assets/hikes.js")}" defer></script>'
     social = '' if preview else f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(description)}">\n<meta property="og:type" content="website">\n<meta property="og:url" content="{HOME}hikes/{address}">\n' + (f'<meta property="og:image" content="{HOME}hikes/{image}">\n' if image else '')
     search = '<meta name="claude:search" content="Website for hikers: a list of trail videos and a page for one trail. Playing the video moves a dot along an elevation profile and a contour map. Dark, square-cornered style. Also: trail guide, hiking map, drone-style trail video.">\n' if preview else ''
     return f'''<!doctype html>
@@ -39,13 +40,14 @@ def page(title, description, body, up, image=None, address=''):
 
 def card(name, t):
     link = f'#{name}' if preview else f'{name}/'
-    return f'''<li class="card"><img src="{name}/card.jpg{mark(f"trails/{name}/card.jpg")}" width="1280" height="600" alt="{e(t['name'])} drawn in yellow on the hillside, seen from the air."><div>
+    return f'''<li class="card"><img src="{name}/{named(f"trails/{name}/card.jpg")}" width="1280" height="600" alt="{e(t['name'])} drawn in yellow on the hillside, seen from the air."><div>
   <h2><a href="{link}">{e(t['name'])}</a></h2><p class="small">{e(t['place'])}</p><p>{e(t['summary'])}</p><p class="stats">{''.join(f'<span>{e(s)}</span>' for s in t['card'])}</p></div></li>'''
 
 def index(trails):
     return f'''<main class="wrap" id="view-hikes">
 <div class="title"><h1>{e(site['title'])}</h1></div>
 <ul class="cards">{''.join(card(n, t) for n, t in trails)}</ul>
+{''.join(f'<div class="credits"><p>{rich(t["summary_credit"])}</p></div>' for _, t in trails if t.get('summary_credit'))}
 </main>'''
 
 def trail(name, t, base):
@@ -69,7 +71,7 @@ def trail(name, t, base):
 
 <figure class="flight" id="flight-{name}">
   <script type="application/json">{data}</script>
-  <video src="{base}{v['file']}{mark(files + v['file'])}" poster="{base}{v['poster']}{mark(files + v['poster'])}" width="1280" height="720" controls playsinline preload="metadata" aria-label="Video of the {e(t['name'])}, from the start to the {e(t['destination'].lower())}. A yellow line follows the trail."></video>
+  <video src="{base}{named(files + v['file'])}" poster="{base}{named(files + v['poster'])}" width="1280" height="720" controls playsinline preload="metadata" aria-label="Video of the {e(t['name'])}, from the start to the {e(t['destination'].lower())}. A yellow line follows the trail."></video>
   <p class="readout"><span><b class="miles">0.00</b> mi</span><span><b class="feet">{g['start_ft']:,}</b> ft</span></p>
   <div class="climb"><p class="label">The climb</p>
     <div class="plot" data-range="{low} {high}"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Height along the trail, from {g['start_ft']:,} feet at the start to {g['end_ft']:,} feet at the {e(t['destination'].lower())}.">
@@ -119,14 +121,15 @@ def write(p, s):
 def media(n, t):
     os.makedirs(f'{out}/{n}', exist_ok=True)
     for f in sorted({t['video']['file'], t['video']['poster'], 'card.jpg'}):
-        if os.path.exists(f'{here}/trails/{n}/{f}'): shutil.copyfile(f'{here}/trails/{n}/{f}', f'{out}/{n}/{f}')
+        if os.path.exists(f'{here}/trails/{n}/{f}'): shutil.copyfile(f'{here}/trails/{n}/{f}', f'{out}/{n}/{named(f"trails/{n}/{f}")}')
         else: print('missing:', f'trails/{n}/{f}')
 for n, t in trails: media(n, t)
 if preview: write('index.html', page('Hikes', site['description'], index(trails) + ''.join(trail(n, t, n + '/') for n, t in trails), ''))
 else:
-    write('index.html', page('Hikes', site['description'], index(trails), '', f'{trails[0][0]}/card.jpg' + mark(f'trails/{trails[0][0]}/card.jpg')))
-    for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, ''), '../', f'{n}/{t["video"]["poster"]}' + mark(f'trails/{n}/{t["video"]["poster"]}'), f'{n}/'))
+    write('index.html', page('Hikes', site['description'], index(trails), '', f'{trails[0][0]}/' + named(f'trails/{trails[0][0]}/card.jpg')))
+    for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, ''), '../', f'{n}/' + named(f'trails/{n}/{t["video"]["poster"]}'), f'{n}/'))
     os.makedirs(f'{out}/assets/fonts', exist_ok=True)
-    write('assets/hikes.css', fonts(lambda n: f'fonts/{n}.woff2') + read('assets/hikes.css')); write('assets/hikes.js', read('assets/hikes.js'))
+    write('assets/' + named('assets/hikes.css'), fonts(lambda n: f'fonts/{n}.woff2') + read('assets/hikes.css')); write('assets/' + named('assets/hikes.js'), read('assets/hikes.js'))
+    write('assets/hikes.js', read('assets/refresh.js'))   # the script's old address, which pages saved before the marked names still ask for
     for *_, n in FONTS: shutil.copyfile(f'{here}/assets/fonts/{n}.woff2', f'{out}/assets/fonts/{n}.woff2')
 print('built', out, [n for n, _ in trails])

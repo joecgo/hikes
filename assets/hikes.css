@@ -100,6 +100,8 @@ a:hover { text-decoration-thickness: 2px; }
 .stops button:disabled b { text-decoration: none; }
 .credits { margin-top: clamp(40px, 6vw, 64px); padding-bottom: 36px; display: grid; gap: 6px; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); }
 .credits a { color: inherit; }
+.cards + .credits { margin-top: 14px; }
+.cards + .credits a { display: inline-block; padding: 12px 0; }
 .links { display: grid; gap: 14px; }
 .links .small { display: block; }
 
