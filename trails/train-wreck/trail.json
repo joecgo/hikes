@@ -11,7 +11,7 @@
   ],
   "card": [
     "1.6 mi round trip",
-    "260 ft climb"
+    "240 ft climb"
   ],
   "facts": [
     [
@@ -158,7 +158,19 @@
         54,
         "middle"
       ]
-    }
+    },
+    "bridges": [
+      [
+        [
+          -123.0542767,
+          50.0812897
+        ],
+        [
+          -123.0548544,
+          50.0812442
+        ]
+      ]
+    ]
   },
   "sources": [
     [
@@ -189,7 +201,7 @@
   ],
   "credits": [
     "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
-    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy).",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
     "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
     "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
     "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"

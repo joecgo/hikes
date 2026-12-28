@@ -53,6 +53,9 @@ d = np.r_[0, np.hypot(*np.diff(m, axis=0).T).cumsum()]
 q = np.linspace(0, d[-1], int(d[-1] / 3) + 1)
 p = np.c_[np.interp(q, d, m[:, 0]), np.interp(q, d, m[:, 1])]
 z = gaussian_filter1d(map_coordinates(dem, [p[:, 1] / height * h - .5, p[:, 0] / width * w - .5], order=1, mode='nearest'), 5, mode='nearest')
+for ends in trail['map'].get('bridges', []):   # a bridge runs straight from bank to bank, where the ground models follow the river bed
+    i, j = sorted(int(np.hypot(*(p - [(x - W) * kx, (N - y) * ky]).T).argmin()) for x, y in ends)
+    i, j = max(i - 1, 0), min(j + 1, len(z) - 1); z[i:j + 1] = np.linspace(z[i], z[j], j - i + 1)
 s = np.r_[0, np.sqrt(np.diff(q) ** 2 + np.diff(z) ** 2).cumsum()]   # distance over the ground
 n = 260; u = np.linspace(0, s[-1], n)
 profile = [[round(x / MI, 4), round(y * FT)] for x, y in zip(u, np.interp(u, s, z))]

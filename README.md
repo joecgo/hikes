@@ -13,6 +13,7 @@ build.py needs only Python, so the website's own build can run it.
 2. Copy Chanterelle's `trail.json` and change the facts, links and sources. `line_starts` and `line_runs` are the second the line starts and how long it draws, from the video's settings (`t0` and `T`), and `line_eases` is how long it takes to speed up and slow down. Check them against the distance shown in the video.
 3. Run `python3 prepare.py <name> overture.json` once. It draws the climb and the map from USGS heights and an Overture Maps extract of the paths, roads and water nearby.
    For a trail in southern British Columbia, add `"heights": "canada"` to `map`: the heights then come from Natural Resources Canada (`pip install rasterio`). Another part of Canada needs another tile of the 1 m mosaic, named in prepare.py.
+   `bridges` in `map` lists the two ends of each bridge, [longitude, latitude], so the climb crosses at the deck and not at the river bed.
    `labels` and `pins` in `map` place the words on the map. A pin is its offset from the point and its anchor.
 4. Add the name to its section in `site.json`. The sections are the headings on the list of hikes.
 
