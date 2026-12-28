@@ -31,21 +31,54 @@ a:hover { text-decoration-thickness: 2px; }
 .back a:hover { color: var(--ink); }
 
 /* The list of trails */
+/* The map at the top of a section: the middle square on a phone, the whole width on a wide screen */
+.jump { display: flex; flex-wrap: wrap; gap: 10px; }
+.jump a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; font-family: var(--mono); font-size: 0.875rem; font-weight: 600; color: var(--ink); border: 1px solid var(--ink-2); text-decoration: none; }
+.jump a:hover { border-color: var(--signal-ink); color: var(--signal-ink); }
+.area, .pair > div { scroll-margin-top: 16px; }
+.where { margin-bottom: 28px; }
+.where svg { width: 100%; aspect-ratio: 1; background: var(--surface); border: 1px solid var(--rule); }
+.where path, .where polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.where path.thin { stroke: #344145; stroke-width: 2; }
+.where path.water { fill: var(--lake); stroke: #35607c; stroke-width: 1.5; fill-rule: evenodd; }
+.where path.road { stroke: #8f9d9a; stroke-width: 4; }
+.where .way { stroke: var(--trail); stroke-width: 4; }
+.where a circle { fill: #fff; stroke: var(--trail); stroke-width: 6; }
+.where .town { fill: var(--ink-2); }
+.where rect { fill: transparent; }
+.where rect.frame { stroke: var(--ink); stroke-width: 5; }
+.where .pair { display: grid; gap: 14px; }
+.where .pair .label { margin-bottom: 8px; }
+.where .pair .far { aspect-ratio: 4 / 3; }
+.where text { font-family: var(--body); font-size: 36px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 9px; stroke-linejoin: round; }
+.where text.water { fill: #a9cbe4; stroke: var(--lake); }
+.where text.hike { font-size: 46px; font-weight: 700; fill: var(--ink); }
+.where .far text { font-size: 50px; }
+.where .far text.hike { font-size: 62px; }
+.where .far .way { stroke-width: 5; }
+.where a:hover text { fill: var(--trail); }
+.where .bar { stroke: var(--ink-2); stroke-width: 4; }
+
 .cards { display: grid; gap: 28px; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); }
 .card img { width: 100%; height: auto; aspect-ratio: 1280 / 600; object-fit: cover; }
 .card > div:last-child { display: grid; gap: 8px; padding: 18px 18px 20px; }
-.card h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.1; }
-.card h2 a { color: var(--ink); text-decoration: none; }
-.card h2 a::after { content: ""; position: absolute; inset: 0; }
+.area + .area { margin-top: clamp(40px, 6vw, 64px); }
+.area:last-child { padding-bottom: 36px; }
+.area > h2 { margin-bottom: 16px; font-size: clamp(1.75rem, 3.5vw, 2.1rem); line-height: 1.1; }
+.card h3 { font-size: clamp(1.35rem, 2.4vw, 1.6rem); line-height: 1.1; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
 .card:hover { border-color: var(--ink-2); }
-.card:hover h2 a { text-decoration: underline; }
+.card:hover h3 a { text-decoration: underline; }
 .card .stats { font-family: var(--mono); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 2px 20px; }
 
 /* The video, map and climb move together */
 .flight { display: grid; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); }
 .flight > * { min-width: 0; }
 .flight video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #101415; }
+.empty { display: grid; place-content: center; aspect-ratio: 16 / 9; background: #101415; color: var(--ink-2); }
+.card .empty { aspect-ratio: 1280 / 600; }
 .readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; padding: 10px 14px; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .readout b { font-size: 1.0625rem; color: var(--ink); font-weight: 600; }
 .climb { padding: 6px 14px 12px; }
@@ -72,6 +105,7 @@ a:hover { text-decoration-thickness: 2px; }
 .map .bold { stroke: #41504f; stroke-width: 2; }
 .map .water { fill: var(--lake); stroke: #35607c; stroke-width: 2; }
 .map .road { stroke: #8f9d9a; stroke-width: 5; }
+.map .rail { stroke: #7c8a87; stroke-width: 4; stroke-dasharray: 14 9; }
 .map .track { stroke: #7c8a87; stroke-width: 3; }
 .map .path { stroke: #7c8a87; stroke-width: 2.5; stroke-dasharray: 3 7; }
 .map .outline { stroke-width: 14; vector-effect: none; }
@@ -100,21 +134,27 @@ a:hover { text-decoration-thickness: 2px; }
 .stops button:disabled b { text-decoration: none; }
 .credits { margin-top: clamp(40px, 6vw, 64px); padding-bottom: 36px; display: grid; gap: 6px; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); }
 .credits a { color: inherit; }
-.cards + .credits { margin-top: 14px; }
-.cards + .credits a { display: inline-block; padding: 12px 0; }
+.credit { margin-top: 10px; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); }
+.credit a { color: inherit; display: inline-block; padding: 12px 0; margin: -4px 0; }
 .links { display: grid; gap: 14px; }
 .links .small { display: block; }
 
+@media (min-width: 520px) { .where svg { aspect-ratio: 4 / 3; } }
 @media (min-width: 720px) {
+  .where svg { aspect-ratio: 2; }
+  .where .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .where .pair svg { aspect-ratio: 1; }
+  .where .pair .far text { font-size: 40px; }
+  .where .pair .far text.hike { font-size: 50px; }
   .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card:only-child { grid-column: 1 / -1; }
+  .cards > :only-child { grid-column: 1 / -1; }
   .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
 }
 @media (min-width: 900px) {
-  .card:only-child { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); align-items: center; }
-  .card:only-child > div { padding: 24px 28px; }
+  .cards > :only-child .card { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); align-items: center; }
+  .cards > :only-child .card > div { padding: 24px 28px; }
   .flight { grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
   .map { margin: 0; grid-column: 2; grid-row: 1 / 3; position: relative; min-height: 100%; }
   .map svg { position: absolute; inset: 0; }

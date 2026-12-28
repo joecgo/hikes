@@ -11,7 +11,11 @@ def named(p):
     """the file's name with a mark that changes when the file does, so a saved page can never pick up a newer video or script"""
     stem, dot = os.path.splitext(os.path.basename(p))
     return f"{stem}-{hashlib.sha256(open(os.path.join(here, p), 'rb').read()).hexdigest()[:8]}{dot}"
-site = json.loads(read('site.json')); HOME = 'https://joecgo.com/'
+site = json.loads(read('site.json'))
+if preview:
+    for s in site['sections']: s['trails'] += s.get('upcoming', [])   # hikes that only the private preview shows
+slug = lambda s: s['name'].lower().replace(' ', '-')
+HOME = 'https://joecgo.com/'
 FONTS = [('Bai Jamjuree', '500', 'bai-jamjuree-500'), ('Bai Jamjuree', '600', 'bai-jamjuree-600'), ('Nunito Sans', '200 1000', 'nunito-sans'), ('JetBrains Mono', '100 800', 'jetbrains-mono')]
 
 def fonts(url): return ''.join(f'@font-face{{font-family:"{f}";font-weight:{w};font-display:swap;src:url({url(n)}) format("woff2")}}\n' for f, w, n in FONTS)
@@ -21,7 +25,7 @@ def page(title, description, body, up, image=None, address=''):
     style = f'<style>\n{fonts(lambda n: "data:font/woff2;base64," + base64.b64encode(open(f"{here}/assets/fonts/{n}.woff2", "rb").read()).decode())}{read("assets/hikes.css")}</style>' if preview else f'<link rel="stylesheet" href="{up}assets/{named("assets/hikes.css")}">'
     script = f'<script>\n{read("assets/hikes.js")}{ROUTER}</script>' if preview else f'<script src="{up}assets/{named("assets/hikes.js")}" defer></script>'
     social = '' if preview else f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(description)}">\n<meta property="og:type" content="website">\n<meta property="og:url" content="{HOME}hikes/{address}">\n' + (f'<meta property="og:image" content="{HOME}hikes/{image}">\n' if image else '')
-    search = '<meta name="claude:search" content="Website for hikers: a list of trail videos and a page for one trail. Playing the video moves a dot along an elevation profile and a contour map. Dark, square-cornered style. Also: trail guide, hiking map, drone-style trail video.">\n' if preview else ''
+    search = '<meta name="claude:search" content="Website for hikers: a list of trail videos and a page for each trail. Playing the video moves a dot along an elevation profile and a contour map. Dark, square-cornered style. Also: trail guide, hiking map, drone-style trail video.">\n' if preview else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -39,42 +43,114 @@ def page(title, description, body, up, image=None, address=''):
 '''
 
 def card(name, t):
+    credit = f'<p class="credit">{rich(t["summary_credit"])}</p>' if t.get('summary_credit') else ''
     link = f'#{name}' if preview else f'{name}/'
-    return f'''<li class="card"><img src="{name}/{named(f"trails/{name}/card.jpg")}" width="1280" height="600" alt="{e(t['name'])} drawn in yellow on the hillside, seen from the air."><div>
-  <h2><a href="{link}">{e(t['name'])}</a></h2><p class="small">{e(t['place'])}</p><p>{e(t['summary'])}</p><p class="stats">{''.join(f'<span>{e(s)}</span>' for s in t['card'])}</p></div></li>'''
+    picture = f'<img src="{name}/{named(f"trails/{name}/card.jpg")}" width="1280" height="600" alt="{e(t["name"])} drawn in yellow on the ground, seen from the air.">' if os.path.exists(f'{here}/trails/{name}/card.jpg') else '<p class="empty">The picture goes here.</p>'
+    return f'''<li><div class="card">{picture}<div>
+  <h3><a href="{link}">{e(t['name'])}</a></h3><p class="small">{e(t['place'])}</p><p>{e(t['summary'])}</p><p class="stats">{''.join(f'<span>{e(s)}</span>' for s in t['card'])}</p></div></div>{credit}</li>'''
+
+def where(s, trails):
+    """the map at the top of a section. When two or more of its hikes sit in the part that `closer` covers, that part gets a second map beside the first."""
+    m = s.get('map')
+    if not m: return ''
+    lines = {n: json.loads(read(f'trails/{n}/route.geojson'))['geometry']['coordinates'] for n in s['trails']}
+    c = s.get('closer'); near = {}; box = None
+    if c:
+        a = json.loads(read(f'areas/{slug(s)}-closer.json')); inside = lambda lon, lat: 520 < (lon - a['west']) * a['kx'] < 1480 and 20 < (a['north'] - lat) * a['ky'] < 980
+        near = {n: l for n, l in lines.items() if inside(*l[0][:2])}
+        if len(near) < 2: near = {}
+        else: box = (a['west'] + 500 / a['kx'], a['north'], a['west'] + 1500 / a['kx'], a['north'] - 1000 / a['ky'])
+    ground = 'Natural Resources Canada' if m.get('heights') == 'canada' else 'USGS 3DEP'
+    maps = area_map(s, m, slug(s), {n: l for n, l in lines.items() if n not in near}, trails, f'Map of the {s["name"]} hikes.', box, len(near))
+    if near: maps = f'<div class="pair"><div><p class="label">The whole area</p>{maps}</div><div id="{slug(s)}-closer"><p class="label">Inside the box, closer in</p>{area_map(s, c, slug(s) + "-closer", near, trails, "Closer map of the hikes inside the box.")}</div></div>'
+    return f'''<figure class="where">{maps}<figcaption class="credit">Tap a hike to open its page. Map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via Overture Maps. Height lines: {ground}.</figcaption></figure>'''
+
+def area_map(s, m, file, lines, trails, about, box=None, boxed=0):
+    """a pin and a name for each hike, placed from its route, that open its page. `box` is the part that the closer map shows."""
+    a = json.loads(read(f'areas/{file}.json')); at = lambda lon, lat: ((lon - a['west']) * a['kx'], (a['north'] - lat) * a['ky'])
+    big, small = (62, 50) if box else (46, 36)   # beside a closer map this one is drawn smaller, so its names are larger
+    wide = lambda words, size: max(map(len, words)) * size * .55
+    def put_text(words, x, place): return ''.join(f'<tspan x="{x:.0f}" dy="{"1.1em" if i else 0}">{e(w)}</tspan>' for i, w in enumerate(words)) if len(words) > 1 else e(words[0])
+    taken = []   # boxes that a name may not cover
+    def clash(b): return sum(max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1])) for c in taken) + 1e4 * max(0, 510 - b[0], b[2] - 1490, 10 - b[1], b[3] - 990)
+    def spot(x, y, words, size, gap, side=None):
+        """right, left, below or above the point: the side that the map's `sides` names, or the first with room"""
+        w, h, more = wide(words, size), size * (1.15 + 1.1 * (len(words) - 1)), size * 1.1 * (len(words) - 1)
+        sides = [(x + gap, y + size * .35 - more / 2, 'start', x + gap), (x - gap, y + size * .35 - more / 2, 'end', x - gap - w), (x, y + gap + size * .8, 'middle', x - w / 2), (x, y - gap - size * .1 - more, 'middle', x - w / 2)]
+        tx, ty, anchor, left = sides[('right', 'left', 'below', 'above').index(side)] if side else min(sides, key=lambda q: clash((q[3], q[1] - size * .85, q[3] + w, q[1] - size * .85 + h)))
+        b = (left, ty - size * .85, left + w, ty - size * .85 + h); taken.append(b)
+        return f'x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anchor}">{put_text(words, tx, anchor)}', b
+    def pin(n):
+        """where the hike starts, or as far along it as `pins` says, where two hikes start side by side"""
+        return at(*lines[n][round(m.get('pins', {}).get(n, 0) * (len(lines[n]) - 1))][:2])
+    pins = {n: pin(n) for n in lines}; title = lambda n: trails[n].get('map_name') if file.endswith('-closer') and trails[n].get('map_name') else [trails[n]['name']]
+    for n, (x, y) in pins.items():
+        if not (520 < x < 1480 and 20 < y < 980): sys.exit(f'{n} is off the {s["name"]} map: change its center or km in site.json and run prepare_area.py again')
+    inbox = lambda lon, lat: box and box[0] < lon < box[2] and box[3] < lat < box[1]
+    marks = [(words, *at(lon, lat), kind) for words, lon, lat, kind in m['landmarks'] if not inbox(lon, lat)]
+    way = {n: ' '.join('{:.0f},{:.0f}'.format(*at(*p[:2])) for p in lines[n][::4] + lines[n][-1:]) for n in lines}
+    if file.endswith('-closer'): taken += [(x - 14, y - 14, x + 14, y + 14) for n in lines for x, y in (at(*p[:2]) for p in lines[n][::12])]   # here a route is long enough for a name to hide it
+    taken += [(x - 20, y - 20, x + 20, y + 20) for x, y in pins.values()] + [(x - 10, y - 10, x + 10, y + 10) for _, x, y, kind in marks if kind == 'town'] + [(510, 20, 760, 90) if m.get('bar') == 'left' else (1240, 20, 1490, 90)]
+    frame = ''
+    if box:
+        (l, t), (r, b) = at(*box[:2]), at(*box[2:]); taken.append((l, t, r, b)); place, _ = spot((l + r) / 2, (t + b) / 2, [f'{boxed} hikes'], big, (r - l) / 2 + 16)
+        frame = f'<a href="#{slug(s)}-closer"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><text class="hike" {place}</text></a>'
+    hikes = ''; put = {}
+    for n, (x, y) in pins.items():
+        place, (l, t, r, b) = spot(x, y, title(n), big, 28, m.get('sides', {}).get(n)); put[n] = place, (min(l, x - 24), min(t, y - 24), max(r, x + 24), max(b, y + 24))
+    for n, (x, y) in pins.items():
+        place, (l, t, r, b) = put[n]; up, down = t - (45 if box else 30), b + (45 if box else 30)   # room for a finger, up to halfway to a neighbor
+        for o, (_, q) in put.items():
+            if o != n and q[0] < r and q[2] > l:
+                if pins[o][1] < y: up = max(up, (q[3] + t) / 2)
+                else: down = min(down, (b + q[1]) / 2)
+        hikes += f'<a href="{"#" + n if preview else n + "/"}" aria-label="{e(trails[n]["name"])}"><rect x="{l:.0f}" y="{up:.0f}" width="{r - l:.0f}" height="{down - up:.0f}"/><polyline class="way" points="{way[n]}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{14 if box else 10}"/><text class="hike" {place}</text></a>'
+    names = ''.join((f'<circle class="town" cx="{x:.0f}" cy="{y:.0f}" r="7"/>' if kind == 'town' else '') + f'<text class="{kind}" {spot(x, y, words.split(chr(10)), small, 16 if kind != "water" else 0, m.get('sides', {}).get(words))[0]}</text>' for words, x, y, kind in marks)
+    miles = 5 if m['km'] > 15 else 1; bar = miles * 1609.344 / m['km']; right = 530 + bar if m.get('bar') == 'left' else 1470
+    return f'''<svg{' class="far"' if box else ''} viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" role="group" aria-label="{e(about)}">
+  <path class="thin" d="{a['lines']['thin']}"/><path class="water" d="{a['lines']['water']}"/><path class="road" d="{a['lines']['road']}"/>
+  {names}{frame}{hikes}<path class="bar" d="M{right - bar:.0f} 72v12h{bar:.0f}v-12"/><text x="{right - bar / 2:.0f}" y="60" text-anchor="middle">{miles} mile{'s' if miles > 1 else ''}</text>
+</svg>'''
 
 def index(trails):
     return f'''<main class="wrap" id="view-hikes">
-<div class="title"><h1>{e(site['title'])}</h1></div>
-<ul class="cards">{''.join(card(n, t) for n, t in trails)}</ul>
-{''.join(f'<div class="credits"><p>{rich(t["summary_credit"])}</p></div>' for _, t in trails if t.get('summary_credit'))}
+<div class="title"><h1>{e(site['title'])}</h1><nav class="jump" aria-label="Areas">{''.join(f'<a href="#{slug(s)}">{e(s["name"])}</a>' for s in site['sections'])}</nav></div>
+{''.join(f'<section class="area" id="{slug(s)}"><h2>{e(s["name"])}</h2>{where(s, trails)}<ul class="cards">{"".join(card(n, trails[n]) for n in s["trails"])}</ul></section>' for s in site['sections'])}
 </main>'''
 
 def trail(name, t, base):
     g = json.loads(read(f'trails/{name}/drawn.json')); v = t['video']; M = g['miles']; prof = g['profile']; VW, VH = g['view']
-    low, high = g['low_ft'] // 250 * 250, -(-(g['high_ft'] + 40) // 250) * 250
+    rung = 250 if g['high_ft'] - g['low_ft'] > 400 else 100; low, high = g['low_ft'] // rung * rung, -(-(g['high_ft'] + 40) // rung) * rung
     X = lambda mi: mi / M * 1000; Y = lambda ft: (high - ft) / (high - low) * 200
     ridge = 'M' + 'L'.join(f'{X(a):.1f} {Y(b):.1f}' for a, b in prof)
-    nums = dict(miles=f'{M:.2f}', climb=f'{round(g["climb_ft"], -1):,}', start=f'{g["start_ft"]:,}', end=f'{g["end_ft"]:,}')
+    nums = dict(miles=f'{M:.2f}', km=f'{M * 1.609344:.1f}', climb=f'{round(g["climb_ft"], -1):,}', drop=f'{round(g.get("drop_ft", 0), -1):,}', both=f'{round(g["climb_ft"] + g.get("drop_ft", 0), -1):,}', start=f'{g["start_ft"]:,}', end=f'{g["end_ft"]:,}')
     say = lambda s: e(s.format(**nums))
     stops = [(M if a == 'end' else a, b) for a, b in t['stops']]
     feet = lambda mi: min(prof, key=lambda p: abs(p[0] - mi))[1]
-    ys = [y for y in range(0, high, 500 if high - low > 800 else 250) if y > low]
-    step = .5 if M < 6 else 1 if M < 12 else 5
+    ys = [y for y in range(0, high, 500 if high - low > 800 else 250 if high - low > 500 else 100) if y > low and not -(high - low) * .08 < g['start_ft'] - y < (high - low) * .15]   # no label under the dot's first place
+    step = .25 if M < 1.2 else .5 if M < 3.5 else 1 if M < 12 else 5
     xs = [i * step for i in range(int(M / step) + 1) if M - i * step > step * .2]
     ends = g['route'][0], g['route'][-1]; bar = g['units_per_mile'] / 4
-    data = json.dumps(dict(profile=prof, route=g['route'], starts=v['line_starts'], runs=v['line_runs'], eases=v['line_eases']), separators=(',', ':'))
-    files = f'trails/{name}/'
+    data = json.dumps(dict(profile=prof, route=g['route'], starts=v.get('line_starts'), runs=v.get('line_runs'), eases=v.get('line_eases')), separators=(',', ':'))
+    finish = t.get('finish', 'the ' + t['destination'].lower())   # the end of the trail inside a sentence
+    files = f'trails/{name}/'; pins = t['map'].get('pins', {}); filmed = os.path.exists(f'{here}/{files}{v["file"]}')
+    if not (filmed or preview): sys.exit(f'{files}{v["file"]} is missing')
+    video = f'''<video src="{base}{named(files + v['file'])}" poster="{base}{named(files + v['poster'])}" width="1280" height="720" controls playsinline preload="metadata" aria-label="Video of the {e(t['name'])}, from the start to {e(finish)}. A yellow line follows the trail."></video>''' if filmed else '<p class="empty">The video goes here.</p>'
+    def pin(which, at, x, y, words, anchor='start'):
+        x, y, anchor = pins.get(which, [x, y, anchor])
+        return f'<text class="pin" x="{at[0] + x}" y="{at[1] + y}" text-anchor="{anchor}">{e(words)}</text>'
     back = '#hikes' if preview else '../'
+    winter = f'''<section class="part"><h2>In winter</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}</p>' for a, b in t['winter'])}</div></section>
+''' if t.get('winter') else ''
     return f'''<main class="wrap" id="view-{name}">
 <div class="title"><p class="back"><a href="{back}">← All hikes</a></p><h1>{e(t['name'])}</h1><p>{e(t['place'])}</p></div>
 
 <figure class="flight" id="flight-{name}">
   <script type="application/json">{data}</script>
-  <video src="{base}{named(files + v['file'])}" poster="{base}{named(files + v['poster'])}" width="1280" height="720" controls playsinline preload="metadata" aria-label="Video of the {e(t['name'])}, from the start to the {e(t['destination'].lower())}. A yellow line follows the trail."></video>
+  {video}
   <p class="readout"><span><b class="miles">0.00</b> mi</span><span><b class="feet">{g['start_ft']:,}</b> ft</span></p>
   <div class="climb"><p class="label">The climb</p>
-    <div class="plot" data-range="{low} {high}"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Height along the trail, from {g['start_ft']:,} feet at the start to {g['end_ft']:,} feet at the {e(t['destination'].lower())}.">
+    <div class="plot" data-range="{low} {high}"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Height along the trail, from {g['start_ft']:,} feet at the start to {g['end_ft']:,} feet at {e(finish)}.">
       <clipPath id="clip-{name}"><rect width="0" height="200"/></clipPath>
       {''.join(f'<path class="grid-line" d="M0 {Y(y):.1f}H1000"/>' for y in ys)}
       <path class="under" d="{ridge}V200H0Z"/>{''.join(f'<path class="cross" d="M{X(a):.1f} {Y(feet(a)):.1f}V200"/>' for a, _ in stops[1:-1])}
@@ -83,11 +159,11 @@ def trail(name, t, base):
     <div class="ticks">{''.join(f'<span{' class="last"' if x / M > .9 else ''} style="left:{x / M * 100:.1f}%">{x:g}{" mi" if x else ""}</span>' for x in xs)}</div></div>
   <div class="map"><svg viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the trail with height lines every {t['map'].get('contour_ft', 100)} feet.">
     <path class="thin" d="{g['contours']['thin']}"/><path class="bold" d="{g['contours']['bold']}"/>
-    {''.join(f'<path class="{k}" d="{g["lines"][k]}"/>' for k in ('water', 'path', 'track', 'road') if k in g['lines'])}
+    {''.join(f'<path class="{k}" d="{g["lines"][k]}"/>' for k in ('water', 'path', 'track', 'rail', 'road') if k in g['lines'])}
     <polyline class="outline" points="{' '.join(f'{a},{b}' for a, b in g['route'])}"/><polyline class="way" points="{' '.join(f'{a},{b}' for a, b in g['route'])}"/><polyline class="done"/>
     {''.join(f'<text class="{l.get("kind", "")}" x="{l["x"]}" y="{l["y"]}">{e(l["text"])}</text>' for l in g['labels'])}
     <circle class="end" cx="{ends[0][0]}" cy="{ends[0][1]}" r="10"/><circle class="end" cx="{ends[1][0]}" cy="{ends[1][1]}" r="10"/><circle class="here" cx="{ends[0][0]}" cy="{ends[0][1]}" r="12"/>
-    <text class="pin" x="{ends[0][0] + 22}" y="{ends[0][1] + 34}">Start</text><text class="pin" x="{ends[1][0] + 4}" y="{ends[1][1] + 50}" text-anchor="middle">{e(t['destination'])}</text>
+    {pin('start', ends[0], 22, 34, 'Start and end' if t.get('loop') else 'Start')}{'' if t.get('loop') else pin('end', ends[1], 4, 50, t['destination'], 'middle')}
     <path class="bar" d="M{VW - 60 - bar:.0f} 118v12h{bar:.0f}v-12"/><text x="{VW - 60 - bar / 2:.0f}" y="106" text-anchor="middle">¼ mi</text>
   </svg></div>
   <figcaption class="small">Tap or drag along the climb to move the video.{' ' + e(v['note']) if v.get('note') else ''}</figcaption>
@@ -98,7 +174,7 @@ def trail(name, t, base):
 <section class="part"><h2>The hike</h2><div>{''.join(f'<p>{rich(p)}</p>' for p in t['about'])}
   <ol class="stops">{''.join(f'<li><button type="button" data-flight="flight-{name}" data-part="{a / M:.4f}"><span>{a:.2f} mi</span><b>{e(b)}</b></button></li>' for a, b in stops)}</ol>
   <p class="small">These distances are measured on the mapped path, like the ones in the video.</p></div></section>
-<section class="part"><h2>Getting there</h2><div>{''.join(f'<p>{e(p)}</p>' for p in t['getting_there'])}{ext(t['directions'], 'Directions', ' class="btn"')}</div></section>
+{winter}<section class="part"><h2>Getting there</h2><div>{''.join(f'<p>{e(p)}</p>' for p in t['getting_there'])}{ext(t['directions'], 'Directions', ' class="btn"')}</div></section>
 <section class="part"><h2>Before you go</h2><ul class="links">{''.join(f'<li>{ext(u, b)}<span class="small">{e(a)}</span></li>' for a, b, u in t['before_you_go'])}</ul></section>
 <div class="credits"><p>Facts from {', '.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(b)}</a>' for _, b, u in t['sources'])}, checked {e(t['checked'])}. The video's trees are modeled, and it doesn't show today's conditions.</p>
   <p>{' · '.join(rich(c) for c in t['credits'])}</p></div>
@@ -108,14 +184,15 @@ ROUTER = '''
 // Preview only: one page holds every view, and the part after # picks one.
 const views = [...document.querySelectorAll('main')];
 const route = () => {
-  const pick = views.find((v) => v.id === 'view-' + location.hash.slice(1)) || views[0];
+  const spot = document.getElementById(location.hash.slice(1));   // a place inside a view, such as a section of the list
+  const pick = views.find((v) => v.id === 'view-' + location.hash.slice(1)) || spot?.closest('main') || views[0];
   for (const v of views) { v.hidden = v !== pick; if (v !== pick) v.querySelector('video')?.pause(); }
-  scrollTo(0, 0);
+  if (spot) spot.scrollIntoView(); else scrollTo(0, 0);
 };
 addEventListener('hashchange', route); route();
 '''
 
-trails = [(n, json.loads(read(f'trails/{n}/trail.json'))) for n in site['trails']]
+trails = [(n, json.loads(read(f'trails/{n}/trail.json'))) for s in site['sections'] for n in s['trails']]
 def write(p, s):
     p = os.path.join(out, p); os.makedirs(os.path.dirname(p) or '.', exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 def media(n, t):
@@ -124,9 +201,9 @@ def media(n, t):
         if os.path.exists(f'{here}/trails/{n}/{f}'): shutil.copyfile(f'{here}/trails/{n}/{f}', f'{out}/{n}/{named(f"trails/{n}/{f}")}')
         else: print('missing:', f'trails/{n}/{f}')
 for n, t in trails: media(n, t)
-if preview: write('index.html', page('Hikes', site['description'], index(trails) + ''.join(trail(n, t, n + '/') for n, t in trails), ''))
+if preview: write('index.html', page('Hikes', site['description'], index(dict(trails)) + ''.join(trail(n, t, n + '/') for n, t in trails), ''))
 else:
-    write('index.html', page('Hikes', site['description'], index(trails), '', f'{trails[0][0]}/' + named(f'trails/{trails[0][0]}/card.jpg')))
+    write('index.html', page('Hikes', site['description'], index(dict(trails)), '', f'{trails[0][0]}/' + named(f'trails/{trails[0][0]}/card.jpg')))
     for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, ''), '../', f'{n}/' + named(f'trails/{n}/{t["video"]["poster"]}'), f'{n}/'))
     os.makedirs(f'{out}/assets/fonts', exist_ok=True)
     write('assets/' + named('assets/hikes.css'), fonts(lambda n: f'fonts/{n}.woff2') + read('assets/hikes.css')); write('assets/' + named('assets/hikes.js'), read('assets/hikes.js'))

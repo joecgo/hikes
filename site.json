@@ -1,7 +1,81 @@
 {
-  "trails": [
-    "chanterelle"
+  "sections": [
+    {
+      "name": "Whatcom County",
+      "trails": [
+        "chanterelle"
+      ],
+      "map": {
+        "center": [
+          -122.42,
+          48.735
+        ],
+        "km": 30,
+        "contour_ft": 500,
+        "landmarks": [
+          [
+            "Bellingham",
+            -122.4788,
+            48.7519,
+            "town"
+          ],
+          [
+            "Lake Whatcom",
+            -122.3486,
+            48.759,
+            "water"
+          ],
+          [
+            "I-5",
+            -122.3642,
+            48.6449,
+            "road"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Whistler",
+      "trails": [
+        "nairn-falls"
+      ],
+      "map": {
+        "center": [
+          -122.935,
+          50.198
+        ],
+        "km": 36,
+        "contour_ft": 1000,
+        "heights": "canada",
+        "landmarks": [
+          [
+            "Whistler Village",
+            -122.956,
+            50.1147,
+            "town"
+          ],
+          [
+            "Creekside Village",
+            -122.9905,
+            50.0945,
+            "town"
+          ],
+          [
+            "Pemberton",
+            -122.8081,
+            50.3204,
+            "town"
+          ],
+          [
+            "Highway 99",
+            -122.8738,
+            50.2251,
+            "road"
+          ]
+        ]
+      }
+    }
   ],
   "title": "Hikes",
-  "description": "Videos of hiking trails around Bellingham, Washington, with the climb, a map and trail facts."
+  "description": "Videos of hiking trails around Bellingham, Washington, and Whistler, British Columbia, with the climb, a map and trail facts."
 }

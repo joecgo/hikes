@@ -1,0 +1,181 @@
+{
+  "name": "Nairn Falls Trail",
+  "place": "Nairn Falls Park, Pemberton, BC",
+  "destination": "Falls",
+  "summary": "A riverside forest path that ends where the Green River plunges through rock.",
+  "summary_credit": "Nairn Falls Trail description based on [BC Parks](https://bcparks.ca/nairn-falls-park/) and [Outdoor Vancouver](https://www.outdoorvancouver.ca/nairn-falls-hike-pemberton/).",
+  "about": [
+    "This video follows the path from the day-use parking lot to the viewpoint. It stays close to the Green River and fairly level for most of the way, then climbs over rock for the last stretch, the hardest part by [Outdoor Vancouver's](https://www.outdoorvancouver.ca/nairn-falls-hike-pemberton/) account.",
+    "[BC Parks](https://bcparks.ca/nairn-falls-park/) gives the height of the falls as 60 metres, about 200 feet. The park has long been a spiritual place for the Lil'wat Nation, and part of the path follows the way they went to the falls and Mount Currie.",
+    "The river is fast and very cold, and parts of the bank are steep with drop-offs. Keep children close, stay on the path and stay behind the fences."
+  ],
+  "card": [
+    "1.9 mi round trip",
+    "240 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "1.9 mi round trip",
+      "3 km, by BC Parks' figure. The mapped path in the video measures {miles} mi ({km} km) each way."
+    ],
+    [
+      "Climb",
+      "{both} ft round trip",
+      "{climb} ft on the way in and {drop} ft on the way back."
+    ],
+    [
+      "Time",
+      "At least 1 hour",
+      "There and back, by BC Parks' advice."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Everywhere in the park."
+    ],
+    [
+      "Bikes",
+      "Not allowed",
+      "The path is for walkers only."
+    ]
+  ],
+  "winter": [
+    [
+      "Viewing platform",
+      "[BC Parks](https://bcparks.ca/nairn-falls-park/) reported on November 16, 2026 that storms had damaged the viewing platform at the falls. It asks visitors to take care there and to follow closures and signs until it is repaired. The notice was still up on December 28."
+    ],
+    [
+      "Open",
+      "The park gate is open all year. The campground is closed for the winter, and BC Parks says that parking may not be available in some areas."
+    ],
+    [
+      "Footing",
+      "[Hike in Whistler](https://www.hikeinwhistler.com/index.php/whistler-hiking-trails/nairn-falls) warns that the path is often icy and very slippery in winter, and it is narrow above a steep slope to the river. Wear snow boots with slip-on ice spikes."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December."
+    ],
+    [
+      "Driving",
+      "[Winter tires](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) are required on most BC highways from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The park is on Highway 99, about 20 miles (32 km) north of Whistler and five minutes from the center of Pemberton.",
+    "Park in the day-use lot, where the path starts."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.2966,-122.8212",
+  "before_you_go": [
+    [
+      "Closures and advisories",
+      "Nairn Falls Park, BC Parks",
+      "https://bcparks.ca/nairn-falls-park/"
+    ],
+    [
+      "Printable map",
+      "Park map, BC Parks",
+      "https://nrs.objectstore.gov.bc.ca/kuwyyf/nairn_falls_map_3f036521e8.pdf"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, day-use parking"
+    ],
+    [
+      "end",
+      "Falls"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows summer, not winter: its color comes from satellite pictures of August 2023.",
+    "line_starts": 9.32,
+    "line_runs": 7.7,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "map": {
+    "heights": "canada",
+    "box": [
+      -122.8375,
+      50.2865,
+      -122.818,
+      50.299
+    ],
+    "contour_ft": 50,
+    "labels": [
+      {
+        "text": "Green River",
+        "at": [
+          -122.8252,
+          50.2917
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Highway 99",
+        "at": [
+          -122.83,
+          50.2951
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        -26,
+        -20,
+        "end"
+      ],
+      "end": [
+        -26,
+        8,
+        "end"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "BC Parks",
+      "https://bcparks.ca/nairn-falls-park/"
+    ],
+    [
+      "",
+      "Outdoor Vancouver",
+      "https://www.outdoorvancouver.ca/nairn-falls-hike-pemberton/"
+    ],
+    [
+      "",
+      "Hike in Whistler",
+      "https://www.hikeinwhistler.com/index.php/whistler-hiking-trails/nairn-falls"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Satellite color: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

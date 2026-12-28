@@ -1,5 +1,6 @@
 // Keeps the climb chart, the map and the numbers in step with the video.
 for (const flight of document.querySelectorAll('.flight')) {
+  if (!flight.querySelector('video')) continue; // a preview can come before its video
   const { profile, route, starts, runs, eases: [rise, fall] } = JSON.parse(flight.querySelector('script').textContent);
   const video = flight.querySelector('video'), plot = flight.querySelector('.plot');
   const dot = plot.querySelector('.dot'), window_ = plot.querySelector('clipPath rect');

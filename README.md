@@ -12,9 +12,20 @@ build.py needs only Python, so the website's own build can run it.
 1. Make `trails/<name>/` with the route as `route.geojson`, the web video as `video.mp4`, a 1280x720 `poster.jpg` and a 1280x600 `card.jpg`.
 2. Copy Chanterelle's `trail.json` and change the facts, links and sources. `line_starts` and `line_runs` are the second the line starts and how long it draws, from the video's settings (`t0` and `T`), and `line_eases` is how long it takes to speed up and slow down. Check them against the distance shown in the video.
 3. Run `python3 prepare.py <name> overture.json` once. It draws the climb and the map from USGS heights and an Overture Maps extract of the paths, roads and water nearby.
-4. Add the name to `trails` in `site.json`.
+   For a trail in southern British Columbia, add `"heights": "canada"` to `map`: the heights then come from Natural Resources Canada (`pip install rasterio`). Another part of Canada needs another tile of the 1 m mosaic, named in prepare.py.
+   `labels` and `pins` in `map` place the words on the map. A pin is its offset from the point and its anchor.
+4. Add the name to its section in `site.json`. The sections are the headings on the list of hikes.
+
+## Section maps
+Each section in `site.json` can have a `map`, drawn above its cards: `center`, `km` (how much a phone shows from side to side) and a few `landmarks`.
+A section whose hikes sit close together can also have a `closer` map of the part they share. It shows beside the first map, which marks that part with a box, once two hikes or more are in it. Its area is drawn by the same command with `closer` at the end.
+In either map, `pins` moves a hike's pin along its route (0.5 is halfway), for hikes that start side by side, and `sides` puts a name `right`, `left`, `below` or `above` its point. A hike's `map_name` is its name on the closer map, one entry per line, and a landmark's name breaks at `\n`. Leave room at the edges: a phone may use a wider font.
+`upcoming` lists hikes that only the private preview shows. Move them to `trails` to put them on the site.
+The build places every hike of the section on it from its route, with a link to its page, so a new hike needs nothing more. It stops if a hike falls off the map.
+To draw a new one, or after changing `center` or `km`: `python3 fetch_area.py W S E N area.json`, then `python3 prepare_area.py "Section name" area.json`. The box must cover twice `km` from west to east.
 
 ## Video
+The site build stops if a listed trail has no `video.mp4`. The preview shows an empty box in its place.
 The pages want an H.264 mp4 with its index at the front. This makes one from the 1080p render:
 
     ffmpeg -i full.mp4 -an -vf scale=1280:-2 -c:v libx264 -preset medium -crf 25 -pix_fmt yuv420p -movflags +faststart video.mp4
@@ -25,6 +36,8 @@ Replace a video in as few commits as possible: every version stays in the histor
 
 ## Facts
 In `about`, `credits` and `summary_credit`, `[words](https://address)` makes a link.
+`"loop": true` gives the trail's map one pin for the start and the end.
+`winter` is optional: a list of [heading, words] pairs that makes an "In winter" section.
 `summary_credit` is optional: a line under the list of trails that credits the words on the trail's card.
 Each trail's `sources` list names the page behind each fact, and `checked` says when it was read.
 Chanterelle's distance is the county's 2.4 miles each way. The mapped path measures 2.15, and the page says so.
