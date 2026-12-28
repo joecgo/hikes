@@ -1,0 +1,210 @@
+{
+  "name": "Valley Trail to Lakeside Park",
+  "place": "Creekside, Whistler, BC",
+  "destination": "Lakeside Park",
+  "finish": "Lakeside Park",
+  "summary": "A paved lakeside walk from Alpha Lake past Nita Lake to Alta Lake.",
+  "summary_credit": "Valley Trail description based on [Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/).",
+  "about": [
+    "This video follows one stretch of the [Valley Trail](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/), more than 30 miles (50 km) of paved paths that link Whistler's parks and neighborhoods. It starts at Alpha Lake Park in Creekside, runs along the shore of Nita Lake, and ends at Lakeside Park on Alta Lake.",
+    "For a shorter outing, turn around at Wayside Park. To keep going, follow the Valley Trail for about another 1.2 miles (2 km) to Whistler Village. [Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/) suggests this stretch as a winter walk."
+  ],
+  "card": [
+    "1.7 mi one way",
+    "180 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "1.7 mi one way",
+      "2.7 km, by Tourism Whistler's figure, or 3.4 mi there and back. The mapped path in the video measures {miles} mi ({km} km)."
+    ],
+    [
+      "Climb",
+      "{climb} ft",
+      "Northbound, with {drop} ft down."
+    ],
+    [
+      "Surface",
+      "Paved",
+      "Mostly cleared of snow in winter."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Whistler has a leash rule."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "In winter too."
+    ]
+  ],
+  "winter": [
+    [
+      "Snow clearing",
+      "The town keeps about [24 miles (38 km)](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/) of the Valley Trail open through the winter and [plows, salts and sands](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) it. Clearing can take longer after heavy snow, and some sections can still be icy."
+    ],
+    [
+      "Not cleared",
+      "The lakeshore path to the Stone Circle, near Lakeside Park, [isn't maintained in winter](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/)."
+    ],
+    [
+      "Footing",
+      "Wear winter boots with good tread, and bring slip-on ice spikes in case it is icy."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December. Only [some sections](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/) of the Valley Trail are lit, so bring a light."
+    ],
+    [
+      "Driving",
+      "[Winter tires](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) are required on most BC highways from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "Alpha Lake Park is off Lake Placid Road in Creekside, about 3 miles (5 km) south of Whistler Village. Parking is limited. It is paid only from May 15 to September 15.",
+    "By bus from the village, take route 10, 20 or 21 southbound to Bayshores. The park is about a 10-minute walk from there."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.0946,-122.9995",
+  "before_you_go": [
+    [
+      "Closures and warnings",
+      "Whistler advisories",
+      "https://www.whistler.ca/advisories/"
+    ],
+    [
+      "Winter map",
+      "Which sections are cleared, Resort Municipality of Whistler",
+      "https://experience.arcgis.com/experience/28c30f75b021470fa677f2966f81b5f8"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Alpha Lake Park"
+    ],
+    [
+      0.48,
+      "South end of Nita Lake"
+    ],
+    [
+      1.11,
+      "Wayside Park"
+    ],
+    [
+      "end",
+      "Lakeside Park"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018.",
+    "line_starts": 9.32,
+    "line_runs": 14.31,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.007,
+      50.0905,
+      -122.9735,
+      50.1125
+    ],
+    "contour_ft": 50,
+    "labels": [
+      {
+        "text": "Nita Lake",
+        "at": [
+          -123.0044,
+          50.1005
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Alta Lake",
+        "at": [
+          -122.9865,
+          50.1113
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Alpha Lake",
+        "at": [
+          -123.0049,
+          50.0917
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Creekside",
+        "at": [
+          -122.99,
+          50.094
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        0,
+        -30,
+        "middle"
+      ],
+      "end": [
+        -26,
+        12,
+        "end"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Resort Municipality of Whistler, Valley Trail",
+      "https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/"
+    ],
+    [
+      "",
+      "Alpha Lake Park",
+      "https://www.whistler.ca/parks-recreation-culture/parks/alpha-lake-park/"
+    ],
+    [
+      "",
+      "Tourism Whistler",
+      "https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026",
+  "map_name": [
+    "Valley Trail to",
+    "Lakeside Park"
+  ]
+}

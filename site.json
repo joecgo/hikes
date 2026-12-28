@@ -38,7 +38,8 @@
       "name": "Whistler",
       "trails": [
         "train-wreck",
-        "nairn-falls"
+        "nairn-falls",
+        "valley-trail"
       ],
       "map": {
         "center": [
@@ -74,6 +75,46 @@
             "road"
           ]
         ]
+      },
+      "closer": {
+        "center": [
+          -123.0172,
+          50.0885
+        ],
+        "km": 7.8,
+        "contour_ft": 250,
+        "heights": "canada",
+        "landmarks": [
+          [
+            "Creekside\nVillage",
+            -122.9905,
+            50.0945,
+            "town"
+          ],
+          [
+            "Highway 99",
+            -123.0445,
+            50.0878,
+            "road"
+          ],
+          [
+            "Alta Lake",
+            -122.982,
+            50.1125,
+            "water"
+          ]
+        ],
+        "pins": {
+          "valley-trail": 0.72,
+          "train-wreck": 0.55
+        },
+        "sides": {
+          "train-wreck": "below",
+          "valley-trail": "left",
+          "Highway 99": "above",
+          "Creekside\nVillage": "right"
+        },
+        "bar": "left"
       }
     }
   ],
