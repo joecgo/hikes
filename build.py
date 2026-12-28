@@ -93,8 +93,8 @@ def area_map(s, m, file, lines, trails, about, box=None, boxed=0):
     taken += [(x - 20, y - 20, x + 20, y + 20) for x, y in pins.values()] + [(x - 10, y - 10, x + 10, y + 10) for _, x, y, kind in marks if kind == 'town'] + [(510, 20, 760, 90) if m.get('bar') == 'left' else (1240, 20, 1490, 90)]
     frame = ''
     if box:
-        (l, t), (r, b) = at(*box[:2]), at(*box[2:]); taken.append((l, t, r, b)); place, _ = spot((l + r) / 2, (t + b) / 2, [f'{boxed} hikes'], big, (r - l) / 2 + 16)
-        frame = f'<a href="#{slug(s)}-closer"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><text class="hike" {place}</text></a>'
+        (l, t), (r, b) = at(*box[:2]), at(*box[2:]); taken.append((l, t, r, b)); place, words = spot((l + r) / 2, (t + b) / 2, [f'{boxed} hikes'], big, (r - l) / 2 + 16)
+        frame = f'<a href="#{slug(s)}-closer"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><rect x="{min(l, words[0]):.0f}" y="{words[1] - 45:.0f}" width="{max(r, words[2]) - min(l, words[0]):.0f}" height="{words[3] - words[1] + 90:.0f}"/><text class="hike" {place}</text></a>'
     hikes = ''; put = {}
     for n, (x, y) in pins.items():
         place, (l, t, r, b) = spot(x, y, title(n), big, 28, m.get('sides', {}).get(n)); put[n] = place, (min(l, x - 24), min(t, y - 24), max(r, x + 24), max(b, y + 24))

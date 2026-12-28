@@ -1,40 +1,6 @@
 {
   "sections": [
     {
-      "name": "Whatcom County",
-      "trails": [
-        "chanterelle"
-      ],
-      "map": {
-        "center": [
-          -122.42,
-          48.735
-        ],
-        "km": 30,
-        "contour_ft": 500,
-        "landmarks": [
-          [
-            "Bellingham",
-            -122.4788,
-            48.7519,
-            "town"
-          ],
-          [
-            "Lake Whatcom",
-            -122.3486,
-            48.759,
-            "water"
-          ],
-          [
-            "I-5",
-            -122.3642,
-            48.6449,
-            "road"
-          ]
-        ]
-      }
-    },
-    {
       "name": "Whistler",
       "trails": [
         "train-wreck",
@@ -93,7 +59,7 @@
           ],
           [
             "Highway 99",
-            -123.0445,
+            -123.0515,
             50.0878,
             "road"
           ],
@@ -105,7 +71,7 @@
           ]
         ],
         "pins": {
-          "valley-trail": 0.72,
+          "valley-trail": 0.44,
           "train-wreck": 0.55
         },
         "sides": {
@@ -115,6 +81,40 @@
           "Creekside\nVillage": "right"
         },
         "bar": "left"
+      }
+    },
+    {
+      "name": "Whatcom County",
+      "trails": [
+        "chanterelle"
+      ],
+      "map": {
+        "center": [
+          -122.42,
+          48.735
+        ],
+        "km": 30,
+        "contour_ft": 500,
+        "landmarks": [
+          [
+            "Bellingham",
+            -122.4788,
+            48.7519,
+            "town"
+          ],
+          [
+            "Lake Whatcom",
+            -122.3486,
+            48.759,
+            "water"
+          ],
+          [
+            "I-5",
+            -122.3642,
+            48.6449,
+            "road"
+          ]
+        ]
       }
     }
   ],
