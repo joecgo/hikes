@@ -1,7 +1,7 @@
-/* --trail is the blue of the line in the videos. */
+/* --trail and --edge are the yellow line and its dark outline in the videos. */
 :root {
   --paper: #1a2022; --surface: #232b2e; --ink: #e9edec; --ink-2: #a9b9b6; --rule: #3a4649; --grid: #2b3538;
-  --signal: #ef6a5e; --signal-ink: #ff8f84; --trail: #5b9dff; --lake: #1f3d52;
+  --signal: #ef6a5e; --signal-ink: #ff8f84; --trail: #ffcd00; --edge: #181408; --lake: #1f3d52;
   --display: "Bai Jamjuree", system-ui, sans-serif;
   --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -52,7 +52,7 @@ a:hover { text-decoration-thickness: 2px; }
 .plot { position: relative; height: 150px; margin-top: 4px; touch-action: pan-y; cursor: pointer; }
 .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plot .y { position: absolute; left: 0; transform: translateY(-100%); font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--ink-2); pointer-events: none; }
-.plot .dot { position: absolute; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--trail); pointer-events: none; }
+.plot .dot { position: absolute; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--trail); box-shadow: 0 0 0 1.5px var(--edge); pointer-events: none; }
 .ticks { position: relative; height: 18px; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); }
 .ticks span { position: absolute; white-space: nowrap; transform: translateX(-50%); }
 .ticks span:first-child { transform: none; }
@@ -62,7 +62,8 @@ a:hover { text-decoration-thickness: 2px; }
 .ridge { stroke: var(--trail); }
 .under { fill: var(--trail); opacity: 0.16; }
 .done { stroke: var(--trail); stroke-width: 3; }
-.live .ridge, .live .way { opacity: 0.4; }
+.outline { fill: none; stroke: var(--edge); stroke-width: 5; vector-effect: non-scaling-stroke; }
+.live .ridge, .live .way { opacity: 0.45; }
 .cross { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .map { background: var(--surface); margin-bottom: 14px; }
 .map svg { width: 100%; height: 100%; }
@@ -73,6 +74,7 @@ a:hover { text-decoration-thickness: 2px; }
 .map .road { stroke: #8f9d9a; stroke-width: 5; }
 .map .track { stroke: #7c8a87; stroke-width: 3; }
 .map .path { stroke: #7c8a87; stroke-width: 2.5; stroke-dasharray: 3 7; }
+.map .outline { stroke-width: 14; vector-effect: none; }
 .map .way { stroke: var(--trail); stroke-width: 7; }
 .map .done { stroke-width: 9; vector-effect: none; }
 .map text { font-family: var(--mono); font-size: 34px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 7px; stroke-linejoin: round; }

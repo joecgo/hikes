@@ -1,6 +1,6 @@
 // Keeps the climb chart, the map and the numbers in step with the video.
 for (const flight of document.querySelectorAll('.flight')) {
-  const { profile, route, starts, runs } = JSON.parse(flight.querySelector('script').textContent);
+  const { profile, route, starts, runs, eases: [rise, fall] } = JSON.parse(flight.querySelector('script').textContent);
   const video = flight.querySelector('video'), plot = flight.querySelector('.plot');
   const dot = plot.querySelector('.dot'), window_ = plot.querySelector('clipPath rect');
   const here = flight.querySelector('.here'), done = flight.querySelector('.map .done');
@@ -8,13 +8,13 @@ for (const flight of document.querySelectorAll('.flight')) {
   const total = profile[profile.length - 1][0], [low, high] = plot.dataset.range.split(' ').map(Number);
   const stops = [...document.querySelectorAll(`[data-flight="${flight.id}"]`)];
 
-  // The line in the video draws at a steady speed, easing in over 1.7 s and out over 3 s.
+  // The line in the video draws at a steady speed, easing in over `rise` seconds and out over `fall`.
   const area = (t) => {
-    const x = Math.min(Math.max(t - starts + 0.1, 0), runs + 0.1), cruise = runs - 3 + 0.1;
-    if (x < 1.7) return x * x / 3.4;
-    if (x < cruise) return x - 0.85;
+    const x = Math.min(Math.max(t - starts + 0.1, 0), runs + 0.1), cruise = runs - fall + 0.1;
+    if (x < rise) return x * x / (2 * rise);
+    if (x < cruise) return x - rise / 2;
     const left = runs + 0.1 - x;
-    return cruise - 0.85 + 1.5 - left * left / 6;
+    return cruise - rise / 2 + fall / 2 - left * left / (2 * fall);
   };
   const whole = area(1e6);
   const partAt = (t) => area(t) / whole;

@@ -4,7 +4,7 @@
   "destination": "Overlook",
   "summary": "Switchbacks through mossy forest to an overlook above Lake Whatcom.",
   "about": [
-    "This video follows the trail from its start to the Chanterelle Overlook. It climbs almost the whole way, on long switchbacks through forest, and crosses the Wickersham Truck Trail three times.",
+    "This video follows the trail from its start to the Chanterelle Overlook. It climbs almost the whole way on long switchbacks through forest, as the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/lake-whatcom-park-chanterelle-trail) describes it, and crosses the Wickersham Truck Trail three times.",
     "From the overlook you see Lake Whatcom below and Lookout Mountain across it, with Bellingham Bay and the San Juan Islands beyond. The trail itself goes on past the overlook, to 5 miles from the trailhead and about 2,200 feet of climbing in all."
   ],
   "card": ["4.8 mi round trip", "1,030 ft climb"],
@@ -37,7 +37,8 @@
     "file": "video.mp4",
     "poster": "poster.jpg",
     "line_starts": 9.32,
-    "line_runs": 70.7
+    "line_runs": 17.27,
+    "line_eases": [1.9, 2.6]
   },
   "map": {
     "box": [-122.3165, 48.7155, -122.2885, 48.7350],
@@ -56,10 +57,10 @@
     ["Views", "Washington Trails Association", "https://www.wta.org/go-hiking/hikes/lake-whatcom-park-chanterelle-trail"]
   ],
   "credits": [
-    "Route, map lines and water: © OpenStreetMap contributors (ODbL), via Overture Maps",
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
     "Aerial photos: USDA NAIP 2017, USGS The National Map",
     "Terrain, heights and contours: USGS 3DEP",
-    "Tree heights: Meta and World Resources Institute, CHMv2 (CC BY 4.0), source imagery © 2016 Vantor"
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
   ],
   "checked": "December 28, 2026"
 }
