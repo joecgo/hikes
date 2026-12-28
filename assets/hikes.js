@@ -1,0 +1,57 @@
+// Keeps the climb chart, the map and the numbers in step with the video.
+for (const flight of document.querySelectorAll('.flight')) {
+  const { profile, route, starts, runs } = JSON.parse(flight.querySelector('script').textContent);
+  const video = flight.querySelector('video'), plot = flight.querySelector('.plot');
+  const dot = plot.querySelector('.dot'), window_ = plot.querySelector('clipPath rect');
+  const here = flight.querySelector('.here'), done = flight.querySelector('.map .done');
+  const miles = flight.querySelector('.miles'), feet = flight.querySelector('.feet');
+  const total = profile[profile.length - 1][0], [low, high] = plot.dataset.range.split(' ').map(Number);
+  const stops = [...document.querySelectorAll(`[data-flight="${flight.id}"]`)];
+
+  // The line in the video draws at a steady speed, easing in over 1.7 s and out over 3 s.
+  const area = (t) => {
+    const x = Math.min(Math.max(t - starts + 0.1, 0), runs + 0.1), cruise = runs - 3 + 0.1;
+    if (x < 1.7) return x * x / 3.4;
+    if (x < cruise) return x - 0.85;
+    const left = runs + 0.1 - x;
+    return cruise - 0.85 + 1.5 - left * left / 6;
+  };
+  const whole = area(1e6);
+  const partAt = (t) => area(t) / whole;
+  const timeAt = (part) => {
+    let a = starts, b = starts + runs;
+    for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (partAt(m) < part) a = m; else b = m; }
+    return b;
+  };
+
+  const show = () => {
+    const live = video.currentTime > 0.05, part = live ? partAt(video.currentTime) : 0;
+    const i = part * (profile.length - 1), a = Math.floor(i), b = Math.min(a + 1, profile.length - 1), f = i - a;
+    const mix = (p, q) => p + (q - p) * f;
+    const h = mix(profile[a][1], profile[b][1]), x = mix(route[a][0], route[b][0]), y = mix(route[a][1], route[b][1]);
+    flight.classList.toggle('live', live);
+    miles.textContent = (part * total).toFixed(2);
+    feet.textContent = Math.round(h).toLocaleString('en-US');
+    dot.style.left = part * 100 + '%';
+    dot.style.top = (high - h) / (high - low) * 100 + '%';
+    window_.setAttribute('width', part * 1000);
+    here.setAttribute('cx', x); here.setAttribute('cy', y);
+    done.setAttribute('points', live ? route.slice(0, a + 1).concat([[x, y]]).join(' ') : '');
+  };
+  const tick = () => { show(); if (!video.paused && !video.ended) requestAnimationFrame(tick); };
+  for (const e of ['play', 'seeked', 'timeupdate', 'loadedmetadata']) video.addEventListener(e, e === 'play' ? tick : show);
+
+  const reach = () => { // a stop past the end of the video can't be jumped to
+    if (isFinite(video.duration)) for (const s of stops) s.disabled = timeAt(+s.dataset.part) > video.duration;
+  };
+  video.addEventListener('loadedmetadata', reach);
+  const jump = (part) => {
+    const t = timeAt(part);
+    video.currentTime = isFinite(video.duration) ? Math.min(t, video.duration - 0.05) : t;
+  };
+  const drag = (e) => { const r = plot.getBoundingClientRect(); jump(Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1)); };
+  plot.addEventListener('pointerdown', (e) => { plot.setPointerCapture(e.pointerId); drag(e); });
+  plot.addEventListener('pointermove', (e) => { if (plot.hasPointerCapture(e.pointerId)) drag(e); });
+  for (const s of stops) s.addEventListener('click', () => { jump(+s.dataset.part); video.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  reach(); show();
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Chanterelle Trail",
+  "place": "Lake Whatcom Park, Whatcom County, WA",
+  "destination": "Overlook",
+  "summary": "Switchbacks through mossy forest to an overlook above Lake Whatcom.",
+  "about": [
+    "This flyover covers the trail from its start to the Chanterelle Overlook. It climbs almost the whole way, on long switchbacks through forest, and crosses the Wickersham Truck Trail three times.",
+    "From the overlook you see Lake Whatcom below and Lookout Mountain across it, with Bellingham Bay and the San Juan Islands beyond. The trail itself goes on past the overlook, to 5 miles from the trailhead and about 2,200 feet of climbing in all."
+  ],
+  "card": ["4.8 mi round trip", "1,030 ft climb"],
+  "facts": [
+    ["Distance", "4.8 mi round trip", "2.4 mi each way, by the county's figure. The mapped path in the video measures {miles} mi each way."],
+    ["Climb", "{climb} ft", "From {start} ft at the start to {end} ft at the overlook."],
+    ["Hours", "8 a.m. to dusk", "Every day."],
+    ["Dogs", "On a leash", "8 ft or shorter."],
+    ["Bikes", "Shared trail", "Both ways for the first 0.6 mi, then uphill only."]
+  ],
+  "getting_there": [
+    "The park's address is 3220 Northshore Road, Bellingham, WA 98226. From Bellingham, go around the north end of Lake Whatcom.",
+    "The trailhead is at Parking Area 2 on the county's park map. Start at the kiosk."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.7302,-122.3090",
+  "before_you_go": [
+    ["Closures, parking and rules", "Lake Whatcom Park, Whatcom County", "https://www.whatcomcounty.us/3580/Lake-Whatcom-Park"],
+    ["Printable map", "County park map", "https://www.whatcomcounty.us/DocumentCenter/View/6964/Lake-Whatcom-Park-Map"],
+    ["Recent trail conditions", "Trip reports, Washington Trails Association", "https://www.wta.org/go-hiking/hikes/lake-whatcom-park-chanterelle-trail"],
+    ["Weather", "National Weather Service forecast", "https://forecast.weather.gov/MapClick.php?textField1=48.730215809&textField2=-122.309016735"]
+  ],
+  "stops": [
+    [0, "Start"],
+    [0.48, "First crossing of the Wickersham Truck Trail"],
+    [0.83, "Second crossing"],
+    [1.10, "Third crossing"],
+    ["end", "Chanterelle Overlook"]
+  ],
+  "video": {
+    "file": "flyover.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 70.7,
+    "note": "This is the first part. The full flyover is coming soon."
+  },
+  "map": {
+    "box": [-122.3165, 48.7155, -122.2885, 48.7350],
+    "contour_ft": 100,
+    "labels": [
+      {"text": "Lake Whatcom", "at": [-122.3143, 48.7212], "kind": "water"},
+      {"text": "Truck Trail", "at": [-122.2985, 48.7304]},
+      {"text": "Hertz Trail", "at": [-122.3048, 48.7180]},
+      {"text": "Northshore Road", "at": [-122.3151, 48.7279]}
+    ]
+  },
+  "sources": [
+    ["Distance to the overlook, hours, address, bikes and the trail past the overlook", "Whatcom County, Lake Whatcom Park", "https://www.whatcomcounty.us/3580/Lake-Whatcom-Park"],
+    ["Dogs", "Whatcom County, park rules", "https://www.whatcomcounty.us/3867/Park-Rules"],
+    ["Views and the parking area", "Visit Bellingham", "https://www.bellingham.org/hike-the-chanterelle-trail-in-bellingham’s-lake-whatcom-park"],
+    ["Views", "Washington Trails Association", "https://www.wta.org/go-hiking/hikes/lake-whatcom-park-chanterelle-trail"]
+  ],
+  "credits": [
+    "Route, map lines and water: © OpenStreetMap contributors (ODbL), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights: Meta and World Resources Institute, CHMv2 (CC BY 4.0), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}
