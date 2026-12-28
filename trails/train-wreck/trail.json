@@ -1,0 +1,202 @@
+{
+  "name": "Train Wreck Trail",
+  "place": "Cheakamus Crossing, Whistler, BC",
+  "destination": "Boxcars",
+  "summary": "Painted boxcars left in the forest since 1956, reached by a footbridge over the Cheakamus River.",
+  "summary_credit": "Train Wreck Trail description based on the [Resort Municipality of Whistler](https://www.whistler.ca/parks-recreation-culture/trails/multi-use-trail-network/) and the [Whistler Museum](https://whistlermuseum.org/category/whistler-train-wreck/).",
+  "about": [
+    "This video starts beside the main parking area on Jane Lakes Road and follows the Sea to Sky Trail, a wide gravel path, into the forest. It then turns onto the Train Wreck Express, which drops to a suspension bridge over the Cheakamus River. The boxcars are on the far side.",
+    "A freight train came off the rails near here in August 1956. A local logging family used its machinery to pull the jammed cars free and left them among the trees, as the [Whistler Museum](https://whistlermuseum.org/category/whistler-train-wreck/) tells it. Artists have since covered them in paint.",
+    "Go in and out over the bridge. The older way in ran along the railway tracks, which is [dangerous and illegal](https://happiestoutdoors.ca/whistler-train-wreck-hike/)."
+  ],
+  "card": [
+    "1.6 mi round trip",
+    "260 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "1.6 mi round trip",
+      "2.6 km, the town's figure for the gravel route. The mapped path in the video measures {miles} mi ({km} km) each way."
+    ],
+    [
+      "Climb",
+      "{both} ft round trip",
+      "{climb} ft on the way in and {drop} ft on the way back."
+    ],
+    [
+      "Time",
+      "1 to 1.5 hours",
+      "There and back, by Happiest Outdoors' estimate."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Whistler has a leash rule."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "Watch for bikes on the way down to the bridge."
+    ]
+  ],
+  "winter": [
+    [
+      "Open",
+      "The town calls this an [all-season hike](https://www.whistler.ca/parks-recreation-culture/trails/multi-use-trail-network/). It doesn't say that it clears the path, so expect snow and ice."
+    ],
+    [
+      "Footing",
+      "Wear snow boots. [Happiest Outdoors](https://happiestoutdoors.ca/whistler-train-wreck-hike/) advises slip-on ice spikes from November to March, and says that you may need snowshoes from December to February."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December."
+    ],
+    [
+      "Driving",
+      "[Winter tires](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) are required on most BC highways from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "From Highway 99 at Function Junction, take Cheakamus Lake Road to Legacy Way, then go right onto Jane Lakes Road. The main parking area is on the right.",
+    "By bus from Whistler Village, routes 10 and 20 stop on Legacy Way at the hostel. From there, walk through Bayly Park to the trail."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.0808,-123.0452",
+  "before_you_go": [
+    [
+      "Closures and warnings",
+      "Whistler advisories",
+      "https://www.whistler.ca/advisories/"
+    ],
+    [
+      "Trail map",
+      "Train Wreck map, Resort Municipality of Whistler",
+      "https://www.whistler.ca/wp-content/uploads/2025/TrainWreck_Pamphlet-Map_Dec.2024.pdf"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Jane Lakes Road"
+    ],
+    [
+      0.4,
+      "Train Wreck Express"
+    ],
+    [
+      0.63,
+      "Suspension bridge"
+    ],
+    [
+      "end",
+      "Boxcars"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018. You can't see the bridge or the boxcars in it, but a label marks where the boxcars are.",
+    "line_starts": 9.32,
+    "line_runs": 8.18,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.061,
+      50.0755,
+      -123.0415,
+      50.088
+    ],
+    "contour_ft": 50,
+    "labels": [
+      {
+        "text": "Cheakamus River",
+        "at": [
+          -123.0597,
+          50.0771
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Bridge",
+        "at": [
+          -123.054,
+          50.0806
+        ]
+      },
+      {
+        "text": "Jane Lakes Road",
+        "at": [
+          -123.05,
+          50.0788
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        0,
+        -30,
+        "middle"
+      ],
+      "end": [
+        0,
+        54,
+        "middle"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Resort Municipality of Whistler",
+      "https://www.whistler.ca/parks-recreation-culture/trails/multi-use-trail-network/"
+    ],
+    [
+      "",
+      "Tourism Whistler",
+      "https://www.whistler.com/blog/post/whistler-train-wreck-hike/"
+    ],
+    [
+      "",
+      "Whistler Museum",
+      "https://whistlermuseum.org/category/whistler-train-wreck/"
+    ],
+    [
+      "",
+      "Happiest Outdoors",
+      "https://happiestoutdoors.ca/whistler-train-wreck-hike/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy).",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026",
+  "map_name": [
+    "Train",
+    "Wreck Trail"
+  ]
+}
