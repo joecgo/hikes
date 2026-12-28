@@ -37,8 +37,7 @@
     "file": "video.mp4",
     "poster": "poster.jpg",
     "line_starts": 9.32,
-    "line_runs": 70.7,
-    "note": "This is the first part. The full video is coming soon."
+    "line_runs": 70.7
   },
   "map": {
     "box": [-122.3165, 48.7155, -122.2885, 48.7350],

@@ -39,7 +39,7 @@ for (const flight of document.querySelectorAll('.flight')) {
     done.setAttribute('points', live ? route.slice(0, a + 1).concat([[x, y]]).join(' ') : '');
   };
   const tick = () => { show(); if (!video.paused && !video.ended) requestAnimationFrame(tick); };
-  for (const e of ['play', 'seeked', 'timeupdate', 'loadedmetadata']) video.addEventListener(e, e === 'play' ? tick : show);
+  for (const e of ['play', 'seeking', 'seeked', 'timeupdate', 'loadedmetadata']) video.addEventListener(e, e === 'play' ? tick : show);
 
   const reach = () => { // a stop past the end of the video can't be jumped to
     if (isFinite(video.duration)) for (const s of stops) s.disabled = timeAt(+s.dataset.part) > video.duration;

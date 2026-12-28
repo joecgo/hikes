@@ -17,9 +17,10 @@ build.py needs only Python, so the website's own build can run it.
 ## Video
 The pages want an H.264 mp4 with its index at the front. This makes one from the 1080p render:
 
-    ffmpeg -i full.mp4 -an -vf scale=1280:-2 -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart video.mp4
+    ffmpeg -i full.mp4 -an -vf scale=1280:-2 -c:v libx264 -preset medium -crf 27 -pix_fmt yuv420p -movflags +faststart video.mp4
 
-GitHub refuses files over 100 MB. Chanterelle's `video.mp4` is the first 28 seconds for now. The full video replaces it under the same name; then delete `note` in its `trail.json`.
+GitHub refuses files over 100 MB. At these settings 100 seconds comes to about 21 MB. An optional `"note"` in the `video` part of `trail.json` shows a line under the video.
+Replace a video in as few commits as possible: every version stays in the history.
 
 ## Facts
 Each trail's `sources` list names the page behind each fact, and `checked` says when it was read.
