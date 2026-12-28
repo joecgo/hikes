@@ -4,7 +4,7 @@
   "destination": "Overlook",
   "summary": "Switchbacks through mossy forest to an overlook above Lake Whatcom.",
   "about": [
-    "This flyover covers the trail from its start to the Chanterelle Overlook. It climbs almost the whole way, on long switchbacks through forest, and crosses the Wickersham Truck Trail three times.",
+    "This video follows the trail from its start to the Chanterelle Overlook. It climbs almost the whole way, on long switchbacks through forest, and crosses the Wickersham Truck Trail three times.",
     "From the overlook you see Lake Whatcom below and Lookout Mountain across it, with Bellingham Bay and the San Juan Islands beyond. The trail itself goes on past the overlook, to 5 miles from the trailhead and about 2,200 feet of climbing in all."
   ],
   "card": ["4.8 mi round trip", "1,030 ft climb"],
@@ -34,11 +34,11 @@
     ["end", "Chanterelle Overlook"]
   ],
   "video": {
-    "file": "flyover.mp4",
+    "file": "video.mp4",
     "poster": "poster.jpg",
     "line_starts": 9.32,
     "line_runs": 70.7,
-    "note": "This is the first part. The full flyover is coming soon."
+    "note": "This is the first part. The full video is coming soon."
   },
   "map": {
     "box": [-122.3165, 48.7155, -122.2885, 48.7350],

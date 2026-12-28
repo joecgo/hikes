@@ -16,7 +16,7 @@ def page(title, description, body, up, image=None, address=''):
     style = f'<style>\n{fonts(lambda n: "data:font/woff2;base64," + base64.b64encode(open(f"{here}/assets/fonts/{n}.woff2", "rb").read()).decode())}{read("assets/hikes.css")}</style>' if preview else f'<link rel="stylesheet" href="{up}assets/hikes.css">'
     script = f'<script>\n{read("assets/hikes.js")}{ROUTER}</script>' if preview else f'<script src="{up}assets/hikes.js" defer></script>'
     social = '' if preview else f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(description)}">\n<meta property="og:type" content="website">\n<meta property="og:url" content="{HOME}hikes/{address}">\n' + (f'<meta property="og:image" content="{HOME}hikes/{image}">\n' if image else '')
-    search = '<meta name="claude:search" content="Website for hikers: a list of trail flyover videos and a page for one trail. Playing the video moves a dot along an elevation profile and a contour map. Dark, square-cornered style. Also: trail guide, hiking map, drone-style trail video.">\n' if preview else ''
+    search = '<meta name="claude:search" content="Website for hikers: a list of trail videos and a page for one trail. Playing the video moves a dot along an elevation profile and a contour map. Dark, square-cornered style. Also: trail guide, hiking map, drone-style trail video.">\n' if preview else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -64,7 +64,7 @@ def trail(name, t, base):
 
 <figure class="flight" id="flight-{name}">
   <script type="application/json">{data}</script>
-  <video src="{base}{v['file']}" poster="{base}{v['poster']}" width="1280" height="720" controls playsinline preload="metadata" aria-label="Flyover of the {e(t['name'])}, from the start to the {e(t['destination'].lower())}. A blue line follows the trail."></video>
+  <video src="{base}{v['file']}" poster="{base}{v['poster']}" width="1280" height="720" controls playsinline preload="metadata" aria-label="Video of the {e(t['name'])}, from the start to the {e(t['destination'].lower())}. A blue line follows the trail."></video>
   <p class="readout"><span><b class="miles">0.00</b> mi</span><span><b class="feet">{g['start_ft']:,}</b> ft</span></p>
   <div class="climb"><p class="label">The climb</p>
     <div class="plot" data-range="{low} {high}"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Height along the trail, from {g['start_ft']:,} feet at the start to {g['end_ft']:,} feet at the {e(t['destination'].lower())}.">

@@ -42,7 +42,7 @@ a:hover { text-decoration-thickness: 2px; }
 .card:hover h2 a { text-decoration: underline; }
 .card .stats { font-family: var(--mono); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 2px 20px; }
 
-/* The flyover: video, map and climb move together */
+/* The video, map and climb move together */
 .flight { display: grid; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); }
 .flight > * { min-width: 0; }
 .flight video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #101415; }
