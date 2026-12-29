@@ -1,0 +1,184 @@
+{
+  "name": "Ski Jump Climb",
+  "needs": [
+    "snowshoes",
+    "ticket"
+  ],
+  "place": "Whistler Olympic Park, Whistler, BC",
+  "destination": "Ski jumps",
+  "summary": "A steady snowshoe climb to the top of the ski jumps from the 2010 Winter Olympics.",
+  "summary_credit": "Ski Jump Climb description based on [Whistler Olympic Park](https://www.whistlerolympicpark.com/sites/default/files/2024-12/WSLG6799_WOP_Snowshoemap_2024_v7.pdf_v2.pdf).",
+  "about": [
+    "This video starts at the day lodge of Whistler Olympic Park, crosses the edge of the cross-country stadium and climbs through the trees to the top of the ski jumps. The [park's snowshoe map](https://www.whistlerolympicpark.com/sites/default/files/2024-12/WSLG6799_WOP_Snowshoemap_2024_v7.pdf_v2.pdf) rates it green, the easy grade, and marks it as one of its top recommended trails.",
+    "The first stretch, across the stadium, isn't in the map data, so the line there only roughly follows the course on the park's own map. Go by the signs. The trail crosses ski trails: look both ways, and don't step on the ski tracks."
+  ],
+  "card": [
+    "1.2 mi round trip",
+    "440 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "1.2 mi round trip",
+      "The mapped path in the video measures {miles} mi ({km} km) each way. The park lists the trail as 0.94 km."
+    ],
+    [
+      "Climb",
+      "{both} ft round trip",
+      "Nearly all of it on the way up."
+    ],
+    [
+      "Time",
+      "20 to 60 minutes",
+      "By the park's estimate."
+    ],
+    [
+      "Ticket",
+      "CA$20 for an adult",
+      "CA$12 for ages 7 to 18, free for 6 and under."
+    ],
+    [
+      "Dogs",
+      "Not on this trail",
+      "The park has other snowshoe trails for dogs, with their own CA$8 ticket."
+    ]
+  ],
+  "winter": [
+    [
+      "Open or closed",
+      "The trail needs enough snow. On December 28, 2026 the [park's trail report](https://www.whistlerolympicpark.com/conditions) listed it as closed, with 3 of 11 snowshoe trails open. Check the report on the day."
+    ],
+    [
+      "Snowshoes",
+      "The park requires [snowshoes](https://www.whistlerolympicpark.com/things-to-do/snowshoeing) on its snowshoe trails, and rents them at the day lodge."
+    ],
+    [
+      "Season",
+      "Winter runs from [December 5, 2026 to April 4, 2027](https://www.whistlerolympicpark.com/hours-directions), from 9 a.m. to 5 p.m. and later on some evenings."
+    ],
+    [
+      "Stay on the trail",
+      "The slope below the jumps is marked on the park's map as a closed avalanche area."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December."
+    ],
+    [
+      "Driving",
+      "[Winter tires or chains](https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31) are required on the Sea to Sky Highway from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The park is at 1500 Callaghan Valley Road, about 15 minutes by car from Function Junction. Parking is free.",
+    "It has its own ticket. The neighboring Callaghan ski area, with Alexander Falls, is a separate network."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.1392,-123.1140",
+  "before_you_go": [
+    [
+      "Open trails today",
+      "Trail report, Whistler Olympic Park",
+      "https://www.whistlerolympicpark.com/conditions"
+    ],
+    [
+      "Tickets",
+      "Snowshoe day tickets, Whistler Olympic Park",
+      "https://www.whistlerolympicpark.com/tickets-passes/snowshoe-day-tickets"
+    ],
+    [
+      "Printable map",
+      "Snowshoe map, Whistler Olympic Park",
+      "https://www.whistlerolympicpark.com/sites/default/files/2024-12/WSLG6799_WOP_Snowshoemap_2024_v7.pdf_v2.pdf"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, day lodge"
+    ],
+    [
+      "end",
+      "Ski jumps"
+    ]
+  ],
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.11571,
+      50.1352,
+      -123.10449,
+      50.1424
+    ],
+    "contour_ft": 50,
+    "labels": [
+      {
+        "text": "Stadium",
+        "at": [
+          -123.1127,
+          50.1416
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        -26,
+        8,
+        "end"
+      ],
+      "end": [
+        0,
+        44,
+        "middle"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Whistler Olympic Park, snowshoeing",
+      "https://www.whistlerolympicpark.com/things-to-do/snowshoeing"
+    ],
+    [
+      "",
+      "trail report",
+      "https://www.whistlerolympicpark.com/conditions"
+    ],
+    [
+      "",
+      "tickets",
+      "https://www.whistlerolympicpark.com/tickets-passes/snowshoe-day-tickets"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "map_name": [
+    "Ski Jump Climb"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018.",
+    "line_starts": 9.32,
+    "line_runs": 6.46,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

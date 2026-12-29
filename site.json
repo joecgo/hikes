@@ -7,33 +7,22 @@
         "nairn-falls",
         "valley-trail",
         "function-junction",
-        "cheakamus-river"
+        "cheakamus-river",
+        "ski-jump-climb"
       ],
       "map": {
         "center": [
-          -122.935,
-          50.198
+          -122.98,
+          50.0005
         ],
-        "km": 36,
-        "contour_ft": 1000,
+        "km": 80,
+        "contour_ft": 2000,
         "heights": "canada",
         "landmarks": [
           [
-            "Whistler Village",
+            "Whistler",
             -122.956,
             50.1147,
-            "town"
-          ],
-          [
-            "Creekside Village",
-            -122.9905,
-            50.0945,
-            "town"
-          ],
-          [
-            "Pemberton",
-            -122.8081,
-            50.3204,
             "town"
           ],
           [
@@ -43,8 +32,14 @@
             "road"
           ]
         ],
+        "bar": "left",
         "sides": {
-          "Pemberton": "left"
+          "nairn-falls": "left",
+          "ski-jump-climb": "left",
+          "Whistler": "above"
+        },
+        "pins": {
+          "nairn-falls": 1
         }
       },
       "closer": [
@@ -77,21 +72,56 @@
             ]
           ],
           "pins": {
+            "cheakamus-river": 0.5,
             "valley-trail": 0.44,
-            "train-wreck": 0.55,
             "function-junction": 0.36,
-            "cheakamus-river": 0.5
+            "train-wreck": 0.55
           },
           "sides": {
             "train-wreck": "below",
-            "valley-trail": "left",
-            "Highway 99": "above",
-            "Creekside\nVillage": "right",
             "function-junction": "below",
-            "cheakamus-river": "right"
+            "valley-trail": "left",
+            "cheakamus-river": "right",
+            "Highway 99": "above",
+            "Creekside\nVillage": "right"
           },
           "bar": "left",
-          "name": "Creekside"
+          "name": "Creekside",
+          "side": "right"
+        },
+        {
+          "center": [
+            -123.137,
+            49.725
+          ],
+          "km": 16,
+          "contour_ft": 500,
+          "heights": "canada",
+          "bar": "left",
+          "landmarks": [
+            [
+              "Squamish",
+              -123.155,
+              49.7016,
+              "town"
+            ],
+            [
+              "Highway 99",
+              -123.122,
+              49.745,
+              "road"
+            ],
+            [
+              "Howe Sound",
+              -123.205,
+              49.6605,
+              "water"
+            ]
+          ],
+          "sides": {},
+          "pins": {},
+          "name": "Squamish",
+          "side": "right"
         }
       ]
     },
