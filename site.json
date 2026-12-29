@@ -314,6 +314,7 @@
       "name": "Near Seattle",
       "trails": [
         "poo-poo-point",
+        "little-si",
         "rattlesnake-ledge"
       ],
       "map": {
@@ -324,6 +325,7 @@
         "km": 22,
         "contour_ft": 500,
         "sides": {
+          "little-si": "left",
           "rattlesnake-ledge": "left",
           "poo-poo-point": "right"
         },

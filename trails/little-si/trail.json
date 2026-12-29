@@ -1,0 +1,127 @@
+{
+  "name": "Little Si",
+  "place": "Mount Si Conservation Area, King County, WA",
+  "destination": "Summit",
+  "summary": "A forest trail past boulders and climbing cliffs, with a steep finish to a rocky summit above the valley.",
+  "summary_credit": "Little Si description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/little-si).",
+  "about": [
+    "This hike starts at the Little Si parking lot with a short, steep climb. The trail then levels out and passes both ends of the Boulder Garden Loop. Stay left at each one.",
+    "It goes on through deep forest below the climbing cliffs, then curves around the back of the hill for a steep last climb to the summit. The [Washington Trails Association](https://www.wta.org/go-hiking/hikes/little-si) describes a view of the valley, with Mount Si and Mount Washington on a clear day."
+  ],
+  "card": [
+    "4 mi round trip",
+    "1,260 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "4 mi round trip",
+      "{miles} mi each way, measured on the mapped path. The Washington Trails Association gives 3.7 mi in all."
+    ],
+    [
+      "Climb",
+      "1,260 ft",
+      "1,160 ft on the way there and 100 ft on the way back."
+    ],
+    [
+      "Parking pass",
+      "Discover Pass",
+      "Needed on every car."
+    ],
+    [
+      "Hours",
+      "Daytime only",
+      "The state's rule for the whole conservation area."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      ""
+    ]
+  ],
+  "getting_there": [
+    "From I-90, take exit 32 at North Bend and go north on 436th Avenue SE for half a mile. Turn left on SE North Bend Way, and after 0.3 miles turn right on SE Mount Si Road. The main lot is 0.4 miles ahead on the left.",
+    "Both lots can be full on weekends. The overflow lot is just west of the main one, and a trail joins them. There are toilets at the main lot."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=47.4867,-121.7535",
+  "before_you_go": [
+    [
+      "Closures and rules",
+      "Mount Si Conservation Area, Department of Natural Resources",
+      "https://dnr.wa.gov/natural-areas/natural-resources-conservation-areas/mount-si-natural-resources-conservation-area"
+    ],
+    [
+      "Discover Pass",
+      "Where to buy one",
+      "https://discoverpass.wa.gov"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/little-si"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=47.4987&textField2=-121.756"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance, view and directions",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/little-si"
+    ],
+    [
+      "Pass, dogs and day use",
+      "Washington State Department of Natural Resources",
+      "https://dnr.wa.gov/natural-areas/natural-resources-conservation-areas/mount-si-natural-resources-conservation-area"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 16.16,
+    "line_eases": [
+      1.9,
+      2.6
+    ],
+    "miles": 1.99
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -121.77155,
+      47.48422,
+      -121.73957,
+      47.50535
+    ],
+    "contour_ft": 100,
+    "labels": []
+  },
+  "stops": [
+    [
+      0,
+      "Start"
+    ],
+    [
+      0.32,
+      "Boulder Garden Loop"
+    ],
+    [
+      0.53,
+      "Boulder Garden Loop again"
+    ],
+    [
+      "end",
+      "Summit"
+    ]
+  ]
+}
