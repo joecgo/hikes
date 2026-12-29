@@ -237,7 +237,8 @@
           ]
         ],
         "sides": {
-          "fragrance-lake": "left"
+          "fragrance-lake": "below",
+          "raptor-ridge": "above"
         }
       }
     }

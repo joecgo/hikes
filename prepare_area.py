@@ -46,9 +46,9 @@ for p in getattr(merged, 'geoms', [merged]):
     rings = [to(x.coords) for x in (p.exterior, *p.interiors)]
     if area(rings[0]) > 150: lines['water'] += ''.join(path(thin(a, 1), True) for a in rings if area(a) > 40)
 for r in raw['road']:
-    if r['class'] in ('motorway', 'trunk', 'primary'):
+    if r['class'] in m.get('roads', ('motorway', 'trunk', 'primary')):
         a = to(r['geom']['coordinates'])
         if ((a > -40) & (a < [2040, 1040])).all(1).any(): lines['road'] += path(thin(a, .7))
-out = f'areas/{name.lower().replace(" ", "-")}{"" if not which else "-closer" if which == 1 else f"-closer-{which}"}.json'
+out = f'areas/{name.lower().replace(".", "").replace(" ", "-")}{"" if not which else "-closer" if which == 1 else f"-closer-{which}"}.json'
 json.dump(dict(west=W, north=N, kx=round(kx, 3), ky=round(ky, 3), lines=lines), open(out, 'w'), separators=(',', ':'))
 print(out, [round(v, 3) for v in (W, S, E, N)], {k: len(v) for k, v in lines.items()})

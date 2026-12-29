@@ -15,7 +15,7 @@ def named(p):
 site = json.loads(read('site.json'))
 if preview:
     for s in site['sections']: s['trails'] += s.get('upcoming', [])   # hikes that only the private preview shows
-slug = lambda s: s['name'].lower().replace(' ', '-')
+slug = lambda s: s['name'].lower().replace('.', '').replace(' ', '-')
 HOME = 'https://joecgo.com/'
 FONTS = [('Bai Jamjuree', '500', 'bai-jamjuree-500'), ('Bai Jamjuree', '600', 'bai-jamjuree-600'), ('Nunito Sans', '200 1000', 'nunito-sans'), ('JetBrains Mono', '100 800', 'jetbrains-mono')]
 
@@ -89,12 +89,14 @@ def area_map(s, m, file, lines, trails, about, boxes=()):
     def put_text(words, x): return ''.join(f'<tspan x="{x:.0f}" dy="{"1.1em" if i else 0}">{e(w)}</tspan>' for i, w in enumerate(words)) if len(words) > 1 else e(words[0])
     taken = []   # boxes that a name may not cover
     def clash(b): return sum(max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1])) for c in taken) + 1e4 * max(0, (350 if boxes else 510) - b[0], b[2] - (1650 if boxes else 1490), 10 - b[1], b[3] - 990)
-    def spot(x, y, words, size, gap, side=None):
-        """right, left, below or above the point: the side that the map's `sides` names, or the first with room."""
+    def spot(x, y, words, size, gap, side=None, nudge=None):
+        """right, left, below or above the point: the side that the map's `sides` names, moved by its `nudge`, or the first with room."""
         w, h, more = wide(words, size), size * (1.15 + 1.1 * (len(words) - 1)), size * 1.1 * (len(words) - 1)
         sides = [(x + gap, y + size * .35 - more / 2, 'start', x + gap), (x - gap, y + size * .35 - more / 2, 'end', x - gap - w), (x, y + gap + size * .8, 'middle', x - w / 2), (x, y - gap - size * .1 - more, 'middle', x - w / 2)]
-        tx, ty, anchor, left = sides[('right', 'left', 'below', 'above').index(side)] if side else min(sides, key=lambda q: clash((q[3], q[1] - size * .85, q[3] + w, q[1] - size * .85 + h)))
+        if side: tx, ty, anchor, left = sides[('right', 'left', 'below', 'above').index(side)]; dx, dy = nudge or (0, 0); tx += dx; left += dx; ty += dy
+        else: tx, ty, anchor, left = min(sides, key=lambda q: clash((q[3], q[1] - size * .85, q[3] + w, q[1] - size * .85 + h)))
         b = (left, ty - size * .85, left + w, ty - size * .85 + h); taken.append(b)
+        if left < (333 if boxes else 500) or left + w > (1667 if boxes else 1500): sys.exit(f'{" ".join(words)} is cut off on a phone, which shows only the middle of the {s["name"]} map: change its side in site.json')
         return f'x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anchor}">{put_text(words, tx)}</text>', b
     def pin(n):
         """where the hike starts, or as far along it as `pins` says, where two hikes start side by side"""
@@ -114,7 +116,7 @@ def area_map(s, m, file, lines, trails, about, boxes=()):
         frame += f'<a href="#{to}"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><rect x="{min(l, text[0]):.0f}" y="{text[1] - 45:.0f}" width="{max(r, text[2]) - min(l, text[0]):.0f}" height="{text[3] - text[1] + 90:.0f}"/><text class="hike" {place}</a>'
     hikes = ''; put = {}
     for n, (x, y) in pins.items():
-        place, (l, t, r, b) = spot(x, y, title(n), big, 28, m.get('sides', {}).get(n)); put[n] = place, (min(l, x - 24), min(t, y - 24), max(r, x + 24), max(b, y + 24))
+        place, (l, t, r, b) = spot(x, y, title(n), big, 28, m.get('sides', {}).get(n), m.get('nudge', {}).get(n)); put[n] = place, (min(l, x - 24), min(t, y - 24), max(r, x + 24), max(b, y + 24))
     for n, (x, y) in pins.items():
         place, (l, t, r, b) = put[n]; up, down = t - (45 if boxes else 30), b + (45 if boxes else 30)   # room for a finger, up to halfway to a neighbor
         for o, (_, q) in put.items():
@@ -122,7 +124,7 @@ def area_map(s, m, file, lines, trails, about, boxes=()):
                 if pins[o][1] < y: up = max(up, (q[3] + t) / 2)
                 else: down = min(down, (b + q[1]) / 2)
         hikes += f'<a href="{"#" + n if preview else n + "/"}" aria-label="{e(trails[n]["name"])}"><rect x="{l:.0f}" y="{up:.0f}" width="{r - l:.0f}" height="{down - up:.0f}"/><polyline class="way" points="{way[n]}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{14 if boxes else 10}"/><text class="hike" {place}</a>'
-    names = ''.join((f'<circle class="town" cx="{x:.0f}" cy="{y:.0f}" r="7"/>' if kind == 'town' else '') + f'<text class="{kind}" {spot(x, y, words.split(chr(10)), small, (26 if boxes else 16) if kind != "water" else 0, m.get('sides', {}).get(words))[0]}' for words, x, y, kind in marks)
+    names = ''.join((f'<circle class="town" cx="{x:.0f}" cy="{y:.0f}" r="7"/>' if kind == 'town' else '') + f'<text class="{kind}" {spot(x, y, words.split(chr(10)), small, (26 if boxes else 16) if kind != "water" else 0, m.get('sides', {}).get(words), m.get('nudge', {}).get(words))[0]}' for words, x, y, kind in marks)
     miles = 10 if m['km'] > 60 else 5 if m['km'] > 20 else 1; bar = miles * 1609.344 / m['km']; right = (370 if boxes else 530) + bar if m.get('bar') == 'left' else 1470
     return f'''<svg{' class="far"' if boxes else ''} viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" role="group" aria-label="{e(about)}">
   <path class="thin" d="{a['lines']['thin']}"/><path class="water" d="{a['lines']['water']}"/><path class="road" d="{a['lines']['road']}"/>

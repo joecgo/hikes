@@ -27,9 +27,21 @@ def to_map(p): p = np.asarray(p, float); return np.c_[(p[:, 0] - W) * kx * k, (N
 # --- ground heights, 2 m apart
 w, h = int(width / 2), int(height / 2)
 def usgs():
-    url = 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?' + urllib.parse.urlencode(
-        dict(bbox=f'{W},{S},{E},{N}', bboxSR=4326, imageSR=4326, size=f'{w},{h}', format='tiff', pixelType='F32', interpolation='RSP_BilinearInterpolation', adjustAspectRatio='false', f='image'))
-    return np.array(Image.open(io.BytesIO(urllib.request.urlopen(url, timeout=120).read())), float)
+    """in pieces of about 1,000 points, each tried a few times, because the service often fails on big pictures"""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    xs = np.linspace(0, w, max(1, round(w / 1000)) + 1).astype(int); ys = np.linspace(0, h, max(1, round(h / 1000)) + 1).astype(int); out = np.zeros((h, w))
+    def piece(box):
+        l, t, r, b = box
+        url = 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?' + urllib.parse.urlencode(
+            dict(bbox=f'{W + (E - W) * l / w},{N - (N - S) * b / h},{W + (E - W) * r / w},{N - (N - S) * t / h}', bboxSR=4326, imageSR=4326, size=f'{r - l},{b - t}', format='tiff', pixelType='F32', interpolation='RSP_BilinearInterpolation', adjustAspectRatio='false', f='image'))
+        for again in range(6):
+            try: out[t:b, l:r] = np.array(Image.open(io.BytesIO(urllib.request.urlopen(url, timeout=60).read())), float); return
+            except Exception:
+                if again == 5: raise
+                time.sleep(3)
+    with ThreadPoolExecutor(4) as pool: list(pool.map(piece, [(l, t, r, b) for l, r in zip(xs, xs[1:]) for t, b in zip(ys, ys[1:])]))
+    return out
 def canada():
     """1 m lidar heights where they exist (HRDEM mosaic, tile 2_4: southern British Columbia), and the 30 m model around them"""
     import rasterio
