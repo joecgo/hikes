@@ -1,9 +1,10 @@
 """Builds the hikes pages with nothing but Python's own library.
 usage: python3 build.py OUT             the site: OUT/index.html, OUT/<trail>/index.html and their files
+       python3 build.py OUT --pages TOP the same, and each folder in `pages` as TOP/<page>/index.html, where TOP holds OUT as `hikes`
        python3 build.py OUT --preview   one page that holds every view, for a private preview"""
 import base64, hashlib, html, json, os, re, shutil, sys
 
-here = os.path.dirname(os.path.abspath(__file__)); out = sys.argv[1]; preview = '--preview' in sys.argv
+here = os.path.dirname(os.path.abspath(__file__)); out = sys.argv[1]; preview = '--preview' in sys.argv; top = sys.argv[sys.argv.index('--pages') + 1] if '--pages' in sys.argv else None
 def read(p): return open(os.path.join(here, p), encoding='utf-8').read()
 e = lambda s: html.escape(str(s))
 def rich(s): return re.sub(r'\[([^\]]+)\]\((https://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', e(s))   # [words](address) becomes a link
@@ -21,10 +22,10 @@ FONTS = [('Bai Jamjuree', '500', 'bai-jamjuree-500'), ('Bai Jamjuree', '600', 'b
 def fonts(url): return ''.join(f'@font-face{{font-family:"{f}";font-weight:{w};font-display:swap;src:url({url(n)}) format("woff2")}}\n' for f, w, n in FONTS)
 def ext(url, text, cls=''): return f'<a{cls} href="{e(url)}" target="_blank" rel="noopener">{e(text)} ↗</a>'
 
-def page(title, description, body, up, image=None, address=''):
+def page(title, description, body, up, image=None, address='hikes/'):
     style = f'<style>\n{fonts(lambda n: "data:font/woff2;base64," + base64.b64encode(open(f"{here}/assets/fonts/{n}.woff2", "rb").read()).decode())}{read("assets/hikes.css")}</style>' if preview else f'<link rel="stylesheet" href="{up}assets/{named("assets/hikes.css")}">'
     script = f'<script>\n{read("assets/hikes.js")}{ROUTER}</script>' if preview else f'<script src="{up}assets/{named("assets/hikes.js")}" defer></script>'
-    social = '' if preview else f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(description)}">\n<meta property="og:type" content="website">\n<meta property="og:url" content="{HOME}hikes/{address}">\n' + (f'<meta property="og:image" content="{HOME}hikes/{image}">\n' if image else '')
+    social = '' if preview else f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(description)}">\n<meta property="og:type" content="website">\n<meta property="og:url" content="{HOME}{address}">\n' + (f'<meta property="og:image" content="{HOME}hikes/{image}">\n' if image else '')
     search = '<meta name="claude:search" content="Website for hikers: a list of trail videos and a page for each trail. Playing the video moves a dot along an elevation profile and a contour map. Dark, square-cornered style. Also: trail guide, hiking map, drone-style trail video.">\n' if preview else ''
     return f'''<!doctype html>
 <html lang="en">
@@ -201,14 +202,14 @@ def trail(name, t, base, section):
   <p>{' · '.join(rich(c) for c in t['credits'])}</p></div>
 </main>'''
 
-def extra(name, p, trails, base):
+def extra(p, trails, base):
     """a page of its own with pictures and steps, reached only by its address"""
     def one(r):
-        t = trails[r['trail']]; link = f'{HOME}hikes/{r["trail"]}/' if preview else f'../{r["trail"]}/'
+        t = trails[r['trail']]; link = f'../hikes/{r["trail"]}/'
         return f'''<div><h2><a href="{link}">{e(t["name"])}</a></h2><p class="stats">{"".join(f"<span>{e(s)}</span>" for s in t["card"])}</p><p>{e(r["text"])}</p></div>'''
     credits = list(dict.fromkeys(c for r in p['routes'] for c in trails[r['trail']]['credits']))
     return f'''<main class="wrap way-there">
-<div class="title"><p class="back"><a href="../">← All hikes</a></p><h1>{e(p['title'])}</h1><p>{e(p['place'])}</p><p>{e(p['intro'])}</p></div>
+<div class="title"><p class="back"><a href="../hikes/">← All hikes</a></p><h1>{e(p['title'])}</h1><p>{e(p['place'])}</p><p>{e(p['intro'])}</p></div>
 <img src="{base(p['image'])}" width="1800" height="1600" alt="{e(p['alt'])}">
 <ol>{''.join(f'<li>{e(s)}</li>' for s in p['steps'])}</ol>
 <section class="joins">{''.join(map(one, p['routes']))}</section>
@@ -239,12 +240,13 @@ def media(n, t):
 for n, t in trails: media(n, t)
 if preview: write('index.html', page('Hikes', site['description'], index(dict(trails)) + ''.join(trail(n, t, n + '/', section[n]) for n, t in trails), ''))
 else:
-    for n in sorted(os.listdir(f'{here}/pages')):
-        p = json.loads(read(f'pages/{n}/page.json')); os.makedirs(f'{out}/{n}', exist_ok=True)
-        shutil.copyfile(f'{here}/pages/{n}/{p["image"]}', f'{out}/{n}/{named(f"pages/{n}/{p["image"]}")}')
-        write(f'{n}/index.html', page(f'{p["title"]} · Hikes', p['intro'], extra(n, p, dict(trails), lambda f: named(f'pages/{n}/{f}')), '../', address=f'{n}/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))
+    for n in sorted(os.listdir(f'{here}/pages')) if top else []:
+        p = json.loads(read(f'pages/{n}/page.json')); os.makedirs(f'{top}/{n}')   # stops if the site has something there already
+        shutil.copyfile(f'{here}/pages/{n}/{p["image"]}', f'{top}/{n}/{named(f"pages/{n}/{p["image"]}")}')
+        words = page(f'{p["title"]} · Hikes', p['intro'], extra(p, dict(trails), lambda f: named(f'pages/{n}/{f}')), '../hikes/', address=f'{n}/')
+        open(f'{top}/{n}/index.html', 'w', encoding='utf-8').write(words.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))
     write('index.html', page('Hikes', site['description'], index(dict(trails)), '', f'{site["cover"]}/' + named(f'trails/{site["cover"]}/card.jpg')))
-    for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, '', section[n]), '../', f'{n}/' + named(f'trails/{n}/{t["video"]["poster"]}'), f'{n}/'))
+    for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, '', section[n]), '../', f'{n}/' + named(f'trails/{n}/{t["video"]["poster"]}'), f'hikes/{n}/'))
     os.makedirs(f'{out}/assets/fonts', exist_ok=True)
     write('assets/' + named('assets/hikes.css'), fonts(lambda n: f'fonts/{n}.woff2') + read('assets/hikes.css')); write('assets/' + named('assets/hikes.js'), read('assets/hikes.js'))
     write('assets/hikes.js', read('assets/refresh.js'))   # the script's old address, which pages saved before the marked names still ask for
