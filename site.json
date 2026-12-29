@@ -251,6 +251,66 @@
       }
     },
     {
+      "name": "Mt. Baker",
+      "trails": [
+        "heliotrope-ridge"
+      ],
+      "map": {
+        "center": [
+          -121.775,
+          48.85
+        ],
+        "km": 27,
+        "contour_ft": 1000,
+        "sides": {
+          "Mount\nShuksan": "left",
+          "heliotrope-ridge": "above"
+        },
+        "landmarks": [
+          [
+            "Glacier",
+            -121.944,
+            48.8885,
+            "town"
+          ],
+          [
+            "Mount Baker",
+            -121.8144,
+            48.7767,
+            "town"
+          ],
+          [
+            "Mount\nShuksan",
+            -121.6035,
+            48.8312,
+            "town"
+          ],
+          [
+            "Mount Baker Highway",
+            -121.76,
+            48.925,
+            "road"
+          ]
+        ],
+        "roads": [
+          "motorway",
+          "trunk",
+          "primary",
+          "secondary"
+        ],
+        "nudge": {
+          "heliotrope-ridge": [
+            55,
+            0
+          ],
+          "Mount\nShuksan": [
+            0,
+            56
+          ]
+        }
+      }
+    },
+    {
       "name": "Near Seattle",
       "trails": [
         "poo-poo-point",

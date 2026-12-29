@@ -1,0 +1,157 @@
+{
+  "name": "Heliotrope Ridge",
+  "place": "Mt. Baker-Snoqualmie National Forest, Whatcom County, WA",
+  "destination": "Overlook",
+  "finish": "the overlook",
+  "summary": "A forest and creek hike to the edge of the Coleman Glacier, below the summit of Mount Baker.",
+  "summary_credit": "Heliotrope Ridge description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/heliotrope-ridge).",
+  "about": [
+    "This hike starts at the trailhead on Glacier Creek Road and climbs through big trees, over several creeks, to the signed junction with the Climbers' Trail. It keeps left there, crosses Heliotrope Creek and ends in the meadows beside the Coleman Glacier.",
+    "Expect wet feet at Heliotrope Creek. The [Washington Trails Association](https://www.wta.org/go-hiking/hikes/heliotrope-ridge) calls it the most serious crossing on the trail: usually ankle deep, but fast, with slick rocks, and higher in the afternoon.",
+    "Stay off the glacier itself. The ice moves and is unstable."
+  ],
+  "card": [
+    "5.2 mi round trip",
+    "1,750 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "5.2 mi round trip",
+      "{miles} mi each way, measured on the mapped path. The Washington Trails Association gives 5.5 mi in all."
+    ],
+    [
+      "Climb",
+      "1,750 ft",
+      "1,720 ft on the way there and 40 ft on the way back."
+    ],
+    [
+      "Season",
+      "Late July through September",
+      "The best months, says Hiking Washington. Snow usually covers the upper trail into July."
+    ],
+    [
+      "Parking pass",
+      "Northwest Forest Pass",
+      "$5 a day or $30 a year. An America the Beautiful pass works too."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      ""
+    ]
+  ],
+  "winter_title": "Right now",
+  "winter": [
+    [
+      "Winter road",
+      "Glacier Creek Road (Forest Road 39) is part of a Sno-Park in winter. The [Forest Service](https://www.fs.usda.gov/r06/mbs/recreation/heliotrope-ridge-trailhead) says the trailhead is reached by snowmobile, on a groomed trail. [State Parks](https://parks.wa.gov/node/780) lists the grooming from December 1 through March 31."
+    ],
+    [
+      "Flood repairs",
+      "The road [reopened to cars](https://www.cascadiadaily.com/2026/aug/20/glacier-creek-road-reopens-following-washout-repairs/) on August 20, 2026, after flood repairs. The Forest Service's alerts list no closure on it now."
+    ]
+  ],
+  "getting_there": [
+    "From Bellingham, take the Mount Baker Highway (State Route 542) east for 34 miles to the Glacier Public Service Center. About a mile later, turn right on Glacier Creek Road (Forest Road 39) and follow it for 8 miles. The trailhead is on the left, with toilets and no drinking water."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.8022,-121.8956",
+  "before_you_go": [
+    [
+      "Road closures",
+      "Mt. Baker-Snoqualmie National Forest alerts",
+      "https://fs.usda.gov/r06/mbs/alerts"
+    ],
+    [
+      "Passes and winter access",
+      "Heliotrope Ridge Trailhead, US Forest Service",
+      "https://www.fs.usda.gov/r06/mbs/recreation/heliotrope-ridge-trailhead"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/heliotrope-ridge"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=48.7936&textField2=-121.8617"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance and dogs",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/heliotrope-ridge"
+    ],
+    [
+      "Passes and winter road",
+      "US Forest Service, trailhead",
+      "https://www.fs.usda.gov/r06/mbs/recreation/heliotrope-ridge-trailhead"
+    ],
+    [
+      "Grooming dates",
+      "Washington State Parks",
+      "https://parks.wa.gov/node/780"
+    ],
+    [
+      "Road repairs",
+      "Cascadia Daily News",
+      "https://www.cascadiadaily.com/2026/aug/20/glacier-creek-road-reopens-following-washout-repairs/"
+    ],
+    [
+      "Season",
+      "Hiking Washington",
+      "https://hikingwashington.com/hikes/heliotrope-ridge/"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 20.37,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -121.90119,
+      48.78308,
+      -121.85629,
+      48.81276
+    ],
+    "contour_ft": 200,
+    "labels": []
+  },
+  "stops": [
+    [
+      0,
+      "Start"
+    ],
+    [
+      1.89,
+      "Kulshan Creek"
+    ],
+    [
+      2.19,
+      "Climbers' Trail"
+    ],
+    [
+      2.5,
+      "Heliotrope Creek"
+    ],
+    [
+      "end",
+      "Overlook"
+    ]
+  ]
+}
