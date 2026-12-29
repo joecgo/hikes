@@ -134,7 +134,7 @@ def key(s, trails):
 
 def index(trails):
     return f'''<main class="wrap" id="view-hikes">
-<div class="title"><h1>{e(site['title'])}</h1><nav class="jump" aria-label="Areas and pages">{''.join(f'<a href="#{slug(s)}">{e(s["name"])}</a>' for s in site['sections'])}{''.join(f'<a href="{HOME + "hikes/" if preview else ""}{n}/">{e(json.loads(read(f"pages/{n}/page.json"))["title"])}</a>' for n in sorted(os.listdir(f'{here}/pages')))}</nav></div>
+<div class="title"><h1>{e(site['title'])}</h1><nav class="jump" aria-label="Areas">{''.join(f'<a href="#{slug(s)}">{e(s["name"])}</a>' for s in site['sections'])}</nav></div>
 {''.join(f'<section class="area" id="{slug(s)}"><h2>{e(s["name"])}</h2>{where(s, trails)}{key(s, trails)}<ul class="cards">{"".join(card(n, trails[n]) for n in s["trails"])}</ul></section>' for s in site['sections'])}
 </main>'''
 
@@ -202,7 +202,7 @@ def trail(name, t, base, section):
 </main>'''
 
 def extra(name, p, trails, base):
-    """a page of its own with pictures and steps, linked beside the areas at the top of the list"""
+    """a page of its own with pictures and steps, reached only by its address"""
     def one(r):
         t = trails[r['trail']]; link = f'{HOME}hikes/{r["trail"]}/' if preview else f'../{r["trail"]}/'
         return f'''<div><h2><a href="{link}">{e(t["name"])}</a></h2><p class="stats">{"".join(f"<span>{e(s)}</span>" for s in t["card"])}</p><p>{e(r["text"])}</p></div>'''
