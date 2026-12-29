@@ -1,0 +1,129 @@
+{
+  "name": "Poo Poo Point",
+  "place": "Tiger Mountain State Forest, King County, WA",
+  "destination": "North Launch",
+  "finish": "the North Launch",
+  "summary": "A steep climb on stone steps to a grassy paraglider launch, with views over Issaquah and Lake Sammamish.",
+  "summary_credit": "Poo Poo Point description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/poo-poo-point-chirico-trail).",
+  "about": [
+    "This hike starts beside the field where paragliders land and follows the Chirico Trail. The first part is the steepest, with many stone steps through the forest, and the trail eases higher up.",
+    "The South Launch comes first, where the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/poo-poo-point-chirico-trail) says you can see Mount Rainier when the clouds allow. Poo Poo Point and the North Launch are a little farther up. From there you look northwest over Issaquah, Lake Sammamish and Bellevue, with a hint of Seattle's skyline.",
+    "Look up for landing paragliders as you cross the field, and stay out of the launch areas when pilots are getting ready."
+  ],
+  "card": [
+    "4.1 mi round trip",
+    "1,660 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "4.1 mi round trip",
+      "{miles} mi each way, measured on the mapped path. The Washington Trails Association gives 3.8 mi in all."
+    ],
+    [
+      "Climb",
+      "1,660 ft",
+      "Nearly all of it on the way there."
+    ],
+    [
+      "Parking pass",
+      "Check the sign",
+      "The Washington Trails Association says none is needed, because the lot is on county land. The Mountaineers say that a Discover Pass is."
+    ],
+    [
+      "Hours",
+      "Daytime only",
+      "The state's rule for all Tiger Mountain trailheads."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "The Department of Natural Resources' rule."
+    ]
+  ],
+  "getting_there": [
+    "From I-90 in Issaquah, take exit 17 and go south on Front Street, which becomes Issaquah-Hobart Road. The large gravel lot is on the left, about 3 miles from I-90, beside the landing field. There are portable toilets at its south end.",
+    "The lot often fills from May to October, when hikers and paraglider pilots share it."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=47.5,-122.0219",
+  "before_you_go": [
+    [
+      "Closures and rules",
+      "Tiger Mountain State Forest, Department of Natural Resources",
+      "https://www.dnr.wa.gov/Tiger"
+    ],
+    [
+      "Discover Pass",
+      "Where to buy one",
+      "https://discoverpass.wa.gov"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/poo-poo-point-chirico-trail"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=47.4992&textField2=-122.0084"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance, views, pass and directions",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/poo-poo-point-chirico-trail"
+    ],
+    [
+      "Dogs and day use",
+      "Washington State Department of Natural Resources",
+      "https://www.dnr.wa.gov/Tiger"
+    ],
+    [
+      "Pass and how full the lot gets",
+      "The Mountaineers",
+      "https://www.mountaineers.org/activities/routes-places/tiger-mountain-area-review/poo-poo-point-via-chirico-trail"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 16.51,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -122.02684,
+      47.48878,
+      -122.00371,
+      47.50407
+    ],
+    "contour_ft": 100,
+    "labels": []
+  },
+  "stops": [
+    [
+      0,
+      "Start, landing field"
+    ],
+    [
+      1.78,
+      "South Launch"
+    ],
+    [
+      "end",
+      "Poo Poo Point"
+    ]
+  ]
+}

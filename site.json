@@ -249,6 +249,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Near Seattle",
+      "trails": [
+        "poo-poo-point"
+      ],
+      "map": {
+        "center": [
+          -121.89,
+          47.48
+        ],
+        "km": 22,
+        "contour_ft": 500,
+        "sides": {
+          "poo-poo-point": "right"
+        },
+        "landmarks": [
+          [
+            "Issaquah",
+            -122.0326,
+            47.5301,
+            "town"
+          ],
+          [
+            "North Bend",
+            -121.7868,
+            47.4957,
+            "town"
+          ],
+          [
+            "I-90",
+            -121.9,
+            47.525,
+            "road"
+          ]
+        ],
+        "nudge": {
+          "poo-poo-point": [
+            0,
+            -12
+          ]
+        }
+      }
     }
   ],
   "title": "Hikes",
