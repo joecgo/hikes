@@ -1,0 +1,219 @@
+{
+  "name": "Parkhurst Ghost Town",
+  "place": "Green Lake, Whistler, BC",
+  "destination": "Ghost town",
+  "finish": "the ghost town",
+  "summary": "A forest walk to an abandoned logging town above Green Lake, with old trucks and a graffiti-covered cabin.",
+  "summary_credit": "Parkhurst Ghost Town description based on [Happiest Outdoors](https://happiestoutdoors.ca/parkhurst-ghost-town-in-whistler/).",
+  "about": [
+    "This video follows the gravel road and the [Sea to Sky Trail](https://www.hikeinwhistler.com/index.php/snowshoe/parkhurst-snowshoeing) up from the Wedgemount turnoff, over Wedge Creek, and then the Parkhurst Trail down through the forest. It ends with the loop around the old town, back where that loop starts. The video shows the way there. The way back is the same road and trail, without the town loop.",
+    "The Parkhurst family settled here in 1902. A sawmill town followed in 1926, and it was [abandoned when the mill closed in 1956](https://happiestoutdoors.ca/parkhurst-ghost-town-in-whistler/). You can still see collapsed buildings, old trucks and a cabin covered in graffiti.",
+    "Don't go into the buildings, which can collapse, and leave everything where it is. Look out for nails, broken glass and rusty metal under the snow."
+  ],
+  "card": [
+    "4.9 mi round trip",
+    "850 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "4.9 mi round trip",
+      "The video shows the way there: {miles} mi ({km} km) on the mapped path, with the loop around the town. The way back is 2.2 mi."
+    ],
+    [
+      "Climb",
+      "850 ft round trip",
+      "{climb} ft on the way in and 270 ft on the way back."
+    ],
+    [
+      "Time",
+      "3 to 5 hours",
+      "Happiest Outdoors' estimate for its own winter loop here, which is 6 km and uses some other trails."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Whistler has a leash rule."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "Expect mountain bikes when there is no snow."
+    ]
+  ],
+  "winter": [
+    [
+      "The road",
+      "The gravel road isn't plowed, and by December it is [usually too deep to drive](https://www.hikeinwhistler.com/index.php/snowshoe/parkhurst-snowshoeing). The video starts at the junction just past the Green River bridge, where you can park in most winters, and walks the road from there."
+    ],
+    [
+      "Finding the way",
+      "It is [easy to get lost](https://happiestoutdoors.ca/snowshoeing-whistler/) here in snow: some junctions are poorly signed and the markers are hard to see. Bring a map, a compass and a phone app that shows the trails."
+    ],
+    [
+      "The old bridge",
+      "Another way in crosses the closed Wedge Creek bridge. It has [large holes that snow can hide](https://www.hikeinwhistler.com/index.php/snowshoe/parkhurst-snowshoeing), and [Tourism Whistler](https://www.whistler.com/blog/post/parkhurst-whistler/) says it isn't suitable for children or inexperienced hikers. This route stays on the road and doesn't use it."
+    ],
+    [
+      "Footing",
+      "Bring snowshoes. The snow can be deep past the road."
+    ],
+    [
+      "The railway",
+      "Keep off the tracks beside the lake."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December. Start in the morning."
+    ],
+    [
+      "Driving",
+      "[Winter tires or chains](https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31) are required on the Sea to Sky Highway from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The turnoff is on Highway 99 about 7 miles (12 km) north of Whistler Village, by Hike in Whistler's figure. Turn right at the sign for Wedgemount Lake, then cross the railway and the Green River bridge.",
+    "In winters with very deep snow you may have to park on the highway side of the bridge. Don't block the road."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.1705,-122.8864",
+  "before_you_go": [
+    [
+      "Closures and warnings",
+      "Whistler advisories",
+      "https://www.whistler.ca/advisories/"
+    ],
+    [
+      "Route map and directions",
+      "Parkhurst Ghost Town, Happiest Outdoors",
+      "https://happiestoutdoors.ca/parkhurst-ghost-town-in-whistler/"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Wedgemount turnoff"
+    ],
+    [
+      1.06,
+      "Wedge Creek bridge"
+    ],
+    [
+      1.89,
+      "Parkhurst Trail"
+    ],
+    [
+      2.23,
+      "Start of the town loop"
+    ],
+    [
+      "end",
+      "Back at the town loop's start"
+    ]
+  ],
+  "map": {
+    "heights": "canada",
+    "box": [
+      -122.92364,
+      50.14817,
+      -122.87736,
+      50.17783
+    ],
+    "contour_ft": 100,
+    "labels": [
+      {
+        "text": "Green Lake",
+        "at": [
+          -122.9195,
+          50.169
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Wedge Creek",
+        "at": [
+          -122.8945,
+          50.156
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Highway 99",
+        "at": [
+          -122.903,
+          50.1715
+        ]
+      }
+    ],
+    "pins": {
+      "end": [
+        0,
+        60,
+        "middle"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Happiest Outdoors, snowshoeing",
+      "https://happiestoutdoors.ca/snowshoeing-whistler/"
+    ],
+    [
+      "",
+      "Parkhurst",
+      "https://happiestoutdoors.ca/parkhurst-ghost-town-in-whistler/"
+    ],
+    [
+      "",
+      "Hike in Whistler",
+      "https://www.hikeinwhistler.com/index.php/snowshoe/parkhurst-snowshoeing"
+    ],
+    [
+      "",
+      "Tourism Whistler",
+      "https://www.whistler.com/blog/post/parkhurst-whistler/"
+    ],
+    [
+      "",
+      "dogs",
+      "https://www.whistler.ca/dogs"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "map_name": [
+    "Parkhurst"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018.",
+    "line_starts": 9.32,
+    "line_runs": 21.29,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

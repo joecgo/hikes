@@ -39,7 +39,7 @@ def canada():
                 f, crs='EPSG:4326', transform=rasterio.transform.from_bounds(W, S, E, N, w, h), width=w, height=h, resampling=rasterio.enums.Resampling.bilinear) as v:
             return v.read(1, masked=True).astype(float).filled(np.nan)
     lidar, coarse = read('hrdem-mosaic-1m/2_4-mosaic-1m-dtm.tif'), read('mrdem-30/mrdem-30-dtm.tif')
-    gap = np.isnan(lidar); print(f'lidar covers {100 - gap.mean() * 100:.0f}% of the map')
+    global gap; gap = np.isnan(lidar); print(f'lidar covers {100 - gap.mean() * 100:.0f}% of the map')
     if gap.all(): return coarse
     # carry the difference between the two outward from the edge, so the join leaves no step
     away, (i, j) = distance_transform_edt(gap, return_indices=True)
@@ -54,6 +54,10 @@ d = np.r_[0, np.hypot(*np.diff(m, axis=0).T).cumsum()]
 q = np.linspace(0, d[-1], int(d[-1] / 3) + 1)
 p = np.c_[np.interp(q, d, m[:, 0]), np.interp(q, d, m[:, 1])]
 z = gaussian_filter1d(map_coordinates(dem, [p[:, 1] / height * h - .5, p[:, 0] / width * w - .5], order=1, mode='nearest'), 5, mode='nearest')
+if trail['map'].get('smooth_gaps'):   # a stretch without lidar has only 30 m cells, a few metres off: smooth it over about 100 m, as in the video
+    off = map_coordinates(gap.astype(float), [p[:, 1] / height * h - .5, p[:, 0] / width * w - .5], order=0, mode='nearest') > .5
+    step = d[-1] / (len(q) - 1); part = np.clip(distance_transform_edt(off) * step / 120, 0, 1)
+    z = z * (1 - part) + gaussian_filter1d(z, 100 / step, mode='wrap' if trail.get('loop') else 'nearest') * part
 for ends in trail['map'].get('bridges', []):   # a bridge runs straight from bank to bank, where the ground models follow the river bed
     i, j = sorted(int(np.hypot(*(p - [(x - W) * kx, (N - y) * ky]).T).argmin()) for x, y in ends)
     i, j = max(i - 1, 0), min(j + 1, len(z) - 1); z[i:j + 1] = np.linspace(z[i], z[j], j - i + 1)

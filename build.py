@@ -64,7 +64,7 @@ def card(name, t):
   <h3><a href="{link}">{with_icons(t)}</a></h3><p class="small">{e(t['place'])}</p><p>{e(t['summary'])}</p><p class="stats">{''.join(f'<span>{e(s)}</span>' for s in t['card'])}</p></div></div>{credit}</li>'''
 
 def where(s, trails):
-    """the map at the top of a section. Where two or more of its hikes sit in the part that one of the `closer` maps covers, that part gets a map of its own."""
+    """the map at the top of a section. Where two or more of its hikes (or the map's `least`) sit in the part that one of the `closer` maps covers, that part gets a map of its own."""
     m = s.get('map')
     if not m: return ''
     lines = {n: json.loads(read(f'trails/{n}/route.geojson'))['geometry']['coordinates'] for n in s['trails']}
@@ -72,10 +72,10 @@ def where(s, trails):
     for i, c in enumerate(s.get('closer', [])):
         file = f'{slug(s)}-closer' + (f'-{i + 1}' if i else ''); a = json.loads(read(f'areas/{file}.json')); inside = lambda lon, lat: 520 < (lon - a['west']) * a['kx'] < 1480 and 20 < (a['north'] - lat) * a['ky'] < 980
         held = {n: l for n, l in lines.items() if inside(*l[0][:2])}
-        if len(held) > 1: near.append((c, file, held, (a['west'] + 500 / a['kx'], a['north'], a['west'] + 1500 / a['kx'], a['north'] - 1000 / a['ky']))); boxed |= set(held)
+        if len(held) >= c.get('least', 2): near.append((c, file, held, (a['west'] + 500 / a['kx'], a['north'], a['west'] + 1500 / a['kx'], a['north'] - 1000 / a['ky']))); boxed |= set(held)
     several = len(near) > 1   # then each box and closer map carries its name
     ground = 'Natural Resources Canada' if m.get('heights') == 'canada' else 'USGS 3DEP'
-    boxes = [(([c['name']] if several else []) + [f'{len(held)} hikes'], file, box, c.get('side')) for c, file, held, box in near]
+    boxes = [(([c['name']] if several else []) + [f'{len(held)} hike' + 's' * (len(held) > 1)], file, box, c.get('side'), c.get('shift', 0)) for c, file, held, box in near]
     maps = area_map(s, m, slug(s), {n: l for n, l in lines.items() if n not in boxed}, trails, f'Map of the {s["name"]} hikes.', boxes)
     if near: maps = f'<div class="pair{" more" if several else ""}"><div><p class="label">The whole area</p>{maps}</div>' + ''.join(f'<div id="{file}"><p class="label">{e(c["name"]) + ", closer in" if several else "Inside the box, closer in"}</p>{area_map(s, c, file, held, trails, f"Closer map of the hikes near {c['name']}." if several else "Closer map of the hikes inside the box.")}</div>' for c, file, held, _ in near) + '</div>'
     return f'''<figure class="where">{maps}<figcaption class="credit">Tap a hike to open its page. Map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via Overture Maps. Height lines: {ground}.</figcaption></figure>'''
@@ -101,15 +101,15 @@ def area_map(s, m, file, lines, trails, about, boxes=()):
     pins = {n: pin(n) for n in lines}; title = lambda n: trails[n].get('map_name') or [trails[n]['name']]
     for n, (x, y) in pins.items():
         if not (520 < x < 1480 and 20 < y < 980): sys.exit(f'{n} is off the {s["name"]} map: change its center or km in site.json and run prepare_area.py again')
-    inbox = lambda lon, lat: any(b[0] < lon < b[2] and b[3] < lat < b[1] for _, _, b, _ in boxes)
+    inbox = lambda lon, lat: any(b[0] < lon < b[2] and b[3] < lat < b[1] for _, _, b, *_ in boxes)
     marks = [(words, *at(lon, lat), kind) for words, lon, lat, kind in m['landmarks'] if not inbox(lon, lat)]
     way = {n: ' '.join('{:.0f},{:.0f}'.format(*at(*p[:2])) for p in lines[n][::4] + lines[n][-1:]) for n in lines}
     if '-closer' in file: taken += [(x - 14, y - 14, x + 14, y + 14) for n in lines for x, y in (at(*p[:2]) for p in lines[n][::12])]   # here a route is long enough for a name to hide it
     taken += [(x - 20, y - 20, x + 20, y + 20) for x, y in pins.values()] + [(x - 10, y - 10, x + 10, y + 10) for _, x, y, kind in marks if kind == 'town'] + [((350, 20, 600, 90) if boxes else (510, 20, 760, 90)) if m.get('bar') == 'left' else (1240, 20, 1490, 90)]
     frame = ''
-    frames = [(words, to, *at(*box[:2]), *at(*box[2:]), side) for words, to, box, side in boxes]; taken += [f[2:6] for f in frames]
-    for words, to, l, t, r, b, side in frames:
-        place, text = spot((l + r) / 2, (t + b) / 2, words, big, (r - l) / 2 + 16, side)
+    frames = [(words, to, *at(*box[:2]), *at(*box[2:]), side, shift) for words, to, box, side, shift in boxes]; taken += [f[2:6] for f in frames]
+    for words, to, l, t, r, b, side, shift in frames:
+        place, text = spot((l + r) / 2, (t + b) / 2 + shift, words, big, (r - l) / 2 + 16, side)
         frame += f'<a href="#{to}"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><rect x="{min(l, text[0]):.0f}" y="{text[1] - 45:.0f}" width="{max(r, text[2]) - min(l, text[0]):.0f}" height="{text[3] - text[1] + 90:.0f}"/><text class="hike" {place}</a>'
     hikes = ''; put = {}
     for n, (x, y) in pins.items():
@@ -177,7 +177,7 @@ def trail(name, t, base, section):
       <path class="under" d="{ridge}V200H0Z"/>{''.join(f'<path class="cross" d="M{X(a):.1f} {Y(feet(a)):.1f}V200"/>' for a, _ in stops[1:-1])}
       <path class="outline" d="{ridge}"/><path class="ridge" d="{ridge}"/><path class="done" clip-path="url(#clip-{name})" d="{ridge}"/></svg>
       {''.join(f'<span class="y" style="top:{Y(y) / 2:.1f}%">{y:,} ft</span>' for y in ys)}<span class="dot" style="left:0;top:{Y(g['start_ft']) / 2:.1f}%"></span></div>
-    <div class="ticks">{''.join(f'<span{' class="last"' if x / M > .9 else ''} style="left:{x / M * 100:.1f}%">{x:g}{" mi" if x else ""}</span>' for x in xs)}</div></div>
+    <div class="ticks">{''.join(f'<span{' class="last"' if x / M > .93 else ''} style="left:{x / M * 100:.1f}%">{x:g}{" mi" if x else ""}</span>' for x in xs)}</div></div>
   <div class="map"><svg viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the trail with height lines every {t['map'].get('contour_ft', 100)} feet.">
     <path class="thin" d="{g['contours']['thin']}"/><path class="bold" d="{g['contours']['bold']}"/>
     {''.join(f'<path class="{k}" d="{g["lines"][k]}"/>' for k in ('water', 'path', 'track', 'rail', 'road') if k in g['lines'])}

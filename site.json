@@ -13,7 +13,8 @@
         "one-mile-lake",
         "four-lakes",
         "brandywine-falls",
-        "panorama-trail"
+        "panorama-trail",
+        "parkhurst"
       ],
       "map": {
         "center": [
@@ -95,7 +96,55 @@
           },
           "bar": "left",
           "name": "Creekside",
-          "side": "right"
+          "side": "right",
+          "shift": 50
+        },
+        {
+          "name": "Whistler Village",
+          "center": [
+            -122.932,
+            50.147
+          ],
+          "km": 9,
+          "contour_ft": 250,
+          "heights": "canada",
+          "bar": "left",
+          "side": "right",
+          "landmarks": [
+            [
+              "Whistler\nVillage",
+              -122.9565,
+              50.1165,
+              "town"
+            ],
+            [
+              "Highway 99",
+              -122.9385,
+              50.1335,
+              "road"
+            ],
+            [
+              "Alta Lake",
+              -122.982,
+              50.1145,
+              "water"
+            ],
+            [
+              "Green Lake",
+              -122.925,
+              50.155,
+              "water"
+            ]
+          ],
+          "pins": {
+            "parkhurst": 0.62
+          },
+          "sides": {
+            "parkhurst": "below",
+            "Whistler\nVillage": "right"
+          },
+          "shift": -18,
+          "least": 1
         },
         {
           "center": [

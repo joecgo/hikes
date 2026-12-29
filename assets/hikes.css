@@ -152,6 +152,7 @@ span.need { display: inline-flex; align-items: center; gap: 8px; white-space: no
   .where .pair svg { aspect-ratio: 1; }
   .where .more > :first-child { grid-column: 1 / -1; }   /* two closer maps: side by side under the whole area */
   .where .more .far { aspect-ratio: 2; }
+  .where .more:has(> :nth-child(4)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* three closer maps: in a row */
   .where .pair .far text { font-size: 40px; }
   .where .pair .far text.hike { font-size: 50px; }
   .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
@@ -164,6 +165,8 @@ span.need { display: inline-flex; align-items: center; gap: 8px; white-space: no
   .where .pair { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }   /* 4:3 beside a square: the same height */
   .where .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .where .more svg { aspect-ratio: 4 / 3; }
+  .where .more:has(> :nth-child(4)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .where .more:has(> :nth-child(4)) svg:not(.far) { aspect-ratio: 1; }
   .cards > :only-child .card { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); align-items: center; }
   .cards > :only-child .card > div { padding: 24px 28px; }
   .flight { grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
