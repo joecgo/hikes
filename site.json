@@ -194,7 +194,8 @@
       "trails": [
         "chanterelle",
         "raptor-ridge",
-        "oyster-dome"
+        "oyster-dome",
+        "fragrance-lake"
       ],
       "map": {
         "center": [
@@ -235,7 +236,9 @@
             "road"
           ]
         ],
-        "sides": {}
+        "sides": {
+          "fragrance-lake": "left"
+        }
       }
     }
   ],

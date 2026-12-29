@@ -1,0 +1,171 @@
+{
+  "name": "Fragrance Lake",
+  "place": "Larrabee State Park, Whatcom County, WA",
+  "destination": "Fragrance Lake",
+  "finish": "the end of the lake loop",
+  "summary": "A climb through old forest to a quiet lake, with a level path around the shore.",
+  "summary_credit": "Fragrance Lake description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/fragrance-lake).",
+  "about": [
+    "This hike starts on Chuckanut Drive, across from the main entrance to Larrabee State Park. It climbs through old-growth forest to the lake, goes all the way around it, and comes back the same way.",
+    "About 0.8 miles up, a short side path goes to a viewpoint over Samish Bay and the San Juan Islands, as the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/fragrance-lake) describes it. This hike doesn't include it. It adds about 0.3 miles there and back."
+  ],
+  "card": [
+    "4.1 mi round trip",
+    "1,190 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "4.1 mi round trip",
+      "Measured on the mapped path: {miles} mi there, with the loop around the lake, and 1.72 mi back. The Washington Trails Association gives 4 mi."
+    ],
+    [
+      "Climb",
+      "1,190 ft",
+      "1,080 ft on the way in and 110 ft on the way back."
+    ],
+    [
+      "Parking pass",
+      "Discover Pass",
+      "Needed on every car."
+    ],
+    [
+      "Hours",
+      "8 a.m. to dusk",
+      "From 6:30 a.m. in summer."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Everywhere in the park."
+    ],
+    [
+      "Bikes",
+      "Not on this trail",
+      "It is only for hikers and leashed dogs."
+    ]
+  ],
+  "getting_there": [
+    "The trailhead is on Chuckanut Drive (State Route 11), about 7 miles south of Bellingham, directly across from the main park entrance."
+  ],
+  "winter_title": "Right now",
+  "winter": [
+    [
+      "Park construction",
+      "The campground, the main day-use area across the road and their restrooms are closed for new water pipes. The [park's notice](https://parks.wa.gov/find-parks/state-parks/larrabee-state-park) runs until June 15, 2027. The Fragrance Lake trail [stays open](https://parks.wa.gov/news/2026/larrabee-state-park-will-close-fall-water-system-replacement)."
+    ],
+    [
+      "Parking",
+      "With the main lot closed, there are only about [a dozen places](https://hikingwashington.com/hikes/fragrance-lake/) beside the trailhead."
+    ],
+    [
+      "Busy day",
+      "A private trail run is on the park's trails on December 31, 2026, and the park expects more people than usual."
+    ]
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.6534,-122.4902",
+  "before_you_go": [
+    [
+      "Closures and construction",
+      "Larrabee State Park, Washington State Parks",
+      "https://parks.wa.gov/find-parks/state-parks/larrabee-state-park"
+    ],
+    [
+      "Discover Pass",
+      "Where to buy one",
+      "https://discoverpass.wa.gov"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/fragrance-lake"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=48.6534&textField2=-122.4902"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance, viewpoint, pass, dogs and bikes",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/fragrance-lake"
+    ],
+    [
+      "Hours, dogs and construction",
+      "Washington State Parks",
+      "https://parks.wa.gov/find-parks/state-parks/larrabee-state-park"
+    ],
+    [
+      "What stays open",
+      "construction notice",
+      "https://parks.wa.gov/news/2026/larrabee-state-park-will-close-fall-water-system-replacement"
+    ],
+    [
+      "Parking during construction",
+      "Hiking Washington",
+      "https://hikingwashington.com/hikes/fragrance-lake/"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 18.77,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -122.49371,
+      48.64657,
+      -122.46514,
+      48.66546
+    ],
+    "contour_ft": 100,
+    "labels": [
+      {
+        "text": "Chuckanut Drive",
+        "at": [
+          -122.488,
+          48.6485
+        ]
+      },
+      {
+        "text": "Viewpoint",
+        "at": [
+          -122.4889,
+          48.6576
+        ]
+      }
+    ]
+  },
+  "stops": [
+    [
+      0,
+      "Start, Chuckanut Drive"
+    ],
+    [
+      0.78,
+      "Side path to the viewpoint"
+    ],
+    [
+      1.72,
+      "Fragrance Lake"
+    ],
+    [
+      "end",
+      "Back at the start of the lake loop"
+    ]
+  ]
+}

@@ -157,7 +157,7 @@ def trail(name, t, base, section):
     finish = t.get('finish', 'the ' + t['destination'].lower())   # the end of the trail inside a sentence
     files = f'trails/{name}/'; pins = t['map'].get('pins', {}); filmed = os.path.exists(f'{here}/{files}{v["file"]}')
     if not (filmed or preview): sys.exit(f'{files}{v["file"]} is missing')
-    video = f'''<video src="{base}{named(files + v['file'])}" poster="{base}{named(files + v['poster'])}" width="1280" height="720" controls playsinline preload="metadata" aria-label="Video of the {e(t['name'])}, from the start to {e(finish)}. A yellow line follows the trail."></video>''' if filmed else '<p class="empty">The video goes here.</p>'
+    video = f'''<video src="{base}{named(files + v['file'])}" poster="{base}{named(files + v['poster'])}" width="1280" height="720" controls playsinline preload="metadata" aria-label="Video of {'the ' if t['name'].split()[-1] in ('Trail', 'Loop', 'Climb') else ''}{e(t['name'])}, from the start to {e(finish)}. A yellow line follows the trail."></video>''' if filmed else '<p class="empty">The video goes here.</p>'
     def pin(which, at, x, y, words, anchor='start'):
         x, y, anchor = pins.get(which, [x, y, anchor])
         return f'<text class="pin" x="{at[0] + x}" y="{at[1] + y}" text-anchor="{anchor}">{e(words)}</text>'
