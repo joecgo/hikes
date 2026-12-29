@@ -1,0 +1,171 @@
+{
+  "name": "Chain Lakes Loop",
+  "place": "Mt. Baker-Snoqualmie National Forest, Whatcom County, WA",
+  "destination": "End",
+  "loop": true,
+  "finish": "Artist Point again",
+  "summary": "A mountain loop past the Bagley Lakes and four more lakes, over a saddle with Mount Baker on one side and Mount Shuksan on the other.",
+  "summary_credit": "Chain Lakes Loop description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/chain-lakes-loop).",
+  "about": [
+    "This hike starts at Artist Point, at the end of the Mount Baker Highway, and goes down the steep Wild Goose Trail to the Bagley Lakes. It then climbs to Herman Saddle, the highest point of the loop.",
+    "From the saddle, the trail drops to Iceberg, Hayes and Mazama lakes. It then climbs along the side of Table Mountain, meets the Ptarmigan Ridge Trail and goes back to Artist Point. The [Washington Trails Association](https://www.wta.org/go-hiking/hikes/chain-lakes-loop) describes views in every direction from the saddle."
+  ],
+  "card": [
+    "6.2 mi loop",
+    "1,820 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "6.2 mi loop",
+      "Measured on the mapped path. The Washington Trails Association gives 6.5 mi."
+    ],
+    [
+      "Climb",
+      "1,820 ft",
+      "Up and down over the whole loop."
+    ],
+    [
+      "Season",
+      "July through October",
+      "When the road to Artist Point is usually open."
+    ],
+    [
+      "Parking pass",
+      "Northwest Forest Pass",
+      "$5 a day or $30 a year. An America the Beautiful pass works too."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Everywhere on the loop. They aren't allowed on the Table Mountain Trail beside it."
+    ]
+  ],
+  "winter_title": "Right now",
+  "winter": [
+    [
+      "Road closed",
+      "The last stretch of the Mount Baker Highway to Artist Point has been [closed for the season](https://www.fs.usda.gov/r06/mbs/alerts/road-artist-point-closed) since October 25, 2026. The gate is at milepost 54.6, by the Bagley Lakes Trailhead. The road isn't plowed in winter."
+    ],
+    [
+      "Driving",
+      "All vehicles must [carry chains](https://fs.usda.gov/r06/mbs/recreation/artist-point-trailhead) on the highway from November 1 to April."
+    ]
+  ],
+  "getting_there": [
+    "From Bellingham, take the Mount Baker Highway (State Route 542) east for 34 miles to the Glacier Public Service Center, then 25 more miles to Artist Point, at the end of the road. There are toilets at the parking lot in summer."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.8469,-121.6925",
+  "before_you_go": [
+    [
+      "Road and trail closures",
+      "Mt. Baker-Snoqualmie National Forest alerts",
+      "https://fs.usda.gov/r06/mbs/alerts"
+    ],
+    [
+      "Season, passes and rules",
+      "Artist Point, US Forest Service",
+      "https://fs.usda.gov/r06/mbs/recreation/artist-point-trailhead"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/chain-lakes-loop"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=48.8469&textField2=-121.6925"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance, views and directions",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/chain-lakes-loop"
+    ],
+    [
+      "Season, passes and dogs",
+      "US Forest Service, Artist Point",
+      "https://fs.usda.gov/r06/mbs/recreation/artist-point-trailhead"
+    ],
+    [
+      "Closure",
+      "road closure notice",
+      "https://www.fs.usda.gov/r06/mbs/alerts/road-artist-point-closed"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 45.5,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -121.72557,
+      48.83529,
+      -121.67591,
+      48.86812
+    ],
+    "contour_ft": 200,
+    "labels": [
+      {
+        "text": "Iceberg Lake",
+        "at": [
+          -121.715,
+          48.8535
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Table Mountain",
+        "at": [
+          -121.711,
+          48.849
+        ]
+      }
+    ]
+  },
+  "stops": [
+    [
+      0,
+      "Start, Artist Point"
+    ],
+    [
+      1.27,
+      "Bagley Lakes"
+    ],
+    [
+      2.98,
+      "Herman Saddle"
+    ],
+    [
+      3.88,
+      "Hayes and Iceberg lakes"
+    ],
+    [
+      4.28,
+      "Mazama Lakes"
+    ],
+    [
+      5.06,
+      "Ptarmigan Ridge Trail"
+    ],
+    [
+      "end",
+      "Back at Artist Point"
+    ]
+  ]
+}

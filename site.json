@@ -253,6 +253,7 @@
     {
       "name": "Mt. Baker",
       "trails": [
+        "chain-lakes",
         "skyline-divide",
         "heliotrope-ridge"
       ],
@@ -264,6 +265,7 @@
         "km": 27,
         "contour_ft": 1000,
         "sides": {
+          "chain-lakes": "below",
           "Mount\nShuksan": "left",
           "heliotrope-ridge": "above"
         },
