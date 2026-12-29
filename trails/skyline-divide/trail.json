@@ -1,0 +1,142 @@
+{
+  "name": "Skyline Divide",
+  "place": "Mt. Baker-Snoqualmie National Forest, Whatcom County, WA",
+  "destination": "Sixth knoll",
+  "finish": "the sixth knoll",
+  "summary": "A forest climb to an open ridge that rolls over meadow knolls toward Mount Baker.",
+  "summary_credit": "Skyline Divide description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/skyline-divide).",
+  "about": [
+    "This hike starts at the end of Forest Road 37 and climbs through forest for about two miles to the ridge. From there it follows the open crest over a row of knolls to the sixth one, marked High point in the video.",
+    "The [Washington Trails Association](https://www.wta.org/go-hiking/hikes/skyline-divide) names Mount Baker straight ahead, Mount Shuksan to the east and the Twin Sisters to the south. The sixth knoll is the usual place to turn around.",
+    "There is no water on the ridge once the snow melts, so carry all you need."
+  ],
+  "card": [
+    "8.8 mi round trip",
+    "3,220 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "8.8 mi round trip",
+      "{miles} mi each way, measured on the mapped path. The Washington Trails Association gives 9 mi in all."
+    ],
+    [
+      "Climb",
+      "3,220 ft",
+      "2,740 ft on the way there and 480 ft on the way back."
+    ],
+    [
+      "Access",
+      "Road closed",
+      "Cars can't reach the trailhead now."
+    ],
+    [
+      "Season",
+      "July into October",
+      "When Hiking Washington says it is usually free of snow."
+    ],
+    [
+      "Parking pass",
+      "Northwest Forest Pass",
+      "$5 a day or $30 a year, once the road is open."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      ""
+    ]
+  ],
+  "winter_title": "Right now",
+  "winter": [
+    [
+      "Road closed",
+      "Forest Road 37, the only road to the trailhead, has been [closed since June 1, 2026](https://fs.usda.gov/r06/mbs/alerts) for flood damage. The closure starts near the bottom of the road, almost 13 miles from the trailhead. The Forest Service gives no reopening date."
+    ]
+  ],
+  "getting_there": [
+    "Once the road reopens: from Bellingham, take the Mount Baker Highway (State Route 542) east for 34 miles to the Glacier Public Service Center. Turn right on Glacier Creek Road 0.8 miles later, then left right away on Forest Road 37.",
+    "The trailhead is 12.9 miles up that rough road. It has room for about 30 cars, and a toilet."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.8809,-121.8646",
+  "before_you_go": [
+    [
+      "Road closure",
+      "Mt. Baker-Snoqualmie National Forest alerts",
+      "https://fs.usda.gov/r06/mbs/alerts"
+    ],
+    [
+      "Trailhead status and passes",
+      "Skyline Divide Trailhead, US Forest Service",
+      "https://www.fs.usda.gov/r06/mbs/recreation/skyline-divide-trailhead"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/skyline-divide"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=48.8365&textField2=-121.8538"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance, views and directions",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/skyline-divide"
+    ],
+    [
+      "Road closure",
+      "US Forest Service alerts",
+      "https://fs.usda.gov/r06/mbs/alerts"
+    ],
+    [
+      "Passes",
+      "US Forest Service, trailhead",
+      "https://www.fs.usda.gov/r06/mbs/recreation/skyline-divide-trailhead"
+    ],
+    [
+      "Season",
+      "Hiking Washington",
+      "https://hikingwashington.com/hikes/skyline-divide/"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 33.12,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -121.89557,
+      48.83213,
+      -121.81394,
+      48.88608
+    ],
+    "contour_ft": 200,
+    "labels": []
+  },
+  "stops": [
+    [
+      0,
+      "Start"
+    ],
+    [
+      "end",
+      "Sixth knoll"
+    ]
+  ]
+}
