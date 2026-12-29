@@ -195,7 +195,8 @@
         "chanterelle",
         "raptor-ridge",
         "oyster-dome",
-        "fragrance-lake"
+        "fragrance-lake",
+        "lookout-mountain"
       ],
       "map": {
         "center": [
@@ -214,7 +215,7 @@
           [
             "Lake\nWhatcom",
             -122.335,
-            48.735,
+            48.741,
             "water"
           ],
           [
@@ -238,7 +239,14 @@
         ],
         "sides": {
           "fragrance-lake": "below",
+          "lookout-mountain": "below",
           "raptor-ridge": "above"
+        },
+        "nudge": {
+          "lookout-mountain": [
+            20,
+            24
+          ]
         }
       }
     }

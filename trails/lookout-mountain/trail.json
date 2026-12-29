@@ -1,0 +1,161 @@
+{
+  "name": "Lookout Mountain",
+  "place": "Lookout Mountain Forest Preserve, Whatcom County, WA",
+  "destination": "End",
+  "loop": true,
+  "summary": "A forest loop past a small waterfall to a bench above Lake Whatcom, with Mount Baker on a clear day.",
+  "summary_credit": "Lookout Mountain description based on [Visit Bellingham](https://www.bellingham.org/3-loop-hiking-trails-at-lookout-mountain-forest-preserve).",
+  "about": [
+    "This hike starts up the gated service road from the parking lot, then climbs the steep Baneberry Trail past a small waterfall. A side path along the Rufus Creek Trail goes to the Lake Whatcom Overlook and back.",
+    "The overlook has a bench above Lake Whatcom, and on clear days you can see Mount Baker, as [Visit Bellingham](https://www.bellingham.org/3-loop-hiking-trails-at-lookout-mountain-forest-preserve) describes it. The way down is the Rufus Creek Trail, which is longer and gentler."
+  ],
+  "card": [
+    "5.4 mi loop",
+    "1,180 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "5.4 mi loop",
+      "Measured on the mapped path. Visit Bellingham gives 5.7 mi for a loop on the same trails."
+    ],
+    [
+      "Climb",
+      "1,180 ft",
+      "About 880 ft of it is on the way to the overlook."
+    ],
+    [
+      "Hours",
+      "8 a.m. to dusk",
+      "Every day."
+    ],
+    [
+      "Parking pass",
+      "None needed",
+      ""
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "8 ft or shorter."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "Both ways on the Rufus Creek Trail, and uphill only on the Baneberry Trail."
+    ]
+  ],
+  "getting_there": [
+    "The preserve is at 2537 Lake Louise Road, Bellingham, WA 98229. From I-5, take exit 253, follow Lakeway Drive toward Lake Whatcom, then Lake Louise Road.",
+    "Service vehicles use the gravel road on weekdays, so watch for them at the start."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.7191,-122.3554",
+  "before_you_go": [
+    [
+      "Closures, parking and rules",
+      "Lookout Mountain Forest Preserve, Whatcom County",
+      "https://www.whatcomcounty.us/3602/Lookout-Mountain-Forest-Preserve"
+    ],
+    [
+      "Printable map",
+      "County park map",
+      "https://www.whatcomcounty.us/DocumentCenter/View/6960/Lookout-Mountain-Forest-Preserve-Map"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/lookout-mountain-forest-preserve"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=48.7191&textField2=-122.3554"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, overlook and distance",
+      "Visit Bellingham",
+      "https://www.bellingham.org/3-loop-hiking-trails-at-lookout-mountain-forest-preserve"
+    ],
+    [
+      "Address, hours and trail uses",
+      "Whatcom County, Lookout Mountain Forest Preserve",
+      "https://www.whatcomcounty.us/3602/Lookout-Mountain-Forest-Preserve"
+    ],
+    [
+      "Dogs",
+      "Whatcom County, park rules",
+      "https://www.whatcomcounty.us/3867/Park-Rules"
+    ],
+    [
+      "Pass, service road",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/lookout-mountain-forest-preserve"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 40.23,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -122.3772,
+      48.70403,
+      -122.34182,
+      48.72741
+    ],
+    "contour_ft": 100,
+    "labels": [
+      {
+        "text": "Baneberry Trail",
+        "at": [
+          -122.3592,
+          48.7096
+        ]
+      },
+      {
+        "text": "Rufus Creek Trail",
+        "at": [
+          -122.3705,
+          48.7238
+        ]
+      }
+    ]
+  },
+  "stops": [
+    [
+      0,
+      "Start"
+    ],
+    [
+      0.29,
+      "Baneberry Trail"
+    ],
+    [
+      1.75,
+      "Lake Whatcom Overlook"
+    ],
+    [
+      2.05,
+      "Down the Rufus Creek Trail"
+    ],
+    [
+      "end",
+      "Back at the start"
+    ]
+  ]
+}
