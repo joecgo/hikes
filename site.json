@@ -15,7 +15,8 @@
         "brandywine-falls",
         "panorama-trail",
         "parkhurst",
-        "alta-lake"
+        "alta-lake",
+        "golf-course-loop"
       ],
       "map": {
         "center": [
@@ -134,10 +135,12 @@
             ]
           ],
           "pins": {
+            "golf-course-loop": 0.35,
             "parkhurst": 0.62
           },
           "sides": {
             "parkhurst": "below",
+            "golf-course-loop": "above",
             "Whistler\nVillage": "right"
           },
           "shift": -18,

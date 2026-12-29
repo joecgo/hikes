@@ -1,0 +1,199 @@
+{
+  "name": "Golf Course Loop",
+  "place": "Whistler Village, Whistler, BC",
+  "destination": "End of the loop",
+  "finish": "the golf club again",
+  "summary": "A paved loop around the Whistler Golf Club, past giant cedars.",
+  "summary_credit": "Golf Course Loop description based on [Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/).",
+  "about": [
+    "This video follows the [Valley Trail](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/), Whistler's network of paved paths, all the way around the Whistler Golf Club. It starts at the club, across Highway 99 from the Village, and goes up the east side of the course.",
+    "At the north end the trail forks. Going straight leads to Rainbow Park and the longer loop around Alta Lake. This loop turns left and comes back down the west side, then along the south edge to the club.",
+    "[Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/) suggests it as a winter walk and points out the giant cedars before the fork."
+  ],
+  "card": [
+    "2.9 mi loop",
+    "paved"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "2.9 mi loop",
+      "The mapped path in the video measures {miles} mi ({km} km). Tourism Whistler gives about 4.6 km."
+    ],
+    [
+      "Surface",
+      "Paved",
+      "The Valley Trail."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "The town's rule on the Valley Trail."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "In winter too."
+    ]
+  ],
+  "winter": [
+    [
+      "Work on the course",
+      "The course itself is [closed for a rebuild until July 2027](https://whistlerwired.com/golfing/). Stay on the Valley Trail, and look for signs about detours before you set out."
+    ],
+    [
+      "Snow clearing",
+      "The town keeps about [24 miles (38 km)](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/) of the Valley Trail open through the winter and [plows, salts and sands](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) it. Clearing can take longer after heavy snow. The [winter map](https://experience.arcgis.com/experience/28c30f75b021470fa677f2966f81b5f8) shows which sections are cleared."
+    ],
+    [
+      "Footing",
+      "Some sections can still be icy. Wear winter boots with good tread, and bring slip-on ice spikes."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December. Not every section [is lit](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/), so bring a light."
+    ],
+    [
+      "Driving",
+      "[Winter tires](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) are required on most BC highways from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The Whistler Golf Club is across Highway 99 from Whistler Village. The Valley Trail runs past it.",
+    "Day Lots 1 to 5 in the Village charge for parking all year from 8 a.m. to 5 p.m. From November 1 to March 31, no parking is allowed there from 3 to 6 a.m."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.1142,-122.9599",
+  "before_you_go": [
+    [
+      "Closures and warnings",
+      "Whistler advisories",
+      "https://www.whistler.ca/advisories/"
+    ],
+    [
+      "Winter map",
+      "Which sections are cleared, Resort Municipality of Whistler",
+      "https://experience.arcgis.com/experience/28c30f75b021470fa677f2966f81b5f8"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, golf club"
+    ],
+    [
+      1.01,
+      "Fork for Rainbow Park"
+    ],
+    [
+      2.23,
+      "South end of the course"
+    ],
+    [
+      "end",
+      "Golf club"
+    ]
+  ],
+  "loop": true,
+  "map": {
+    "heights": "canada",
+    "smooth_gaps": true,
+    "box": [
+      -122.98231,
+      50.10631,
+      -122.94869,
+      50.12789
+    ],
+    "contour_ft": 50,
+    "labels": [
+      {
+        "text": "Village",
+        "at": [
+          -122.956,
+          50.117
+        ]
+      },
+      {
+        "text": "Alta Lake",
+        "at": [
+          -122.9795,
+          50.1165
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Highway 99",
+        "at": [
+          -122.9625,
+          50.1085
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        -26,
+        8,
+        "end"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Tourism Whistler",
+      "https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/"
+    ],
+    [
+      "",
+      "Resort Municipality of Whistler, Valley Trail",
+      "https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/"
+    ],
+    [
+      "",
+      "dogs",
+      "https://www.whistler.ca/dogs"
+    ],
+    [
+      "",
+      "Village parking",
+      "https://whistler.ca/parksparking"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "map_name": [
+    "Golf Course",
+    "Loop"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018. Heights are approximate on parts of this path.",
+    "line_starts": 9.32,
+    "line_runs": 22.64,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}
