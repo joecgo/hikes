@@ -1,0 +1,195 @@
+{
+  "name": "Panorama Trail",
+  "needs": [
+    "gondola"
+  ],
+  "place": "Sea to Sky Gondola, Squamish, BC",
+  "destination": "End of the loop",
+  "finish": "Summit Lodge again",
+  "summary": "An easy loop at the top of the gondola, with a platform that looks out to the Chief and Howe Sound.",
+  "summary_credit": "Panorama Trail description based on the [Sea to Sky Gondola](https://www.seatoskygondola.com/adventures/snowshoeing/panorama-trail) and [Explore Squamish](https://www.exploresquamish.com/trails/panorama-trail/).",
+  "about": [
+    "This video starts at Summit Lodge, at the top of the Sea to Sky Gondola. The trail runs north through the forest to a loop and comes back the same way.",
+    "About halfway round is the Chief Overlook Platform, a deck that reaches out over a steep drop. [Explore Squamish](https://www.exploresquamish.com/trails/panorama-trail/) mentions views of the ocean and the mountains around it.",
+    "The [gondola's own page](https://www.seatoskygondola.com/adventures/snowshoeing/panorama-trail) calls it a wide, easy trail for walking or snowshoeing, with signs along the way that explain what you see."
+  ],
+  "card": [
+    "1 mi loop",
+    "140 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "1 mi loop",
+      "1.6 km, by Explore Squamish's figure and on the mapped path in the video. The gondola's page says 1.3 km."
+    ],
+    [
+      "Climb",
+      "{climb} ft",
+      "The lowest point is about 100 ft below the lodge."
+    ],
+    [
+      "Time",
+      "30 to 60 minutes",
+      "By the gondola's estimate."
+    ],
+    [
+      "Ticket",
+      "Gondola ride",
+      "An adult day ticket was CA$73.95 online and CA$81.95 at the window on December 28, 2026."
+    ],
+    [
+      "Dogs",
+      "Not allowed",
+      "Pets can't ride up, and the trails around the lodge are closed to them."
+    ]
+  ],
+  "winter": [
+    [
+      "Conditions",
+      "On December 28, 2026 the [gondola's daily report](https://www.seatoskygondola.com/daily-conditions/) called the trail in good condition, with snow packed down by walkers."
+    ],
+    [
+      "Footing",
+      "The gondola advises slip-on ice spikes for anyone without good winter boots."
+    ],
+    [
+      "Hours",
+      "In winter the gondola [opens at 9 a.m.](https://www.seatoskygondola.com/hours-and-prices/) and the last ride down is at 6 p.m. on most days, later on some evenings from mid-January. It is closed March 1 to 5, 2027."
+    ],
+    [
+      "Daylight",
+      "In early December the sun sets at about [4:12 p.m.](https://www.timeanddate.com/astronomy/canada/squamish) in Squamish."
+    ],
+    [
+      "Driving",
+      "[Winter tires or chains](https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31) are required on the Sea to Sky Highway from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The gondola's base is on Highway 99, just south of Squamish. Park there and ride up to Summit Lodge, where the trail starts."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=49.6752,-123.1570",
+  "before_you_go": [
+    [
+      "Trails and weather today",
+      "Daily conditions, Sea to Sky Gondola",
+      "https://www.seatoskygondola.com/daily-conditions/"
+    ],
+    [
+      "Tickets",
+      "Hours and prices, Sea to Sky Gondola",
+      "https://www.seatoskygondola.com/hours-and-prices/"
+    ],
+    [
+      "Printable map",
+      "Winter trail map, Sea to Sky Gondola",
+      "https://www.seatoskygondola.com/site/assets/files/7879/frontcountry_winter2026.pdf"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Summit Lodge"
+    ],
+    [
+      0.26,
+      "Start of the loop"
+    ],
+    [
+      0.52,
+      "Chief Overlook Platform"
+    ],
+    [
+      0.73,
+      "End of the loop"
+    ],
+    [
+      "end",
+      "Summit Lodge"
+    ]
+  ],
+  "loop": true,
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.13805,
+      49.66995,
+      -123.12555,
+      49.67805
+    ],
+    "contour_ft": 50,
+    "bridges": [
+      [
+        [
+          -123.132589,
+          49.675197
+        ],
+        [
+          -123.132453,
+          49.675324
+        ]
+      ]
+    ],
+    "labels": [
+      {
+        "text": "Chief Overlook Platform",
+        "at": [
+          -123.1324,
+          49.6763
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        0,
+        40,
+        "middle"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Sea to Sky Gondola",
+      "https://www.seatoskygondola.com/adventures/snowshoeing/panorama-trail"
+    ],
+    [
+      "",
+      "Explore Squamish",
+      "https://www.exploresquamish.com/trails/panorama-trail/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://www.timeanddate.com/astronomy/canada/squamish"
+    ]
+  ],
+  "map_name": [
+    "Panorama Trail"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The photos in the video are from March 2021, with some snow on the ground.",
+    "line_starts": 9.32,
+    "line_runs": 9.18,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, March 2021: Contains information licensed under the [Open Government Licence - Squamish](https://squamish.ca/government-and-administration/maps-and-data/open-data/)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

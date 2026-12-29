@@ -1,0 +1,216 @@
+{
+  "name": "Bungee Bridge to Brandywine Falls",
+  "place": "Brandywine Falls Park, Whistler, BC",
+  "destination": "Falls",
+  "summary": "A wide forest trail from a footbridge high above the Cheakamus River to a 230-foot waterfall.",
+  "summary_credit": "Bungee Bridge to Brandywine Falls description based on [Hike in Whistler](https://hikeinwhistler.com/index.php/snowshoe/brandywine-snowshoeing) and [BC Parks](https://bcparks.ca/brandywine-falls-park/).",
+  "about": [
+    "This video follows the winter way in to Brandywine Falls. It crosses the Whistler Bungee Bridge, which [Hike in Whistler](https://hikeinwhistler.com/index.php/snowshoe/brandywine-snowshoeing) gives as 100 m long and 50 m above the river, and follows the Sea to Sky Trail to the viewpoint across from the falls.",
+    "[Hike in Whistler](https://hikeinwhistler.com/index.php/snowshoe/brandywine-snowshoeing) calls the trail easy, wide and well marked, with a sign at every junction. [BC Parks](https://bcparks.ca/brandywine-falls-park/) gives the falls as 70 metres high.",
+    "Stay behind the fences at the viewpoint: the edge drops straight into the canyon. BC Parks allows no access to the foot of the falls, where the slopes are unstable and rock falls."
+  ],
+  "card": [
+    "3.3 mi round trip",
+    "430 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "3.3 mi round trip",
+      "The mapped path in the video measures {miles} mi ({km} km) each way. Hike in Whistler gives about 3 km."
+    ],
+    [
+      "Climb",
+      "{both} ft round trip",
+      "{climb} ft on the way in and {drop} ft on the way back."
+    ],
+    [
+      "Time",
+      "About 2 hours",
+      "An hour each way, by Hike in Whistler's estimate."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Everywhere in the park."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "Bikes use the Sea to Sky Trail too. BC Parks allows no e-bikes on the trails inside the park."
+    ]
+  ],
+  "winter": [
+    [
+      "Parking",
+      "The gate to the Brandywine Falls lot is [closed from November to April](https://bcparks.ca/brandywine-falls-park/), and cars left in front of it can be towed. Park at the Whistler Bungee lot instead."
+    ],
+    [
+      "The road in",
+      "[Hike in Whistler](https://hikeinwhistler.com/index.php/snowshoe/brandywine-snowshoeing) says that the gravel road to the Bungee lot has potholes and is plowed all winter. Its page on the bridge adds that heavy snow can still bury it."
+    ],
+    [
+      "Footing",
+      "Snow is often deep on the trail. [Happiest Outdoors](https://happiestoutdoors.ca/brandywine-falls-provincial-park/) advises snowshoes or slip-on ice spikes from November to March."
+    ],
+    [
+      "The railway",
+      "On the map, this route stays on the near side of the railway and doesn't cross it, though it comes within about 30 feet of the tracks. The path on to the Brandywine Falls lot does cross them. Keep off the tracks."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December."
+    ],
+    [
+      "Driving",
+      "[Winter tires or chains](https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31) are required on the Sea to Sky Highway from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The Whistler Bungee lot is about 2 miles (3 km) down the Cal-Cheak Forest Service Road, a gravel road off Highway 99 south of Whistler. Follow the Whistler Bungee signs.",
+    "You can only turn onto it from the northbound side. Coming from Whistler, go on to Callaghan Valley Road, turn around there and drive back north."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.0407,-123.1024",
+  "before_you_go": [
+    [
+      "Closures and advisories",
+      "Brandywine Falls Park, BC Parks",
+      "https://bcparks.ca/brandywine-falls-park/"
+    ],
+    [
+      "Printable map",
+      "Park trail map, BC Parks",
+      "https://nrs.objectstore.gov.bc.ca/kuwyyf/brandywine_falls_park_map_d333bdba17.pdf"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Whistler Bungee lot"
+    ],
+    [
+      0.06,
+      "Bungee Bridge"
+    ],
+    [
+      1.6,
+      "Brandywine Falls trail"
+    ],
+    [
+      "end",
+      "Falls"
+    ]
+  ],
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.12209,
+      50.02936,
+      -123.09831,
+      50.04464
+    ],
+    "contour_ft": 50,
+    "bridges": [
+      [
+        [
+          -123.101883,
+          50.039825
+        ],
+        [
+          -123.103477,
+          50.040006
+        ]
+      ]
+    ],
+    "labels": [
+      {
+        "text": "Bungee Bridge",
+        "at": [
+          -123.1107,
+          50.041
+        ]
+      },
+      {
+        "text": "Highway 99",
+        "at": [
+          -123.1165,
+          50.0428
+        ]
+      },
+      {
+        "text": "Railway",
+        "at": [
+          -123.1182,
+          50.037
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        0,
+        -28,
+        "middle"
+      ],
+      "end": [
+        0,
+        44,
+        "middle"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Hike in Whistler",
+      "https://hikeinwhistler.com/index.php/snowshoe/brandywine-snowshoeing"
+    ],
+    [
+      "",
+      "BC Parks",
+      "https://bcparks.ca/brandywine-falls-park/"
+    ],
+    [
+      "",
+      "Happiest Outdoors",
+      "https://happiestoutdoors.ca/brandywine-falls-provincial-park/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "map_name": [
+    "Brandywine",
+    "Falls"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018.",
+    "line_starts": 9.32,
+    "line_runs": 13.86,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

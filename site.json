@@ -11,7 +11,9 @@
         "ski-jump-climb",
         "shannon-falls",
         "one-mile-lake",
-        "four-lakes"
+        "four-lakes",
+        "brandywine-falls",
+        "panorama-trail"
       ],
       "map": {
         "center": [
@@ -40,6 +42,7 @@
           "nairn-falls": "left",
           "one-mile-lake": "right",
           "ski-jump-climb": "left",
+          "brandywine-falls": "left",
           "Whistler": "above"
         },
         "pins": {
@@ -125,6 +128,7 @@
           ],
           "sides": {
             "shannon-falls": "left",
+            "panorama-trail": "right",
             "four-lakes": "right"
           },
           "pins": {
