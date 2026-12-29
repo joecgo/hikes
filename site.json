@@ -254,6 +254,7 @@
       "name": "Mt. Baker",
       "trails": [
         "chain-lakes",
+        "ptarmigan-ridge",
         "skyline-divide",
         "heliotrope-ridge"
       ],
@@ -265,9 +266,11 @@
         "km": 27,
         "contour_ft": 1000,
         "sides": {
-          "chain-lakes": "below",
+          "chain-lakes": "above",
           "Mount\nShuksan": "left",
-          "heliotrope-ridge": "above"
+          "heliotrope-ridge": "above",
+          "ptarmigan-ridge": "below",
+          "skyline-divide": "above"
         },
         "landmarks": [
           [
@@ -309,6 +312,18 @@
           "Mount\nShuksan": [
             0,
             56
+          ],
+          "chain-lakes": [
+            -177,
+            -54
+          ],
+          "skyline-divide": [
+            86,
+            0
+          ],
+          "ptarmigan-ridge": [
+            -112,
+            132
           ]
         }
       }

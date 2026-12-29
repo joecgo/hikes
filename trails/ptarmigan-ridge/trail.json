@@ -1,0 +1,193 @@
+{
+  "name": "Ptarmigan Ridge",
+  "place": "Mt. Baker-Snoqualmie National Forest, Whatcom County, WA",
+  "needs": [
+    "pass"
+  ],
+  "destination": "Camp Kiser",
+  "finish": "Camp Kiser",
+  "summary": "A high, open ridge walk from Artist Point toward the glaciers of Mount Baker, above green Goat Lake.",
+  "summary_credit": "Ptarmigan Ridge description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/ptarmigan-ridge) and the [US Forest Service](https://www.fs.usda.gov/r06/mbs/recreation/trails/ptarmigan-ridge-trail-6821).",
+  "about": [
+    "This hike starts at Artist Point, at the end of the Mount Baker Highway, on the Chain Lakes Trail. At the junction about a mile in, it goes straight ahead onto the Ptarmigan Ridge Trail. The trail drops below the ridge, climbs back to the crest and follows it to the foot of Coleman Pinnacle.",
+    "From there it goes around the pinnacle, high above Goat Lake, to the unmarked Camp Kiser area. The [Washington Trails Association](https://www.wta.org/go-hiking/hikes/ptarmigan-ridge) says that you can glimpse The Portals there, the rock formations on Mount Baker's northeast side. Beyond it, the [Forest Service](https://www.fs.usda.gov/r06/mbs/recreation/trails/ptarmigan-ridge-trail-6821) describes only a primitive boot path that takes route finding.",
+    "The trail is rocky and has very little shade."
+  ],
+  "card": [
+    "9.3 mi round trip",
+    "1,920 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "9.3 mi round trip",
+      "{miles} mi each way, measured on the mapped path. The Washington Trails Association gives 9 mi in all."
+    ],
+    [
+      "Climb",
+      "1,920 ft",
+      "1,410 ft on the way there and 510 ft on the way back. The Washington Trails Association gives 1,800 ft."
+    ],
+    [
+      "Season",
+      "August to October",
+      "The best months, says Hiking Washington."
+    ],
+    [
+      "Parking pass",
+      "Northwest Forest Pass",
+      "$5 a day or $30 a year. An America the Beautiful pass works too."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      ""
+    ]
+  ],
+  "winter_title": "Right now",
+  "winter": [
+    [
+      "Road closed",
+      "The last stretch of the Mount Baker Highway to Artist Point has been [closed for the season](https://www.fs.usda.gov/r06/mbs/alerts/road-artist-point-closed) since October 25, 2026. The gate is at milepost 54.6, by the Bagley Lakes Trailhead. The road isn't plowed in winter."
+    ],
+    [
+      "Snow",
+      "The [Forest Service](https://www.fs.usda.gov/r06/mbs/recreation/trails/ptarmigan-ridge-trail-6821) says snow covers slopes on this trail well into August or September. It recommends poles and traction most of the year, and says an ice axe may be needed."
+    ],
+    [
+      "Fog",
+      "When it's hard to see, it is very easy to lose the trail on the ridge, the Forest Service says."
+    ],
+    [
+      "Driving",
+      "All vehicles must [carry chains](https://fs.usda.gov/r06/mbs/recreation/artist-point-trailhead) on the highway from November 1 to April."
+    ]
+  ],
+  "getting_there": [
+    "From Bellingham, take the Mount Baker Highway (State Route 542) east for 34 miles to the Glacier Public Service Center, then 25 more miles to Artist Point, at the end of the road. There are toilets at the parking lot in summer."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.8469,-121.6925",
+  "before_you_go": [
+    [
+      "Road and trail closures",
+      "Mt. Baker-Snoqualmie National Forest alerts",
+      "https://fs.usda.gov/r06/mbs/alerts"
+    ],
+    [
+      "Snow, season and rules",
+      "Ptarmigan Ridge Trail, US Forest Service",
+      "https://www.fs.usda.gov/r06/mbs/recreation/trails/ptarmigan-ridge-trail-6821"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/ptarmigan-ridge"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=48.8196&textField2=-121.7538"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance, dogs and directions",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/ptarmigan-ridge"
+    ],
+    [
+      "Snow and trail",
+      "US Forest Service, trail",
+      "https://www.fs.usda.gov/r06/mbs/recreation/trails/ptarmigan-ridge-trail-6821"
+    ],
+    [
+      "Passes and road",
+      "US Forest Service, Artist Point",
+      "https://fs.usda.gov/r06/mbs/recreation/artist-point-trailhead"
+    ],
+    [
+      "Season",
+      "Hiking Washington",
+      "https://hikingwashington.com/hikes/ptarmigan-ridge/"
+    ],
+    [
+      "Closure",
+      "road closure notice",
+      "https://www.fs.usda.gov/r06/mbs/alerts/road-artist-point-closed"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 34.89,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -121.76451,
+      48.80174,
+      -121.68424,
+      48.8548
+    ],
+    "contour_ft": 200,
+    "labels": [
+      {
+        "text": "Goat Lake",
+        "at": [
+          -121.7345,
+          48.8088
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Coleman Pinnacle",
+        "at": [
+          -121.76,
+          48.8246
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        -6,
+        -34,
+        "middle"
+      ],
+      "end": [
+        -98,
+        54,
+        "start"
+      ]
+    },
+    "bar": "left"
+  },
+  "stops": [
+    [
+      0,
+      "Start, Artist Point"
+    ],
+    [
+      1.06,
+      "Chain Lakes junction"
+    ],
+    [
+      3.54,
+      "Below Coleman Pinnacle"
+    ],
+    [
+      "end",
+      "Camp Kiser"
+    ]
+  ]
+}
