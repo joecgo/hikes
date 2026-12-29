@@ -19,8 +19,8 @@ build.py needs only Python, so the website's own build can run it.
 
 ## Section maps
 Each section in `site.json` can have a `map`, drawn above its cards: `center`, `km` (how much a phone shows from side to side) and a few `landmarks`.
-A section whose hikes sit close together can also have a `closer` map of the part they share. It shows beside the first map, which marks that part with a box, once two hikes or more are in it. Its area is drawn by the same command with `closer` at the end.
-In either map, `pins` moves a hike's pin along its route (0.5 is halfway), for hikes that start side by side, and `sides` puts a name `right`, `left`, `below` or `above` its point. A hike's `map_name` is its name on the closer map, one entry per line, and a landmark's name breaks at `\n`. Leave room at the edges: a phone may use a wider font.
+A section can also have a list of `closer` maps, each of a part where hikes sit close together, with a `name`. One is drawn once two hikes or more are in it, and the first map marks its part with a box; `side` puts the box's name on one side. Its area is drawn by the same command with `closer 1`, `closer 2`... at the end.
+In any of these maps, `pins` moves a hike's pin along its route (0.5 is halfway), for hikes that start side by side, and `sides` puts a name `right`, `left`, `below` or `above` its point. A hike's `map_name` is its name on these maps, one entry per line, and a landmark's name breaks at `\n`. Leave room at the edges: a phone may use a wider font.
 `upcoming` lists hikes that only the private preview shows. Move them to `trails` to put them on the site.
 The build places every hike of the section on it from its route, with a link to its page, so a new hike needs nothing more. It stops if a hike falls off the map.
 To draw a new one, or after changing `center` or `km`: `python3 fetch_area.py W S E N area.json`, then `python3 prepare_area.py "Section name" area.json`. The box must cover twice `km` from west to east.

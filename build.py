@@ -50,29 +50,30 @@ def card(name, t):
   <h3><a href="{link}">{e(t['name'])}</a></h3><p class="small">{e(t['place'])}</p><p>{e(t['summary'])}</p><p class="stats">{''.join(f'<span>{e(s)}</span>' for s in t['card'])}</p></div></div>{credit}</li>'''
 
 def where(s, trails):
-    """the map at the top of a section. When two or more of its hikes sit in the part that `closer` covers, that part gets a second map beside the first."""
+    """the map at the top of a section. Where two or more of its hikes sit in the part that one of the `closer` maps covers, that part gets a map of its own."""
     m = s.get('map')
     if not m: return ''
     lines = {n: json.loads(read(f'trails/{n}/route.geojson'))['geometry']['coordinates'] for n in s['trails']}
-    c = s.get('closer'); near = {}; box = None
-    if c:
-        a = json.loads(read(f'areas/{slug(s)}-closer.json')); inside = lambda lon, lat: 520 < (lon - a['west']) * a['kx'] < 1480 and 20 < (a['north'] - lat) * a['ky'] < 980
-        near = {n: l for n, l in lines.items() if inside(*l[0][:2])}
-        if len(near) < 2: near = {}
-        else: box = (a['west'] + 500 / a['kx'], a['north'], a['west'] + 1500 / a['kx'], a['north'] - 1000 / a['ky'])
+    near = []; boxed = set()   # the closer maps in use: settings, file, hikes, and the part of the ground that the map shows
+    for i, c in enumerate(s.get('closer', [])):
+        file = f'{slug(s)}-closer' + (f'-{i + 1}' if i else ''); a = json.loads(read(f'areas/{file}.json')); inside = lambda lon, lat: 520 < (lon - a['west']) * a['kx'] < 1480 and 20 < (a['north'] - lat) * a['ky'] < 980
+        held = {n: l for n, l in lines.items() if inside(*l[0][:2])}
+        if len(held) > 1: near.append((c, file, held, (a['west'] + 500 / a['kx'], a['north'], a['west'] + 1500 / a['kx'], a['north'] - 1000 / a['ky']))); boxed |= set(held)
+    several = len(near) > 1   # then each box and closer map carries its name
     ground = 'Natural Resources Canada' if m.get('heights') == 'canada' else 'USGS 3DEP'
-    maps = area_map(s, m, slug(s), {n: l for n, l in lines.items() if n not in near}, trails, f'Map of the {s["name"]} hikes.', box, len(near))
-    if near: maps = f'<div class="pair"><div><p class="label">The whole area</p>{maps}</div><div id="{slug(s)}-closer"><p class="label">Inside the box, closer in</p>{area_map(s, c, slug(s) + "-closer", near, trails, "Closer map of the hikes inside the box.")}</div></div>'
+    boxes = [(([c['name']] if several else []) + [f'{len(held)} hikes'], file, box, c.get('side')) for c, file, held, box in near]
+    maps = area_map(s, m, slug(s), {n: l for n, l in lines.items() if n not in boxed}, trails, f'Map of the {s["name"]} hikes.', boxes)
+    if near: maps = f'<div class="pair{" more" if several else ""}"><div><p class="label">The whole area</p>{maps}</div>' + ''.join(f'<div id="{file}"><p class="label">{e(c["name"]) + ", closer in" if several else "Inside the box, closer in"}</p>{area_map(s, c, file, held, trails, f"Closer map of the hikes near {c['name']}." if several else "Closer map of the hikes inside the box.")}</div>' for c, file, held, _ in near) + '</div>'
     return f'''<figure class="where">{maps}<figcaption class="credit">Tap a hike to open its page. Map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via Overture Maps. Height lines: {ground}.</figcaption></figure>'''
 
-def area_map(s, m, file, lines, trails, about, box=None, boxed=0):
-    """a pin and a name for each hike, placed from its route, that open its page. `box` is the part that the closer map shows."""
+def area_map(s, m, file, lines, trails, about, boxes=()):
+    """a pin and a name for each hike, placed from its route, that open its page. `boxes` are the parts that the closer maps show."""
     a = json.loads(read(f'areas/{file}.json')); at = lambda lon, lat: ((lon - a['west']) * a['kx'], (a['north'] - lat) * a['ky'])
-    big, small = (62, 50) if box else (46, 36)   # beside a closer map this one is drawn smaller, so its names are larger
+    big, small = (62, 50) if boxes else (46, 36)   # beside a closer map this one is drawn smaller, so its names are larger
     wide = lambda words, size: max(map(len, words)) * size * .55
     def put_text(words, x, place): return ''.join(f'<tspan x="{x:.0f}" dy="{"1.1em" if i else 0}">{e(w)}</tspan>' for i, w in enumerate(words)) if len(words) > 1 else e(words[0])
     taken = []   # boxes that a name may not cover
-    def clash(b): return sum(max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1])) for c in taken) + 1e4 * max(0, 510 - b[0], b[2] - 1490, 10 - b[1], b[3] - 990)
+    def clash(b): return sum(max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1])) for c in taken) + 1e4 * max(0, (350 if boxes else 510) - b[0], b[2] - (1650 if boxes else 1490), 10 - b[1], b[3] - 990)
     def spot(x, y, words, size, gap, side=None):
         """right, left, below or above the point: the side that the map's `sides` names, or the first with room"""
         w, h, more = wide(words, size), size * (1.15 + 1.1 * (len(words) - 1)), size * 1.1 * (len(words) - 1)
@@ -83,31 +84,32 @@ def area_map(s, m, file, lines, trails, about, box=None, boxed=0):
     def pin(n):
         """where the hike starts, or as far along it as `pins` says, where two hikes start side by side"""
         return at(*lines[n][round(m.get('pins', {}).get(n, 0) * (len(lines[n]) - 1))][:2])
-    pins = {n: pin(n) for n in lines}; title = lambda n: trails[n].get('map_name') if file.endswith('-closer') and trails[n].get('map_name') else [trails[n]['name']]
+    pins = {n: pin(n) for n in lines}; title = lambda n: trails[n].get('map_name') or [trails[n]['name']]
     for n, (x, y) in pins.items():
         if not (520 < x < 1480 and 20 < y < 980): sys.exit(f'{n} is off the {s["name"]} map: change its center or km in site.json and run prepare_area.py again')
-    inbox = lambda lon, lat: box and box[0] < lon < box[2] and box[3] < lat < box[1]
+    inbox = lambda lon, lat: any(b[0] < lon < b[2] and b[3] < lat < b[1] for _, _, b, _ in boxes)
     marks = [(words, *at(lon, lat), kind) for words, lon, lat, kind in m['landmarks'] if not inbox(lon, lat)]
     way = {n: ' '.join('{:.0f},{:.0f}'.format(*at(*p[:2])) for p in lines[n][::4] + lines[n][-1:]) for n in lines}
-    if file.endswith('-closer'): taken += [(x - 14, y - 14, x + 14, y + 14) for n in lines for x, y in (at(*p[:2]) for p in lines[n][::12])]   # here a route is long enough for a name to hide it
-    taken += [(x - 20, y - 20, x + 20, y + 20) for x, y in pins.values()] + [(x - 10, y - 10, x + 10, y + 10) for _, x, y, kind in marks if kind == 'town'] + [(510, 20, 760, 90) if m.get('bar') == 'left' else (1240, 20, 1490, 90)]
+    if '-closer' in file: taken += [(x - 14, y - 14, x + 14, y + 14) for n in lines for x, y in (at(*p[:2]) for p in lines[n][::12])]   # here a route is long enough for a name to hide it
+    taken += [(x - 20, y - 20, x + 20, y + 20) for x, y in pins.values()] + [(x - 10, y - 10, x + 10, y + 10) for _, x, y, kind in marks if kind == 'town'] + [((350, 20, 600, 90) if boxes else (510, 20, 760, 90)) if m.get('bar') == 'left' else (1240, 20, 1490, 90)]
     frame = ''
-    if box:
-        (l, t), (r, b) = at(*box[:2]), at(*box[2:]); taken.append((l, t, r, b)); place, words = spot((l + r) / 2, (t + b) / 2, [f'{boxed} hikes'], big, (r - l) / 2 + 16)
-        frame = f'<a href="#{slug(s)}-closer"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><rect x="{min(l, words[0]):.0f}" y="{words[1] - 45:.0f}" width="{max(r, words[2]) - min(l, words[0]):.0f}" height="{words[3] - words[1] + 90:.0f}"/><text class="hike" {place}</text></a>'
+    frames = [(words, to, *at(*box[:2]), *at(*box[2:]), side) for words, to, box, side in boxes]; taken += [f[2:6] for f in frames]
+    for words, to, l, t, r, b, side in frames:
+        place, text = spot((l + r) / 2, (t + b) / 2, words, big, (r - l) / 2 + 16, side)
+        frame += f'<a href="#{to}"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><rect x="{min(l, text[0]):.0f}" y="{text[1] - 45:.0f}" width="{max(r, text[2]) - min(l, text[0]):.0f}" height="{text[3] - text[1] + 90:.0f}"/><text class="hike" {place}</text></a>'
     hikes = ''; put = {}
     for n, (x, y) in pins.items():
         place, (l, t, r, b) = spot(x, y, title(n), big, 28, m.get('sides', {}).get(n)); put[n] = place, (min(l, x - 24), min(t, y - 24), max(r, x + 24), max(b, y + 24))
     for n, (x, y) in pins.items():
-        place, (l, t, r, b) = put[n]; up, down = t - (45 if box else 30), b + (45 if box else 30)   # room for a finger, up to halfway to a neighbor
+        place, (l, t, r, b) = put[n]; up, down = t - (45 if boxes else 30), b + (45 if boxes else 30)   # room for a finger, up to halfway to a neighbor
         for o, (_, q) in put.items():
             if o != n and q[0] < r and q[2] > l:
                 if pins[o][1] < y: up = max(up, (q[3] + t) / 2)
                 else: down = min(down, (b + q[1]) / 2)
-        hikes += f'<a href="{"#" + n if preview else n + "/"}" aria-label="{e(trails[n]["name"])}"><rect x="{l:.0f}" y="{up:.0f}" width="{r - l:.0f}" height="{down - up:.0f}"/><polyline class="way" points="{way[n]}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{14 if box else 10}"/><text class="hike" {place}</text></a>'
-    names = ''.join((f'<circle class="town" cx="{x:.0f}" cy="{y:.0f}" r="7"/>' if kind == 'town' else '') + f'<text class="{kind}" {spot(x, y, words.split(chr(10)), small, 16 if kind != "water" else 0, m.get('sides', {}).get(words))[0]}</text>' for words, x, y, kind in marks)
-    miles = 5 if m['km'] > 15 else 1; bar = miles * 1609.344 / m['km']; right = 530 + bar if m.get('bar') == 'left' else 1470
-    return f'''<svg{' class="far"' if box else ''} viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" role="group" aria-label="{e(about)}">
+        hikes += f'<a href="{"#" + n if preview else n + "/"}" aria-label="{e(trails[n]["name"])}"><rect x="{l:.0f}" y="{up:.0f}" width="{r - l:.0f}" height="{down - up:.0f}"/><polyline class="way" points="{way[n]}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{14 if boxes else 10}"/><text class="hike" {place}</text></a>'
+    names = ''.join((f'<circle class="town" cx="{x:.0f}" cy="{y:.0f}" r="7"/>' if kind == 'town' else '') + f'<text class="{kind}" {spot(x, y, words.split(chr(10)), small, (26 if boxes else 16) if kind != "water" else 0, m.get('sides', {}).get(words))[0]}</text>' for words, x, y, kind in marks)
+    miles = 10 if m['km'] > 60 else 5 if m['km'] > 20 else 1; bar = miles * 1609.344 / m['km']; right = (370 if boxes else 530) + bar if m.get('bar') == 'left' else 1470
+    return f'''<svg{' class="far"' if boxes else ''} viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" role="group" aria-label="{e(about)}">
   <path class="thin" d="{a['lines']['thin']}"/><path class="water" d="{a['lines']['water']}"/><path class="road" d="{a['lines']['road']}"/>
   {names}{frame}{hikes}<path class="bar" d="M{right - bar:.0f} 72v12h{bar:.0f}v-12"/><text x="{right - bar / 2:.0f}" y="60" text-anchor="middle">{miles} mile{'s' if miles > 1 else ''}</text>
 </svg>'''

@@ -1,0 +1,214 @@
+{
+  "name": "Valley Trail to Function Junction",
+  "place": "Creekside, Whistler, BC",
+  "destination": "Function Junction",
+  "finish": "Function Junction",
+  "summary": "A paved forest walk from Creekside, past Spring Creek, to two breweries and a bus back.",
+  "summary_credit": "Function Junction walk description based on [Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/).",
+  "about": [
+    "This video follows the southern end of the [Valley Trail](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/), more than 30 miles (50 km) of paved paths that link Whistler's parks and neighborhoods. It leaves Creekside beside Highway 99, passes Millars Pond and Spring Creek, and comes out at the Whistler Interpretive Forest. It then crosses the highway at Cheakamus Lake Road into Function Junction.",
+    "Function Junction is a district of shops and workshops. Whistler Brewing Company, on Millar Creek Road, and Coast Mountain Brewing, on Alpha Lake Road, are about a block apart.",
+    "[Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/) suggests this stretch as a winter walk."
+  ],
+  "card": [
+    "2.9 mi one way",
+    "280 ft climb"
+  ],
+  "map_name": [
+    "Valley Trail to",
+    "Function Junction"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "2.9 mi one way",
+      "The mapped path in the video measures {miles} mi ({km} km), from the middle of Creekside. Tourism Whistler gives 4.1 km from its own starting point."
+    ],
+    [
+      "Climb",
+      "{climb} ft",
+      "Southbound, with {drop} ft down."
+    ],
+    [
+      "Surface",
+      "Paved",
+      "Mostly cleared of snow in winter."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Whistler has a leash rule."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "In winter too."
+    ]
+  ],
+  "winter": [
+    [
+      "Snow clearing",
+      "The town keeps about [24 miles (38 km)](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/) of the Valley Trail open through the winter and [plows, salts and sands](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) it. Clearing can take longer after heavy snow, and some sections can still be icy."
+    ],
+    [
+      "Footing",
+      "Wear winter boots with good tread, and bring slip-on ice spikes in case it is icy."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December. Whistler lists the stretch from Cheakamus Crossing through Spring Creek to Creekside among its [lit sections](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/), but bring a light."
+    ],
+    [
+      "Crossing the highway",
+      "The way into Function Junction crosses Highway 99 at Cheakamus Lake Road."
+    ],
+    [
+      "Driving",
+      "[Winter tires](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) are required on most BC highways from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The walk starts in Creekside, beside Highway 99, about 3 miles (5 km) south of Whistler Village.",
+    "By bus from the village, take route 10 southbound to Creekside. Route 10 northbound also goes back from Function Junction, but only some of its trips stop there, so check the timetable first."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.0946,-122.9926",
+  "before_you_go": [
+    [
+      "Closures and warnings",
+      "Whistler advisories",
+      "https://www.whistler.ca/advisories/"
+    ],
+    [
+      "Winter map",
+      "Which sections are cleared, Resort Municipality of Whistler",
+      "https://experience.arcgis.com/experience/28c30f75b021470fa677f2966f81b5f8"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Bus back",
+      "Whistler timetables, BC Transit",
+      "https://www.bctransit.com/whistler/schedules-and-maps/"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Creekside"
+    ],
+    [
+      1.1,
+      "Millars Pond"
+    ],
+    [
+      2.01,
+      "Spring Creek"
+    ],
+    [
+      2.62,
+      "Interpretive Forest lot"
+    ],
+    [
+      "end",
+      "Function Junction"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018.",
+    "line_starts": 9.32,
+    "line_runs": 22.67,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.0425,
+      50.0735,
+      -122.9885,
+      50.1065
+    ],
+    "contour_ft": 100,
+    "labels": [
+      {
+        "text": "Alpha Lake",
+        "at": [
+          -123.011,
+          50.0948
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Nita Lake",
+        "at": [
+          -123.0075,
+          50.0988
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Spring Creek",
+        "at": [
+          -123.024,
+          50.082
+        ]
+      },
+      {
+        "text": "Highway 99",
+        "at": [
+          -123.0336,
+          50.0878
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        0,
+        -28,
+        "middle"
+      ],
+      "end": [
+        -30,
+        -34,
+        "start"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Tourism Whistler",
+      "https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/"
+    ],
+    [
+      "",
+      "Resort Municipality of Whistler, Valley Trail",
+      "https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ],
+    [
+      "",
+      "BC Transit",
+      "https://www.bctransit.com/whistler/schedules-and-maps/"
+    ]
+  ],
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

@@ -40,6 +40,7 @@ def canada():
             return v.read(1, masked=True).astype(float).filled(np.nan)
     lidar, coarse = read('hrdem-mosaic-1m/2_4-mosaic-1m-dtm.tif'), read('mrdem-30/mrdem-30-dtm.tif')
     gap = np.isnan(lidar); print(f'lidar covers {100 - gap.mean() * 100:.0f}% of the map')
+    if gap.all(): return coarse
     # carry the difference between the two outward from the edge, so the join leaves no step
     away, (i, j) = distance_transform_edt(gap, return_indices=True)
     return np.where(gap, coarse + (lidar - coarse)[i, j] * np.exp(-away / 60), lidar)

@@ -1,6 +1,6 @@
 """Draws the map at the top of a section on the list of hikes: height lines, water and main roads.
-usage: python3 prepare_area.py Whistler area.json [closer]     (needs numpy, scipy, shapely, pillow, contourpy, and rasterio for Canada; run once per section)
-Reads  the section's `map` in site.json, or its `closer` map, and the area.json that fetch_area.py makes. Writes areas/<section>.json (or areas/<section>-closer.json), which build.py reads.
+usage: python3 prepare_area.py Whistler area.json [closer 1]     (needs numpy, scipy, shapely, pillow, contourpy, and rasterio for Canada; run once per section)
+Reads  the section's `map` in site.json, or its first, second... `closer` map, and the area.json that fetch_area.py makes. Writes areas/<section>.json (or areas/<section>-closer.json, areas/<section>-closer-2.json...), which build.py reads.
 The drawing is 2000 by 1000 units: phones show the square in the middle, `km` across, and wide screens show all of it.
 The hikes themselves aren't in it: build.py places them from their routes, so a new hike needs no new map."""
 import io, json, math, sys, urllib.parse, urllib.request
@@ -9,7 +9,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter
 from shapely.geometry import shape
 from shapely.ops import unary_union
-name = sys.argv[1]; which = sys.argv[3] if len(sys.argv) > 3 else 'map'; m = next(s for s in json.load(open('site.json'))['sections'] if s['name'] == name)[which]
+name = sys.argv[1]; which = int(sys.argv[4]) if len(sys.argv) > 4 else 0; m = next(s for s in json.load(open('site.json'))['sections'] if s['name'] == name); m = m['closer'][which - 1] if which else m['map']
 lon, lat = m['center']; la = math.radians(lat); unit = m['km']                   # one unit of the drawing, in metres
 kx = (111412.84 * math.cos(la) - 93.5 * math.cos(3 * la)) / unit; ky = (111132.92 - 559.82 * math.cos(2 * la)) / unit   # units per degree
 W, E, S, N = lon - 1000 / kx, lon + 1000 / kx, lat - 500 / ky, lat + 500 / ky
@@ -49,6 +49,6 @@ for r in raw['road']:
     if r['class'] in ('motorway', 'trunk', 'primary'):
         a = to(r['geom']['coordinates'])
         if ((a > -40) & (a < [2040, 1040])).all(1).any(): lines['road'] += path(thin(a, .7))
-out = f'areas/{name.lower().replace(" ", "-")}{"-closer" if which == "closer" else ""}.json'
+out = f'areas/{name.lower().replace(" ", "-")}{"" if not which else "-closer" if which == 1 else f"-closer-{which}"}.json'
 json.dump(dict(west=W, north=N, kx=round(kx, 3), ky=round(ky, 3), lines=lines), open(out, 'w'), separators=(',', ':'))
 print(out, [round(v, 3) for v in (W, S, E, N)], {k: len(v) for k, v in lines.items()})

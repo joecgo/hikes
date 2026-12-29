@@ -5,7 +5,8 @@
       "trails": [
         "train-wreck",
         "nairn-falls",
-        "valley-trail"
+        "valley-trail",
+        "function-junction"
       ],
       "map": {
         "center": [
@@ -40,48 +41,56 @@
             50.2251,
             "road"
           ]
-        ]
-      },
-      "closer": {
-        "center": [
-          -123.0172,
-          50.0885
         ],
-        "km": 7.8,
-        "contour_ft": 250,
-        "heights": "canada",
-        "landmarks": [
-          [
-            "Creekside\nVillage",
-            -122.9905,
-            50.0945,
-            "town"
-          ],
-          [
-            "Highway 99",
-            -123.0515,
-            50.0878,
-            "road"
-          ],
-          [
-            "Alta Lake",
-            -122.982,
-            50.1125,
-            "water"
-          ]
-        ],
-        "pins": {
-          "valley-trail": 0.44,
-          "train-wreck": 0.55
-        },
         "sides": {
-          "train-wreck": "below",
-          "valley-trail": "left",
-          "Highway 99": "above",
-          "Creekside\nVillage": "right"
-        },
-        "bar": "left"
-      }
+          "Pemberton": "left"
+        }
+      },
+      "closer": [
+        {
+          "center": [
+            -123.0172,
+            50.0885
+          ],
+          "km": 7.8,
+          "contour_ft": 250,
+          "heights": "canada",
+          "landmarks": [
+            [
+              "Creekside\nVillage",
+              -122.9905,
+              50.0945,
+              "town"
+            ],
+            [
+              "Highway 99",
+              -123.0515,
+              50.0878,
+              "road"
+            ],
+            [
+              "Alta Lake",
+              -122.982,
+              50.1125,
+              "water"
+            ]
+          ],
+          "pins": {
+            "valley-trail": 0.44,
+            "train-wreck": 0.55,
+            "function-junction": 0.36
+          },
+          "sides": {
+            "train-wreck": "below",
+            "valley-trail": "left",
+            "Highway 99": "above",
+            "Creekside\nVillage": "right",
+            "function-junction": "below"
+          },
+          "bar": "left",
+          "name": "Creekside"
+        }
+      ]
     },
     {
       "name": "Whatcom County",
