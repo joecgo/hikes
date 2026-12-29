@@ -1,6 +1,9 @@
 {
   "name": "Little Si",
   "place": "Mount Si Conservation Area, King County, WA",
+  "needs": [
+    "pass"
+  ],
   "destination": "Summit",
   "summary": "A forest trail past boulders and climbing cliffs, with a steep finish to a rocky summit above the valley.",
   "summary_credit": "Little Si description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/little-si).",

@@ -1,6 +1,9 @@
 {
   "name": "Fragrance Lake",
   "place": "Larrabee State Park, Whatcom County, WA",
+  "needs": [
+    "pass"
+  ],
   "destination": "Fragrance Lake",
   "finish": "the end of the lake loop",
   "summary": "A climb through old forest to a quiet lake, with a level path around the shore.",

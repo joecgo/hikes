@@ -1,6 +1,9 @@
 {
   "name": "Skyline Divide",
   "place": "Mt. Baker-Snoqualmie National Forest, Whatcom County, WA",
+  "needs": [
+    "pass"
+  ],
   "destination": "Sixth knoll",
   "finish": "the sixth knoll",
   "summary": "A forest climb to an open ridge that rolls over meadow knolls toward Mount Baker.",

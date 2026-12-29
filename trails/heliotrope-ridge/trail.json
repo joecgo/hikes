@@ -1,6 +1,9 @@
 {
   "name": "Heliotrope Ridge",
   "place": "Mt. Baker-Snoqualmie National Forest, Whatcom County, WA",
+  "needs": [
+    "pass"
+  ],
   "destination": "Overlook",
   "finish": "the overlook",
   "summary": "A forest and creek hike to the edge of the Coleman Glacier, below the summit of Mount Baker.",

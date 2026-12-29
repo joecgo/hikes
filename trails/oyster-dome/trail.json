@@ -1,6 +1,9 @@
 {
   "name": "Oyster Dome",
   "place": "Blanchard State Forest, Skagit County, WA",
+  "needs": [
+    "pass"
+  ],
   "destination": "Oyster Dome",
   "finish": "the top",
   "summary": "A steep forest climb to a clifftop above Samish Bay, with a view out to the San Juan Islands.",

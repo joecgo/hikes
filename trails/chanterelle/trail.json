@@ -13,6 +13,7 @@
     ["Distance", "4.8 mi round trip", "2.4 mi each way, by the county's figure. The mapped path in the video measures {miles} mi each way."],
     ["Climb", "{climb} ft", "From {start} ft at the start to {end} ft at the overlook."],
     ["Hours", "8 a.m. to dusk", "Every day."],
+    ["Parking pass", "None needed", ""],
     ["Dogs", "On a leash", "8 ft or shorter."],
     ["Bikes", "Shared trail", "Both ways for the first 0.6 mi, then uphill only."]
   ],
@@ -55,7 +56,7 @@
     ["Distance to the overlook, hours, address, bikes and the trail past the overlook", "Whatcom County, Lake Whatcom Park", "https://www.whatcomcounty.us/3580/Lake-Whatcom-Park"],
     ["Dogs", "Whatcom County, park rules", "https://www.whatcomcounty.us/3867/Park-Rules"],
     ["Views and the parking area", "Visit Bellingham", "https://www.bellingham.org/hike-the-chanterelle-trail-in-bellingham’s-lake-whatcom-park"],
-    ["Views", "Washington Trails Association", "https://www.wta.org/go-hiking/hikes/lake-whatcom-park-chanterelle-trail"]
+    ["Views and pass", "Washington Trails Association", "https://www.wta.org/go-hiking/hikes/lake-whatcom-park-chanterelle-trail"]
   ],
   "credits": [
     "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",

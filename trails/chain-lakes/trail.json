@@ -1,6 +1,9 @@
 {
   "name": "Chain Lakes Loop",
   "place": "Mt. Baker-Snoqualmie National Forest, Whatcom County, WA",
+  "needs": [
+    "pass"
+  ],
   "destination": "End",
   "loop": true,
   "finish": "Artist Point again",

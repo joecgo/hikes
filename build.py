@@ -46,7 +46,8 @@ def page(title, description, body, up, image=None, address='hikes/'):
 NEEDS = {   # what a trail's `needs` can name: the words, and a drawing on a 24 by 24 square
     'snowshoes': ('Snowshoes required', '<g stroke-width="1.8" transform="rotate(16 12 12) translate(12 12) scale(.82) translate(-12 -12)"><g transform="translate(-5.7 -2.2)"><path d="M12.6 22.3c0-3.6.2-5.2 1.1-6.7 1.3-2.2 3-4.7 3-8.3 0-3.3-1.7-5.6-4.7-5.6S7.3 4 7.3 7.3c0 3.6 1.7 6.1 3 8.3.9 1.5 1.1 3.1 1.1 6.7zM7.5 5.8h9M8.3 11.3h7.4M12 1.7v4.1M12 11.3v4"/></g><g transform="translate(5.7 2.2)"><path d="M12.6 22.3c0-3.6.2-5.2 1.1-6.7 1.3-2.2 3-4.7 3-8.3 0-3.3-1.7-5.6-4.7-5.6S7.3 4 7.3 7.3c0 3.6 1.7 6.1 3 8.3.9 1.5 1.1 3.1 1.1 6.7zM7.5 5.8h9M8.3 11.3h7.4M12 1.7v4.1M12 11.3v4"/></g></g>'),
     'ticket': ('Ticket required', '<path d="M2 6.5h20v3.3a2.2 2.2 0 0 0 0 4.4v3.3H2v-3.3a2.2 2.2 0 0 0 0-4.4zM15.5 6.5v1.8M15.5 11.1v1.8M15.5 15.7v1.8"/>'),
-    'gondola': ('Gondola ticket required', '<path d="M2 5 22 2M12 3.5v5M6.5 8.5h11A2.5 2.5 0 0 1 20 11v7.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V11a2.5 2.5 0 0 1 2.5-2.5zM4 15.5h16M9.3 8.5v7M14.7 8.5v7"/>')}
+    'gondola': ('Gondola ticket required', '<path d="M2 5 22 2M12 3.5v5M6.5 8.5h11A2.5 2.5 0 0 1 20 11v7.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V11a2.5 2.5 0 0 1 2.5-2.5zM4 15.5h16M9.3 8.5v7M14.7 8.5v7"/>'),
+    'pass': ('Parking pass required', '<path d="M8.4 1.6h7.2L19.5 6v14a2.2 2.2 0 0 1-2.2 2.2H6.7A2.2 2.2 0 0 1 4.5 20V6z"/><circle cx="12" cy="5.6" r="1.5"/><path stroke-width="2.2" d="M9.5 19v-8.2h3a2.5 2.5 0 0 1 0 5h-3"/>')}
 def icon(need, words=False):
     """the drawing with its words beside it, or with the words only for a pointer that rests on it and for screen readers"""
     text, drawing = NEEDS[need]; drawn = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"'
