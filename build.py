@@ -147,7 +147,8 @@ def trail(name, t, base, section):
     say = lambda s: e(s.format(**nums))
     stops = [(M if a == 'end' else a, b) for a, b in t['stops']]
     feet = lambda mi: min(prof, key=lambda p: abs(p[0] - mi))[1]
-    ys = [y for y in range(0, high, 500 if high - low > 800 else 250 if high - low > 500 else 100) if y > low and not -(high - low) * .08 < g['start_ft'] - y < (high - low) * .15]   # no label under the dot's first place
+    marks = lambda gap: [y for y in range(0, high, gap) if y > low and not -(high - low) * .08 < g['start_ft'] - y < (high - low) * .15]   # no label under the dot's first place
+    ys = marks(500 if high - low > 800 else 250 if high - low > 500 else 100) or marks(50)
     step = .25 if M < 1.2 else .5 if M < 3.5 else 1 if M < 12 else 5
     xs = [i * step for i in range(int(M / step) + 1) if M - i * step > step * .2]
     ends = g['route'][0], g['route'][-1]; bar = g['units_per_mile'] / 4
