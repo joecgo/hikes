@@ -1,0 +1,238 @@
+{
+  "name": "Alta Lake",
+  "place": "Wayside Park, Whistler, BC",
+  "destination": "North end of the lake",
+  "finish": "the north end of the lake",
+  "summary": "A walk around the south end of Alta Lake and up its west side, with a mountain view from Rainbow Park.",
+  "summary_credit": "Alta Lake description based on [Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/).",
+  "about": [
+    "This video starts at [Wayside Park](https://www.whistler.ca/parks-recreation-culture/parks/wayside-park/), right off Highway 99 on the shore of Alta Lake. It follows the [Valley Trail](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/) around the south end of the lake and past [Alta Lake Park](https://www.hikeinwhistler.com/index.php/best/whistler-parks/344-alta-lake-park) on the other side.",
+    "The trail then joins Alta Lake Road at a yellow gate for 0.7 mi. Back on the Valley Trail, it passes Rainbow Park, where [Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/) points out the view of Whistler and Blackcomb mountains.",
+    "It ends at the north end of the lake, just before the trail turns away from the water. The video shows the way there. The way back is the same."
+  ],
+  "card": [
+    "4 mi round trip",
+    "230 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "4 mi round trip",
+      "The mapped path in the video measures {miles} mi ({km} km) each way."
+    ],
+    [
+      "Climb",
+      "{both} ft round trip",
+      "{climb} ft on the way there and {drop} ft on the way back."
+    ],
+    [
+      "Surface",
+      "Paved trail and road",
+      "About 0.7 mi each way is on Alta Lake Road."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "In winter the town also allows dogs off the leash on the groomed stretch past Rainbow Park. The park has a small off-leash area too."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "In winter too."
+    ]
+  ],
+  "winter": [
+    [
+      "Walking it in winter",
+      "[Tourism Whistler](https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/) suggests this as part of a longer winter walk around the lake. The last 0.4 mi, past Rainbow Park, is [groomed for skiers and other users](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/) when there is enough snow, so you walk on packed snow there. Give skiers room, and keep off their tracks."
+    ],
+    [
+      "Snow clearing",
+      "The town keeps about [24 miles (38 km)](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/) of the Valley Trail open through the winter and [plows, salts and sands](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) it. Clearing can take longer after heavy snow. The [winter map](https://experience.arcgis.com/experience/28c30f75b021470fa677f2966f81b5f8) shows which sections are cleared."
+    ],
+    [
+      "Parking",
+      "The town's [Wayside Park page](https://www.whistler.ca/parks-recreation-culture/parks/wayside-park/) says parking there is limited, and doesn't say whether the lot is plowed in winter."
+    ],
+    [
+      "On the road",
+      "The map shows no separate path along Alta Lake Road. Watch for cars, and wear something bright."
+    ],
+    [
+      "Footing",
+      "Some sections can be icy. Wear winter boots with good tread, and bring slip-on ice spikes."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December. Not every section [is lit](https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/), so start early and bring a light."
+    ],
+    [
+      "Driving",
+      "[Winter tires](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) are required on most BC highways from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "Wayside Park is at 2701 Highway 99, between Creekside and Whistler Village. The lot is beside the highway, and stairs and a ramp lead down toward the lake.",
+    "Parking costs $2.50 an hour from 10 a.m. to 6 p.m., May 15 to September 15."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.1039,-122.9869",
+  "before_you_go": [
+    [
+      "Closures and warnings",
+      "Whistler advisories",
+      "https://www.whistler.ca/advisories/"
+    ],
+    [
+      "Winter map",
+      "Which sections are cleared, Resort Municipality of Whistler",
+      "https://experience.arcgis.com/experience/28c30f75b021470fa677f2966f81b5f8"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Wayside Park"
+    ],
+    [
+      0.19,
+      "South end of the lake"
+    ],
+    [
+      0.36,
+      "Alta Lake Park"
+    ],
+    [
+      0.76,
+      "Alta Lake Road"
+    ],
+    [
+      1.46,
+      "Rainbow Park"
+    ],
+    [
+      "end",
+      "North end of the lake"
+    ]
+  ],
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.00551,
+      50.09931,
+      -122.96349,
+      50.12629
+    ],
+    "contour_ft": 50,
+    "labels": [
+      {
+        "text": "Alta Lake",
+        "at": [
+          -122.9812,
+          50.113
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Rainbow Park",
+        "at": [
+          -122.995,
+          50.1205
+        ]
+      },
+      {
+        "text": "Highway 99",
+        "at": [
+          -122.979,
+          50.1025
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        26,
+        8,
+        "start"
+      ],
+      "end": [
+        -22,
+        -14,
+        "end"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Tourism Whistler",
+      "https://www.whistler.com/blog/post/whistler-winter-valley-trail-walks/"
+    ],
+    [
+      "",
+      "Resort Municipality of Whistler, Valley Trail",
+      "https://www.whistler.ca/parks-recreation-culture/trails/valley-trail/"
+    ],
+    [
+      "",
+      "dogs",
+      "https://www.whistler.ca/dogs"
+    ],
+    [
+      "",
+      "Village parking",
+      "https://whistler.ca/parksparking"
+    ],
+    [
+      "",
+      "Wayside Park",
+      "https://www.whistler.ca/parks-recreation-culture/parks/wayside-park/"
+    ],
+    [
+      "",
+      "Rainbow Park",
+      "https://www.whistler.ca/parks-recreation-culture/parks/rainbow-park/"
+    ],
+    [
+      "",
+      "Hike in Whistler",
+      "https://www.hikeinwhistler.com/index.php/best/whistler-parks/344-alta-lake-park"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "map_name": [
+    "Alta Lake"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018.",
+    "line_starts": 9.32,
+    "line_runs": 16.02,
+    "line_eases": [
+      1.9,
+      2.6
+    ],
+    "miles": 1.97
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

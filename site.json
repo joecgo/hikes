@@ -14,7 +14,8 @@
         "four-lakes",
         "brandywine-falls",
         "panorama-trail",
-        "parkhurst"
+        "parkhurst",
+        "alta-lake"
       ],
       "map": {
         "center": [
@@ -72,19 +73,14 @@
               -123.0515,
               50.0878,
               "road"
-            ],
-            [
-              "Alta Lake",
-              -122.982,
-              50.1125,
-              "water"
             ]
           ],
           "pins": {
             "cheakamus-river": 0.5,
             "valley-trail": 0.44,
             "function-junction": 0.36,
-            "train-wreck": 0.55
+            "train-wreck": 0.55,
+            "alta-lake": 0.62
           },
           "sides": {
             "train-wreck": "below",
@@ -92,7 +88,8 @@
             "valley-trail": "left",
             "cheakamus-river": "right",
             "Highway 99": "above",
-            "Creekside\nVillage": "right"
+            "Creekside\nVillage": "right",
+            "alta-lake": "left"
           },
           "bar": "left",
           "name": "Creekside",
