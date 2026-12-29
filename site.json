@@ -189,16 +189,19 @@
       ]
     },
     {
-      "name": "Whatcom County",
+      "name": "Near Bellingham",
+      "was": "whatcom-county",
       "trails": [
-        "chanterelle"
+        "chanterelle",
+        "raptor-ridge",
+        "oyster-dome"
       ],
       "map": {
         "center": [
-          -122.42,
-          48.735
+          -122.405,
+          48.68
         ],
-        "km": 30,
+        "km": 26,
         "contour_ft": 500,
         "landmarks": [
           [
@@ -208,18 +211,31 @@
             "town"
           ],
           [
-            "Lake Whatcom",
-            -122.3486,
-            48.759,
+            "Lake\nWhatcom",
+            -122.335,
+            48.735,
+            "water"
+          ],
+          [
+            "Lake\nSamish",
+            -122.385,
+            48.655,
+            "water"
+          ],
+          [
+            "Samish Bay",
+            -122.48,
+            48.595,
             "water"
           ],
           [
             "I-5",
-            -122.3642,
-            48.6449,
+            -122.37,
+            48.628,
             "road"
           ]
-        ]
+        ],
+        "sides": {}
       }
     }
   ],

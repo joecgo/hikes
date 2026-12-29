@@ -1,0 +1,129 @@
+{
+  "name": "Oyster Dome",
+  "place": "Blanchard State Forest, Skagit County, WA",
+  "destination": "Oyster Dome",
+  "summary": "A steep forest climb to a clifftop above Samish Bay, with a view out to the San Juan Islands.",
+  "summary_credit": "Oyster Dome description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/oyster-dome).",
+  "about": [
+    "This hike starts at Samish Overlook, where the [Washington State Department of Natural Resources](https://dnr.wa.gov/node/691) says hang gliders and paragliders launch. It first drops to the Samish Bay trail junction, then climbs steep switchbacks through the forest.",
+    "At the junction with the trail to Lily and Lizard Lakes, it goes left. The [Washington Trails Association](https://www.wta.org/go-hiking/hikes/oyster-dome) says that the path gets fainter after the next creek, so watch where it goes.",
+    "From the top you look down on Samish Bay, with the Skagit flats on the left and Lummi Island and Orcas Island on the right. On a clear day the Olympic Mountains and Vancouver Island are behind them.",
+    "The cliff drops straight off. Stay well back from the edge, and keep children and pets close."
+  ],
+  "card": [
+    "4.1 mi round trip",
+    "1,270 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "4.1 mi round trip",
+      "{miles} mi each way, measured on the mapped path. The Washington Trails Association gives 5 mi in all."
+    ],
+    [
+      "Climb",
+      "1,270 ft",
+      "1,020 ft on the way there and 250 ft on the way back."
+    ],
+    [
+      "Parking pass",
+      "Discover Pass",
+      "Needed on every car at Samish Overlook."
+    ],
+    [
+      "Hours",
+      "Daylight",
+      "The gate is open from one hour before sunrise to one hour after sunset."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "The Department of Natural Resources' rule."
+    ]
+  ],
+  "getting_there": [
+    "From I-5, take exit 240 at Alger and go west on Lake Samish Road. Take the first left onto Barrel Springs Road, and after 0.6 miles turn right at the Blanchard forest sign.",
+    "Go 1.7 miles on the dirt road, turn left at the Samish Overlook sign, pass the yellow gate and go 2.2 miles to the parking area. It holds 20 vehicles and has a vault toilet.",
+    "The Department of Natural Resources asks hikers to start here and not from Chuckanut Drive."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.6098,-122.4266",
+  "before_you_go": [
+    [
+      "Closures and rules",
+      "Blanchard State Forest, Department of Natural Resources",
+      "https://dnr.wa.gov/node/691"
+    ],
+    [
+      "Discover Pass",
+      "Where to buy one",
+      "https://discoverpass.wa.gov"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/oyster-dome"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=48.6098&textField2=-122.4266"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance, view, pass and directions",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/oyster-dome"
+    ],
+    [
+      "Samish Overlook, hours, dogs and pass",
+      "Washington State Department of Natural Resources",
+      "https://dnr.wa.gov/node/691"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 16.61,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -122.43757,
+      48.60705,
+      -122.40356,
+      48.62953
+    ],
+    "contour_ft": 100,
+    "labels": []
+  },
+  "stops": [
+    [
+      0,
+      "Start, Samish Overlook"
+    ],
+    [
+      0.42,
+      "Samish Bay trail junction"
+    ],
+    [
+      1.75,
+      "Trail to Lily and Lizard Lakes"
+    ],
+    [
+      "end",
+      "Oyster Dome"
+    ]
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "name": "Raptor Ridge",
+  "place": "Chuckanut Mountain Park, Whatcom County, WA",
+  "destination": "Viewpoint",
+  "summary": "A long forest climb to the top of a rock cliff, with a 180-degree view over the Chuckanut hills.",
+  "summary_credit": "Raptor Ridge description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/raptor-ridge-chuckanut-mountain).",
+  "about": [
+    "This hike starts at the North Chuckanut Mountain Trailhead and follows the Interurban Trail and the Lost Lake Trail into the forest. The Hemlock Trail then climbs toward the Raptor Ridge Trail, and a short side path ends at the viewpoint.",
+    "The viewpoint is the top of a rock cliff. The [Washington Trails Association](https://www.wta.org/go-hiking/hikes/raptor-ridge-chuckanut-mountain) describes a 180-degree view over the forested Chuckanut hills, where hawks and eagles are often seen. Stay back from the edge.",
+    "Whatcom County rates the way to the viewpoint [difficult](https://www.whatcomcounty.us/3592/Chuckanut-Mountain-Park). There is another way back on the Lost Lake Trail, 4.5 miles by the county's figure. This hike comes back the way it went."
+  ],
+  "card": [
+    "6.8 mi round trip",
+    "1,740 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "6.8 mi round trip",
+      "{miles} mi each way, measured on the mapped path. Whatcom County gives 3.8 mi each way, 7.6 mi in all."
+    ],
+    [
+      "Climb",
+      "1,740 ft",
+      "1,640 ft on the way there and 100 ft on the way back."
+    ],
+    [
+      "Hours",
+      "8 a.m. to dusk",
+      "Every day."
+    ],
+    [
+      "Parking pass",
+      "None needed",
+      ""
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "8 ft or shorter."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "The county shows mountain bikes on all of these trails, and horses on all but the Raptor Ridge Trail."
+    ]
+  ],
+  "getting_there": [
+    "From I-5, take exit 250 and follow Old Fairhaven Parkway to 12th Street. Turn left onto 12th Street and take Chuckanut Drive south for 1.5 miles. The parking area is on the left, just past Old Samish Road."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=48.7008,-122.4886",
+  "before_you_go": [
+    [
+      "Closures, parking and rules",
+      "Chuckanut Mountain Park, Whatcom County",
+      "https://www.whatcomcounty.us/3592/Chuckanut-Mountain-Park"
+    ],
+    [
+      "Printable map",
+      "County park map",
+      "https://www.whatcomcounty.us/DocumentCenter/View/6952/Chuckanut-Mountain-Park-Map"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/raptor-ridge-chuckanut-mountain"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=48.6793&textField2=-122.4644"
+    ]
+  ],
+  "sources": [
+    [
+      "Distances, hours, trail uses",
+      "Whatcom County, Chuckanut Mountain Park",
+      "https://www.whatcomcounty.us/3592/Chuckanut-Mountain-Park"
+    ],
+    [
+      "Dogs",
+      "Whatcom County, park rules",
+      "https://www.whatcomcounty.us/3867/Park-Rules"
+    ],
+    [
+      "View, pass",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/raptor-ridge-chuckanut-mountain"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 26.06,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -122.49585,
+      48.67682,
+      -122.45503,
+      48.7038
+    ],
+    "contour_ft": 100,
+    "labels": [
+      {
+        "text": "Hemlock Trail",
+        "at": [
+          -122.4672,
+          48.6905
+        ]
+      },
+      {
+        "text": "Chuckanut Drive",
+        "at": [
+          -122.486,
+          48.689
+        ]
+      }
+    ],
+    "bridges": [
+      [
+        [
+          -122.4875797,
+          48.6999608
+        ],
+        [
+          -122.4871715,
+          48.7002275
+        ]
+      ]
+    ]
+  },
+  "stops": [
+    [
+      0,
+      "Start"
+    ],
+    [
+      0.41,
+      "Lost Lake Trail"
+    ],
+    [
+      1.06,
+      "Hemlock Trail"
+    ],
+    [
+      3.12,
+      "Raptor Ridge Trail"
+    ],
+    [
+      "end",
+      "Viewpoint"
+    ]
+  ]
+}

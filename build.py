@@ -136,7 +136,7 @@ def key(s, trails):
 def index(trails):
     return f'''<main class="wrap" id="view-hikes">
 <div class="title"><h1>{e(site['title'])}</h1><nav class="jump" aria-label="Areas">{''.join(f'<a href="#{slug(s)}">{e(s["name"])}</a>' for s in site['sections'])}</nav></div>
-{''.join(f'<section class="area" id="{slug(s)}"><h2>{e(s["name"])}</h2>{where(s, trails)}{key(s, trails)}<ul class="cards">{"".join(card(n, trails[n]) for n in s["trails"])}</ul></section>' for s in site['sections'])}
+{''.join(f'<section class="area" id="{slug(s)}">{f"<span id='{s['was']}'></span>" if "was" in s else ""}<h2>{e(s["name"])}</h2>{where(s, trails)}{key(s, trails)}<ul class="cards">{"".join(card(n, trails[n]) for n in s["trails"])}</ul></section>' for s in site['sections'])}
 </main>'''
 
 def trail(name, t, base, section):
@@ -162,7 +162,7 @@ def trail(name, t, base, section):
         x, y, anchor = pins.get(which, [x, y, anchor])
         return f'<text class="pin" x="{at[0] + x}" y="{at[1] + y}" text-anchor="{anchor}">{e(words)}</text>'
     back = ('' if preview else '../') + '#' + section   # to the hike's own section in the list, not the top
-    winter = f'''<section class="part"><h2>In winter</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}</p>' for a, b in t['winter'])}</div></section>
+    winter = f'''<section class="part"><h2>{e(t.get('winter_title', 'In winter'))}</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}</p>' for a, b in t['winter'])}</div></section>
 ''' if t.get('winter') else ''
     return f'''<main class="wrap" id="view-{name}">
 <div class="title"><p class="back"><a href="{back}">← All hikes</a></p><h1>{e(t['name'])}</h1>{'<p class="needs">' + ''.join(icon(n, True) for n in t['needs']) + '</p>' if t.get('needs') else ''}<p>{e(t['place'])}</p></div>
