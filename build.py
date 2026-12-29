@@ -224,7 +224,7 @@ def media(n, t):
 for n, t in trails: media(n, t)
 if preview: write('index.html', page('Hikes', site['description'], index(dict(trails)) + ''.join(trail(n, t, n + '/', section[n]) for n, t in trails), ''))
 else:
-    write('index.html', page('Hikes', site['description'], index(dict(trails)), '', f'{trails[0][0]}/' + named(f'trails/{trails[0][0]}/card.jpg')))
+    write('index.html', page('Hikes', site['description'], index(dict(trails)), '', f'{site["cover"]}/' + named(f'trails/{site["cover"]}/card.jpg')))
     for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, '', section[n]), '../', f'{n}/' + named(f'trails/{n}/{t["video"]["poster"]}'), f'{n}/'))
     os.makedirs(f'{out}/assets/fonts', exist_ok=True)
     write('assets/' + named('assets/hikes.css'), fonts(lambda n: f'fonts/{n}.woff2') + read('assets/hikes.css')); write('assets/' + named('assets/hikes.js'), read('assets/hikes.js'))

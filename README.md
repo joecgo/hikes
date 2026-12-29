@@ -15,7 +15,7 @@ build.py needs only Python, so the website's own build can run it.
    For a trail in southern British Columbia, add `"heights": "canada"` to `map`: the heights then come from Natural Resources Canada (`pip install rasterio`). Another part of Canada needs another tile of the 1 m mosaic, named in prepare.py.
    `bridges` in `map` lists the two ends of each bridge, [longitude, latitude], so the climb crosses at the deck and not at the river bed.
    `labels` and `pins` in `map` place the words on the map. A pin is its offset from the point and its anchor.
-4. Add the name to its section in `site.json`. The sections are the headings on the list of hikes. "All hikes" on a trail's page goes back to its own section.
+4. Add the name to its section in `site.json`. The sections are the headings on the list of hikes. "All hikes" on a trail's page goes back to its own section. The cards follow the order of the list, and `cover` names the hike whose picture a shared link shows.
 
 ## Section maps
 Each section in `site.json` can have a `map`, drawn above its cards: `center`, `km` (how much a phone shows from side to side) and a few `landmarks`.

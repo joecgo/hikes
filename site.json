@@ -3,20 +3,20 @@
     {
       "name": "Whistler",
       "trails": [
-        "train-wreck",
-        "nairn-falls",
         "valley-trail",
         "function-junction",
+        "alta-lake",
         "cheakamus-river",
+        "train-wreck",
+        "golf-course-loop",
+        "brandywine-falls",
+        "parkhurst",
         "ski-jump-climb",
-        "shannon-falls",
+        "nairn-falls",
         "one-mile-lake",
         "four-lakes",
-        "brandywine-falls",
-        "panorama-trail",
-        "parkhurst",
-        "alta-lake",
-        "golf-course-loop"
+        "shannon-falls",
+        "panorama-trail"
       ],
       "map": {
         "center": [
@@ -224,5 +224,6 @@
     }
   ],
   "title": "Hikes",
-  "description": "Videos of hiking trails around Bellingham, Washington, and Whistler, British Columbia, with the climb, a map and trail facts."
+  "description": "Videos of hiking trails around Bellingham, Washington, and Whistler, British Columbia, with the climb, a map and trail facts.",
+  "cover": "train-wreck"
 }
