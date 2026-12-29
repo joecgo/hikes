@@ -43,3 +43,6 @@ In `about`, `credits` and `summary_credit`, `[words](https://address)` makes a l
 `summary_credit` is optional: a line under the list of trails that credits the words on the trail's card.
 Each trail's `sources` list names the page behind each fact, and `checked` says when it was read.
 Chanterelle's distance is the county's 2.4 miles each way. The mapped path measures 2.15, and the page says so.
+
+## Other pages
+Each folder in `pages` becomes a page of its own, linked at the top of the list beside the areas: `page.json` has its words, steps and the hikes it leads to, beside its picture. These pages ask search engines to leave them out.

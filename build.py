@@ -134,7 +134,7 @@ def key(s, trails):
 
 def index(trails):
     return f'''<main class="wrap" id="view-hikes">
-<div class="title"><h1>{e(site['title'])}</h1><nav class="jump" aria-label="Areas">{''.join(f'<a href="#{slug(s)}">{e(s["name"])}</a>' for s in site['sections'])}</nav></div>
+<div class="title"><h1>{e(site['title'])}</h1><nav class="jump" aria-label="Areas and pages">{''.join(f'<a href="#{slug(s)}">{e(s["name"])}</a>' for s in site['sections'])}{''.join(f'<a href="{HOME + "hikes/" if preview else ""}{n}/">{e(json.loads(read(f"pages/{n}/page.json"))["title"])}</a>' for n in sorted(os.listdir(f'{here}/pages')))}</nav></div>
 {''.join(f'<section class="area" id="{slug(s)}"><h2>{e(s["name"])}</h2>{where(s, trails)}{key(s, trails)}<ul class="cards">{"".join(card(n, trails[n]) for n in s["trails"])}</ul></section>' for s in site['sections'])}
 </main>'''
 
@@ -201,6 +201,21 @@ def trail(name, t, base, section):
   <p>{' · '.join(rich(c) for c in t['credits'])}</p></div>
 </main>'''
 
+def extra(name, p, trails, base):
+    """a page of its own with pictures and steps, linked beside the areas at the top of the list"""
+    def one(r):
+        t = trails[r['trail']]; link = f'{HOME}hikes/{r["trail"]}/' if preview else f'../{r["trail"]}/'
+        return f'''<div><h2><a href="{link}">{e(t["name"])}</a></h2><p class="stats">{"".join(f"<span>{e(s)}</span>" for s in t["card"])}</p><p>{e(r["text"])}</p></div>'''
+    credits = list(dict.fromkeys(c for r in p['routes'] for c in trails[r['trail']]['credits']))
+    return f'''<main class="wrap way-there">
+<div class="title"><p class="back"><a href="../">← All hikes</a></p><h1>{e(p['title'])}</h1><p>{e(p['place'])}</p><p>{e(p['intro'])}</p></div>
+<img src="{base(p['image'])}" width="1800" height="1600" alt="{e(p['alt'])}">
+<ol>{''.join(f'<li>{e(s)}</li>' for s in p['steps'])}</ol>
+<section class="joins">{''.join(map(one, p['routes']))}</section>
+<p class="small">{rich(p['note'])}</p>
+<div class="credits"><p>{' · '.join(rich(c) for c in credits)}</p></div>
+</main>'''
+
 ROUTER = '''
 // Preview only: one page holds every view, and the part after # picks one.
 const views = [...document.querySelectorAll('main')];
@@ -224,6 +239,10 @@ def media(n, t):
 for n, t in trails: media(n, t)
 if preview: write('index.html', page('Hikes', site['description'], index(dict(trails)) + ''.join(trail(n, t, n + '/', section[n]) for n, t in trails), ''))
 else:
+    for n in sorted(os.listdir(f'{here}/pages')):
+        p = json.loads(read(f'pages/{n}/page.json')); os.makedirs(f'{out}/{n}', exist_ok=True)
+        shutil.copyfile(f'{here}/pages/{n}/{p["image"]}', f'{out}/{n}/{named(f"pages/{n}/{p["image"]}")}')
+        write(f'{n}/index.html', page(f'{p["title"]} · Hikes', p['intro'], extra(n, p, dict(trails), lambda f: named(f'pages/{n}/{f}')), '../', address=f'{n}/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))
     write('index.html', page('Hikes', site['description'], index(dict(trails)), '', f'{site["cover"]}/' + named(f'trails/{site["cover"]}/card.jpg')))
     for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, '', section[n]), '../', f'{n}/' + named(f'trails/{n}/{t["video"]["poster"]}'), f'{n}/'))
     os.makedirs(f'{out}/assets/fonts', exist_ok=True)

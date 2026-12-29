@@ -1,0 +1,23 @@
+{
+ "title": "Kadenwood",
+ "place": "Creekside, Whistler, BC",
+ "intro": "Two Valley Trail walks you can reach on foot from the bottom of the Kadenwood gondola, joining each at its closest point.",
+ "routes": [
+  {
+   "trail": "function-junction",
+   "text": "0.2 miles from the bottom of the gondola, to the start of the trail."
+  },
+  {
+   "trail": "valley-trail",
+   "text": "0.4 miles from the bottom of the gondola, along Lake Placid Road. You join 0.2 miles from the start. Turn right, with Nita Lake on your left, for Lakeside Park."
+  }
+ ],
+ "note": "The gondola is private, for Kadenwood owners and their guests. Its [listed hours](https://www.whistlerplatinum.com/whistler-vacation-rentals/neighbourhood/kadenwood-estates) are 8:30 a.m. to 8 p.m. from December 25 to February 12, and they can change. Distances are measured on the map.",
+ "image": "way.jpg",
+ "alt": "Aerial picture of the way from Kadenwood to the Kadenwood gondola, down the gondola to Creekside, and on foot in blue to two trails drawn in yellow: the Valley Trail to Function Junction and the Valley Trail to Lakeside Park.",
+ "steps": [
+  "Walk 0.1 miles to the top of the gondola, about 3 minutes.",
+  "Ride the gondola down to Creekside.",
+  "Follow the blue line from the bottom of the gondola to either trail."
+ ]
+}
