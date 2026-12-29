@@ -31,7 +31,8 @@
     [
       "Access",
       "Road closed",
-      "Cars can't reach the trailhead now."
+      "Cars can't reach the trailhead now.",
+      "December 29, 2026"
     ],
     [
       "Season",
@@ -53,7 +54,8 @@
   "winter": [
     [
       "Road closed",
-      "Forest Road 37, the only road to the trailhead, has been [closed since June 1, 2026](https://fs.usda.gov/r06/mbs/alerts) for flood damage. The closure starts near the bottom of the road, almost 13 miles from the trailhead. The Forest Service gives no reopening date."
+      "Forest Road 37, the only road to the trailhead, has been [closed since June 1, 2026](https://fs.usda.gov/r06/mbs/alerts) for flood damage. The closure starts near the bottom of the road, almost 13 miles from the trailhead. Repairs are under way, and the Forest Service gives no reopening date.",
+      "December 29, 2026"
     ]
   ],
   "getting_there": [

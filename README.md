@@ -39,7 +39,8 @@ Replace a video in as few commits as possible: every version stays in the histor
 In `about`, `credits` and `summary_credit`, `[words](https://address)` makes a link.
 `"loop": true` gives the trail's map one pin for the start and the end.
 `needs` is optional: any of `snowshoes`, `ticket`, `gondola` and `pass` (a parking pass at the lot where the hike starts; paid parking by the hour is not one), for a trail that can't be walked without them. Each puts an icon beside the trail's name, and a key above the cards shows the icons in use. The drawings are in `build.py`.
-`winter` is optional: a list of [heading, words] pairs that makes an "In winter" section.
+`winter` is optional: a list of [heading, words] pairs that makes an "In winter" section. `winter_title` can change its name, for instance to "Right now".
+Every note about a closure or status needs the date its source was last opened, as one more item at the end: `[heading, words, "December 29, 2026"]` in `winter`, a fourth item in `facts`, or `[words, date]` in place of a paragraph in `about`. The page then shows "Checked December 29, 2026" right under it. Put today's date only after opening the source again and correcting the words. A date that the source gives itself goes in the words, like "BC Parks reported on November 16, 2026". A rule that holds every year (winter tires, a gate that shuts each November) takes `"standing rule"` instead and shows no date. `build.py` stops when a note about a closure or status, or any note under "Right now", has neither.
 `summary_credit` is optional: a line under the list of trails that credits the words on the trail's card.
 Each trail's `sources` list names the page behind each fact, and `checked` says when it was read.
 Chanterelle's distance is the county's 2.4 miles each way. The mapped path measures 2.15, and the page says so.

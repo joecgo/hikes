@@ -36,18 +36,21 @@
     [
       "Ticket",
       "Gondola ride",
-      "An adult day ticket was CA$73.95 online and CA$81.95 at the window on December 28, 2026."
+      "An adult day ticket is CA$73.95 online and CA$81.95 at the window.",
+      "December 29, 2026"
     ],
     [
       "Dogs",
       "Not allowed",
-      "Pets can't ride up, and the trails around the lodge are closed to them."
+      "Pets can't ride up, and the trails around the lodge are closed to them.",
+      "standing rule"
     ]
   ],
   "winter": [
     [
       "Conditions",
-      "On December 28, 2026 the [gondola's daily report](https://www.seatoskygondola.com/daily-conditions/) called the trail in good condition, with snow packed down by walkers."
+      "The [gondola's daily report](https://www.seatoskygondola.com/daily-conditions/) called the trail in good condition, with snow packed down by walkers and snowshoers.",
+      "December 29, 2026"
     ],
     [
       "Footing",
@@ -55,7 +58,8 @@
     ],
     [
       "Hours",
-      "In winter the gondola [opens at 9 a.m.](https://www.seatoskygondola.com/hours-and-prices/) and the last ride down is at 6 p.m. on most days, later on some evenings from mid-January. It is closed March 1 to 5, 2027."
+      "In winter the gondola [opens at 9 a.m.](https://www.seatoskygondola.com/hours-and-prices/) and the last ride down is at 6 p.m. on most days, later on some evenings from mid-January. It is closed March 1 to 5, 2027.",
+      "December 29, 2026"
     ],
     [
       "Daylight",

@@ -2,7 +2,7 @@
 usage: python3 build.py OUT             the site: OUT/index.html, OUT/<trail>/index.html and their files
        python3 build.py OUT --pages TOP the same, and each folder in `pages` as TOP/<page>/index.html, where TOP holds OUT as `hikes`
        python3 build.py OUT --preview   one page that holds every view, for a private preview"""
-import base64, hashlib, html, json, os, re, shutil, sys
+import base64, datetime, hashlib, html, json, os, re, shutil, sys
 
 here = os.path.dirname(os.path.abspath(__file__)); out = sys.argv[1]; preview = '--preview' in sys.argv; top = sys.argv[sys.argv.index('--pages') + 1] if '--pages' in sys.argv else None
 def read(p): return open(os.path.join(here, p), encoding='utf-8').read()
@@ -12,6 +12,15 @@ def named(p):
     """the file's name with a mark that changes when the file does, so a saved page can never pick up a newer video or script"""
     stem, dot = os.path.splitext(os.path.basename(p))
     return f"{stem}-{hashlib.sha256(open(os.path.join(here, p), 'rb').read()).hexdigest()[:8]}{dot}"
+STATUS = re.compile(r"\bclos(?:es|ed|ing|ures?)\b|\bclose\b(?! to\b)|reopen|open again|repair|construction|damage|wash(?:ed)? ?out|flood|detour|\b20\d\d\b", re.I)   # words that tell how things stand on a given day
+def checked(where, words, when, needed=True):
+    """the date a closure or status note was last checked, as a line right under it; "standing rule" marks a note that holds every year"""
+    if when is None or when == 'standing rule':
+        if needed and when is None and STATUS.search(re.sub(r'\]\([^)]*\)', ']', words)): sys.exit(f'{where}: "{words[:70]}..." tells about a closure or status, so give the date it was last checked, like "December 29, 2026", or "standing rule" if it holds every year')
+        return ''
+    try: datetime.datetime.strptime(when, '%B %d, %Y')
+    except ValueError: sys.exit(f'{where}: write the date it was checked like "December 29, 2026", not "{when}"')
+    return f'<span class="checked">Checked {e(when)}</span>'
 site = json.loads(read('site.json'))
 if preview:
     for s in site['sections']: s['trails'] += s.get('upcoming', [])   # hikes that only the private preview shows
@@ -165,7 +174,13 @@ def trail(name, t, base, section):
         x, y, anchor = pins.get(which, [x, y, anchor])
         return f'<text class="pin" x="{at[0] + x}" y="{at[1] + y}" text-anchor="{anchor}">{e(words)}</text>'
     back = ('' if preview else '../') + '#' + section   # to the hike's own section in the list, not the top
-    winter = f'''<section class="part"><h2>{e(t.get('winter_title', 'In winter'))}</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}</p>' for a, b in t['winter'])}</div></section>
+    for k in ('about', 'getting_there', 'summary'):   # these may tell of the past, so only "is closed" and the like count here
+        for x in ([t[k]] if k == 'summary' else t[k]):
+            if isinstance(x, str) and re.search(r'\b(?:is|are|been|still|now) closed\b', x): sys.exit(f'{name}, {k}: "{x[:70]}..." tells about a closure, so ' + ('write it as [words, the date it was last checked]' if k == 'about' else 'move it to a note in "winter" with the date it was last checked'))
+    about = [x if isinstance(x, list) else [x, None] for x in t['about']]
+    notes = [[*x, None][:3] for x in t.get('winter', [])]
+    if t.get('winter_title') == 'Right now' and any(c is None for *_, c in notes): sys.exit(f'{name}: every note under "Right now" needs the date it was last checked, or "standing rule"')
+    winter = f'''<section class="part"><h2>{e(t.get('winter_title', 'In winter'))}</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}{checked(name, f"{a}: {b}", c)}</p>' for a, b, c in notes)}</div></section>
 ''' if t.get('winter') else ''
     return f'''<main class="wrap" id="view-{name}">
 <div class="title"><p class="back"><a href="{back}">← All hikes</a></p><h1>{e(t['name'])}</h1>{'<p class="needs">' + ''.join(icon(n, True) for n in t['needs']) + '</p>' if t.get('needs') else ''}<p>{e(t['place'])}</p></div>
@@ -194,9 +209,9 @@ def trail(name, t, base, section):
   <figcaption class="small">Tap or drag along the climb to move the video.{' ' + e(v['note']) if v.get('note') else ''}</figcaption>
 </figure>
 
-<dl class="facts">{''.join(f'<div><dt class="label">{e(a)}</dt><dd class="v">{say(b)}</dd><dd class="small">{say(c)}</dd></div>' for a, b, c in t['facts'])}</dl>
+<dl class="facts">{''.join(f'<div><dt class="label">{e(a)}</dt><dd class="v">{say(b)}</dd><dd class="small">{say(c)}{checked(name, f"{a}: {b}. {c}", d)}</dd></div>' for a, b, c, d in ([*x, None][:4] for x in t['facts']))}</dl>
 
-<section class="part"><h2>The hike</h2><div>{''.join(f'<p>{rich(p)}</p>' for p in t['about'])}
+<section class="part"><h2>The hike</h2><div>{''.join(f'<p>{rich(p)}{checked(name, p, d, False)}</p>' for p, d in about)}
   <ol class="stops">{''.join(f'<li><button type="button" data-flight="flight-{name}" data-part="{a / M:.4f}"><span>{a:.2f} mi</span><b>{e(b)}</b></button></li>' for a, b in stops)}</ol>
   <p class="small">These distances are measured on the mapped path, like the ones in the video.</p></div></section>
 {winter}<section class="part"><h2>Getting there</h2><div>{''.join(f'<p>{e(p)}</p>' for p in t['getting_there'])}{ext(t['directions'], 'Directions', ' class="btn"')}</div></section>
