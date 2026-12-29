@@ -8,7 +8,10 @@
         "valley-trail",
         "function-junction",
         "cheakamus-river",
-        "ski-jump-climb"
+        "ski-jump-climb",
+        "shannon-falls",
+        "one-mile-lake",
+        "four-lakes"
       ],
       "map": {
         "center": [
@@ -35,11 +38,13 @@
         "bar": "left",
         "sides": {
           "nairn-falls": "left",
+          "one-mile-lake": "right",
           "ski-jump-climb": "left",
           "Whistler": "above"
         },
         "pins": {
-          "nairn-falls": 1
+          "nairn-falls": 1,
+          "one-mile-lake": 0.45
         }
       },
       "closer": [
@@ -118,8 +123,13 @@
               "water"
             ]
           ],
-          "sides": {},
-          "pins": {},
+          "sides": {
+            "shannon-falls": "left",
+            "four-lakes": "right"
+          },
+          "pins": {
+            "four-lakes": 0.47
+          },
           "name": "Squamish",
           "side": "right"
         }

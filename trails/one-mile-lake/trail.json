@@ -1,0 +1,184 @@
+{
+  "name": "One Mile Lake Loop",
+  "place": "One Mile Lake Park, Pemberton, BC",
+  "destination": "End of the loop",
+  "finish": "Beach",
+  "summary": "A nearly flat loop around a small lake, on boardwalk and gravel.",
+  "summary_credit": "One Mile Lake Loop description based on [Vancouver Trails](https://www.vancouvertrails.com/trails/one-mile-lake/) and the [Pemberton Valley Trails Association](https://www.trailforks.com/report/4936209/).",
+  "about": [
+    "This video starts at the beach and goes clockwise, the way [Vancouver Trails](https://www.vancouvertrails.com/trails/one-mile-lake/) describes it: boardwalk along the west shore first, then a gravel path past the dog beach and back along the far side of the lake.",
+    "The boardwalk is new. The old one was closed after a flood in December 2025, and the [Village of Pemberton](https://www.pemberton.ca/government/about-the-village-of-pemberton/news/post/one-mile-lake-boardwalk-replacement-project-update) had a floating one put in from September 2026. The mapped path may not show its exact course."
+  ],
+  "card": [
+    "0.9 mi loop",
+    "30 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "0.9 mi loop",
+      "The mapped path in the video measures {miles} mi ({km} km). Vancouver Trails gives about 1.6 km."
+    ],
+    [
+      "Climb",
+      "{climb} ft",
+      "Close to flat."
+    ],
+    [
+      "Time",
+      "20 to 45 minutes",
+      "The spread of the guides' estimates."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Off the leash only at the dog beach."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "Trailforks lists the loop for bikes too."
+    ]
+  ],
+  "winter": [
+    [
+      "Open again",
+      "High water closed every trail in the park in November 2026. The [Pemberton Valley Trails Association](https://www.trailforks.com/report/4936209/) reported on November 21 that the boardwalk and most trails were open again. The bridge to the Sea to Sky Trail near the boathouse and the link to Highway 99 were still closed."
+    ],
+    [
+      "Footing",
+      "No source says that the loop is cleared of snow, so wear snow boots and bring slip-on ice spikes. Boardwalks get slippery."
+    ],
+    [
+      "The ice",
+      "Stay off the lake, however solid the ice looks."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December."
+    ],
+    [
+      "Driving",
+      "[Winter tires or chains](https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31) are required on the Sea to Sky Highway from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The park is on Highway 99 at the south end of Pemberton. Coming from Whistler, the gravel lot is on the right soon after Nairn Falls Park."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.3096,-122.8072",
+  "before_you_go": [
+    [
+      "Closures",
+      "News and notices, Village of Pemberton",
+      "https://www.pemberton.ca/government/about-the-village-of-pemberton/news/post/one-mile-lake-boardwalk-replacement-project-update"
+    ],
+    [
+      "Trail reports",
+      "One Mile Lake Loop, Trailforks",
+      "https://www.trailforks.com/trails/one-mile-lake-loop/"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, beach"
+    ],
+    [
+      0.42,
+      "Dog beach"
+    ],
+    [
+      "end",
+      "Beach"
+    ]
+  ],
+  "loop": true,
+  "map": {
+    "heights": "canada",
+    "box": [
+      -122.81133,
+      50.30695,
+      -122.79867,
+      50.31505
+    ],
+    "contour_ft": 50,
+    "labels": [
+      {
+        "text": "One Mile Lake",
+        "at": [
+          -122.8056,
+          50.3112
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Highway 99",
+        "at": [
+          -122.8082,
+          50.3138
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        -26,
+        8,
+        "end"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "Vancouver Trails",
+      "https://www.vancouvertrails.com/trails/one-mile-lake/"
+    ],
+    [
+      "",
+      "Pemberton Valley Trails Association",
+      "https://www.trailforks.com/report/4936209/"
+    ],
+    [
+      "",
+      "Village of Pemberton",
+      "https://www.pemberton.ca/government/about-the-village-of-pemberton/news/post/one-mile-lake-boardwalk-replacement-project-update"
+    ],
+    [
+      "",
+      "Trailforks",
+      "https://www.trailforks.com/trails/one-mile-lake-loop/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "map_name": [
+    "One Mile",
+    "Lake Loop"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows summer, not winter: its color comes from satellite pictures of August 2023.",
+    "line_starts": 9.32,
+    "line_runs": 8.75,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Satellite color: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

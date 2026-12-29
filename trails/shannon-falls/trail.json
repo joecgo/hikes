@@ -1,0 +1,182 @@
+{
+  "name": "Shannon Falls Trail",
+  "place": "Shannon Falls Park, Squamish, BC",
+  "destination": "Falls",
+  "summary": "A short walk beside Shannon Creek to a waterfall that drops 335 metres, about 1,100 feet.",
+  "summary_credit": "Shannon Falls Trail description based on [BC Parks](https://bcparks.ca/shannon-falls-park/) and [Vancouver Trails](https://www.vancouvertrails.com/trails/shannon-falls/).",
+  "about": [
+    "This video follows the lower trail, the way [BC Parks](https://bcparks.ca/shannon-falls-park/) asks visitors to take while part of the paved path is closed. It passes the picnic area, follows Shannon Creek through the forest and joins the paved path for the last steps to the viewing area.",
+    "BC Parks says the falls rise 335 metres above Highway 99, which makes them the third highest in British Columbia. The Squamish Nation considers the area a spiritual place.",
+    "A second viewpoint is up a flight of wooden stairs from the paved path, as [Vancouver Trails](https://www.vancouvertrails.com/trails/shannon-falls/) describes it. The video doesn't go there."
+  ],
+  "card": [
+    "0.5 mi round trip",
+    "80 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "0.5 mi round trip",
+      "The mapped path in the video measures {miles} mi ({km} km) each way. BC Parks gives the walk as about 350 m."
+    ],
+    [
+      "Climb",
+      "{both} ft round trip",
+      "All of it on the way in."
+    ],
+    [
+      "Time",
+      "About 30 minutes",
+      "There and back, by Vancouver Trails' estimate."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Everywhere in the park."
+    ],
+    [
+      "Cost",
+      "Free",
+      "No ticket or pass."
+    ]
+  ],
+  "winter": [
+    [
+      "Trail closure",
+      "[BC Parks](https://bcparks.ca/shannon-falls-park/) reported on November 16, 2026 that storms had washed out part of the paved path. Take the lower trail along the creek instead."
+    ],
+    [
+      "Repair work",
+      "Crews and machines are in the park from December 21, 2026 to January 15, 2027, and parts of the trail may close for a while. BC Parks says that the viewing platform can be reached throughout. Follow the signs."
+    ],
+    [
+      "Open",
+      "The park stays open all winter, unless snow blocks the way in."
+    ],
+    [
+      "Footing",
+      "BC Parks warns of slippery paths and stairs in winter and of falling ice. Stay on the trail and off the rocks by the water."
+    ],
+    [
+      "Daylight",
+      "In early December the sun sets at about [4:12 p.m.](https://www.timeanddate.com/astronomy/canada/squamish) in Squamish."
+    ],
+    [
+      "Driving",
+      "[Winter tires or chains](https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31) are required on the Sea to Sky Highway from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The park is right on Highway 99, about 1 mile (2 km) south of Squamish and 36 miles (58 km) north of Vancouver.",
+    "Park in the main lot, where the walk starts."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=49.6718,-123.1598",
+  "before_you_go": [
+    [
+      "Closures and advisories",
+      "Shannon Falls Park, BC Parks",
+      "https://bcparks.ca/shannon-falls-park/"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, parking lot"
+    ],
+    [
+      0.08,
+      "Path beside Shannon Creek"
+    ],
+    [
+      0.2,
+      "Paved path"
+    ],
+    [
+      "end",
+      "Falls"
+    ]
+  ],
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.16183,
+      49.66864,
+      -123.15517,
+      49.67296
+    ],
+    "contour_ft": 50,
+    "labels": [
+      {
+        "text": "Shannon Creek",
+        "at": [
+          -123.1603,
+          49.67
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Highway 99",
+        "at": [
+          -123.1611,
+          49.67225
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        0,
+        -28,
+        "middle"
+      ],
+      "end": [
+        26,
+        8,
+        "start"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "BC Parks",
+      "https://bcparks.ca/shannon-falls-park/"
+    ],
+    [
+      "",
+      "Vancouver Trails",
+      "https://www.vancouvertrails.com/trails/shannon-falls/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://www.timeanddate.com/astronomy/canada/squamish"
+    ]
+  ],
+  "map_name": [
+    "Shannon Falls"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows the trail without snow: its photos are from 2016.",
+    "line_starts": 9.32,
+    "line_runs": 3.85,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2016: Contains information licensed under the [Open Government Licence - Squamish](https://squamish.ca/government-and-administration/maps-and-data/open-data/)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

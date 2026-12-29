@@ -138,7 +138,7 @@ def index(trails):
 {''.join(f'<section class="area" id="{slug(s)}"><h2>{e(s["name"])}</h2>{where(s, trails)}{key(s, trails)}<ul class="cards">{"".join(card(n, trails[n]) for n in s["trails"])}</ul></section>' for s in site['sections'])}
 </main>'''
 
-def trail(name, t, base):
+def trail(name, t, base, section):
     g = json.loads(read(f'trails/{name}/drawn.json')); v = t['video']; M = v.get('miles', g['miles']); prof = [[a * M / g['miles'], b] for a, b in g['profile']] if 'miles' in v else g['profile']; VW, VH = g['view']
     rung = 250 if g['high_ft'] - g['low_ft'] > 400 else 100; low, high = g['low_ft'] // rung * rung, -(-(g['high_ft'] + 40) // rung) * rung
     X = lambda mi: mi / M * 1000; Y = lambda ft: (high - ft) / (high - low) * 200
@@ -159,7 +159,7 @@ def trail(name, t, base):
     def pin(which, at, x, y, words, anchor='start'):
         x, y, anchor = pins.get(which, [x, y, anchor])
         return f'<text class="pin" x="{at[0] + x}" y="{at[1] + y}" text-anchor="{anchor}">{e(words)}</text>'
-    back = '#hikes' if preview else '../'
+    back = ('' if preview else '../') + '#' + section   # to the hike's own section in the list, not the top
     winter = f'''<section class="part"><h2>In winter</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}</p>' for a, b in t['winter'])}</div></section>
 ''' if t.get('winter') else ''
     return f'''<main class="wrap" id="view-{name}">
@@ -212,7 +212,7 @@ const route = () => {
 addEventListener('hashchange', route); route();
 '''
 
-trails = [(n, json.loads(read(f'trails/{n}/trail.json'))) for s in site['sections'] for n in s['trails']]
+trails = [(n, json.loads(read(f'trails/{n}/trail.json'))) for s in site['sections'] for n in s['trails']]; section = {n: slug(s) for s in site['sections'] for n in s['trails']}
 def write(p, s):
     p = os.path.join(out, p); os.makedirs(os.path.dirname(p) or '.', exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 def media(n, t):
@@ -221,10 +221,10 @@ def media(n, t):
         if os.path.exists(f'{here}/trails/{n}/{f}'): shutil.copyfile(f'{here}/trails/{n}/{f}', f'{out}/{n}/{named(f"trails/{n}/{f}")}')
         else: print('missing:', f'trails/{n}/{f}')
 for n, t in trails: media(n, t)
-if preview: write('index.html', page('Hikes', site['description'], index(dict(trails)) + ''.join(trail(n, t, n + '/') for n, t in trails), ''))
+if preview: write('index.html', page('Hikes', site['description'], index(dict(trails)) + ''.join(trail(n, t, n + '/', section[n]) for n, t in trails), ''))
 else:
     write('index.html', page('Hikes', site['description'], index(dict(trails)), '', f'{trails[0][0]}/' + named(f'trails/{trails[0][0]}/card.jpg')))
-    for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, ''), '../', f'{n}/' + named(f'trails/{n}/{t["video"]["poster"]}'), f'{n}/'))
+    for n, t in trails: write(f'{n}/index.html', page(f'{t["name"]} · Hikes', f'{t["name"]}, {t["place"]}. {t["summary"]}', trail(n, t, '', section[n]), '../', f'{n}/' + named(f'trails/{n}/{t["video"]["poster"]}'), f'{n}/'))
     os.makedirs(f'{out}/assets/fonts', exist_ok=True)
     write('assets/' + named('assets/hikes.css'), fonts(lambda n: f'fonts/{n}.woff2') + read('assets/hikes.css')); write('assets/' + named('assets/hikes.js'), read('assets/hikes.js'))
     write('assets/hikes.js', read('assets/refresh.js'))   # the script's old address, which pages saved before the marked names still ask for

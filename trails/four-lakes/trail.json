@@ -1,0 +1,206 @@
+{
+  "name": "Four Lakes Trail",
+  "place": "Alice Lake Park, Squamish, BC",
+  "destination": "End of the loop",
+  "finish": "Stump Lake lot",
+  "summary": "An easy forest loop past Stump, Fawn, Edith and Alice lakes.",
+  "summary_credit": "Four Lakes Trail description based on [BC Parks](https://bcparks.ca/alice-lake-park/hiking/) and [Explore Squamish](https://www.exploresquamish.com/trails/four-lakes-trail/).",
+  "about": [
+    "This video starts at the Stump Lake parking lot, the one that stays open in winter. It goes round the west side of Stump Lake, past the short side path to Fawn Lake and on to Edith Lake, then down beside a creek to Alice Lake and back through the campground.",
+    "[BC Parks](https://bcparks.ca/alice-lake-park/hiking/) describes a winding route through Douglas fir and western red cedar. [Explore Squamish](https://www.exploresquamish.com/trails/four-lakes-trail/) mentions glimpses of Mount Garibaldi from Stump Lake."
+  ],
+  "card": [
+    "3.7 mi loop",
+    "550 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "3.7 mi loop",
+      "6 km, by BC Parks' figure. The mapped path in the video measures {miles} mi ({km} km)."
+    ],
+    [
+      "Climb",
+      "{climb} ft",
+      "Spread over the whole loop."
+    ],
+    [
+      "Time",
+      "2 to 3 hours",
+      "By Explore Squamish's estimate. Snow can make it longer."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "Not on the Alice Lake Trail, the beaches, the playground or the picnic areas. This loop follows the lake's east shore for 0.4 mi, and on the map the park road runs beside that stretch."
+    ],
+    [
+      "Bikes",
+      "Part of the way",
+      "Never between Edith and Alice lakes or around Alice Lake. The rest is closed to bikes from May 1 to September 15."
+    ]
+  ],
+  "winter": [
+    [
+      "Parking",
+      "The main lot isn't looked after in winter, and its gate closes when there is snow on the ground. The Stump Lake lot, across from the campground entrance, is [open all year but isn't plowed](https://bcparks.ca/alice-lake-park/)."
+    ],
+    [
+      "Footing",
+      "[BC Parks](https://bcparks.ca/alice-lake-park/) doesn't maintain the trails in winter. It warns of deep snow and ice, and strongly recommends slip-on ice spikes or snowshoes."
+    ],
+    [
+      "Daylight",
+      "In early December the sun sets at about [4:12 p.m.](https://www.timeanddate.com/astronomy/canada/squamish) in Squamish."
+    ],
+    [
+      "Driving",
+      "[Winter tires or chains](https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31) are required on the Sea to Sky Highway from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "Alice Lake Park is off Highway 99, about 8 miles (13 km) north of Squamish by BC Parks' figure. Take Alice Lake Road up to the Stump Lake lot, across from the campground entrance.",
+    "Don't park along Alice Lake Road. Cars there can be towed."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=49.7833,-123.1220",
+  "before_you_go": [
+    [
+      "Closures and advisories",
+      "Alice Lake Park, BC Parks",
+      "https://bcparks.ca/alice-lake-park/"
+    ],
+    [
+      "Printable map",
+      "Park map, BC Parks",
+      "https://nrs.objectstore.gov.bc.ca/kuwyyf/alicelake_630eab0a13.pdf?y=2025"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Stump Lake lot"
+    ],
+    [
+      0.2,
+      "Stump Lake"
+    ],
+    [
+      1.7,
+      "Side path to Fawn Lake"
+    ],
+    [
+      2.39,
+      "Edith Lake"
+    ],
+    [
+      3.0,
+      "Alice Lake"
+    ],
+    [
+      "end",
+      "Stump Lake lot"
+    ]
+  ],
+  "loop": true,
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.13538,
+      49.77121,
+      -123.09642,
+      49.79639
+    ],
+    "contour_ft": 100,
+    "labels": [
+      {
+        "text": "Stump Lake",
+        "at": [
+          -123.1212,
+          49.78905
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Fawn Lake",
+        "at": [
+          -123.1157,
+          49.7833
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Edith Lake",
+        "at": [
+          -123.1105,
+          49.7747
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Alice Lake",
+        "at": [
+          -123.1266,
+          49.7785
+        ],
+        "kind": "water"
+      }
+    ],
+    "pins": {
+      "start": [
+        -26,
+        8,
+        "end"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "",
+      "BC Parks, Alice Lake Park",
+      "https://bcparks.ca/alice-lake-park/"
+    ],
+    [
+      "",
+      "BC Parks, trails",
+      "https://bcparks.ca/alice-lake-park/hiking/"
+    ],
+    [
+      "",
+      "Explore Squamish",
+      "https://www.exploresquamish.com/trails/four-lakes-trail/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://www.timeanddate.com/astronomy/canada/squamish"
+    ]
+  ],
+  "map_name": [
+    "Four Lakes",
+    "Trail"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows the trail without snow: its photos are from 2016.",
+    "line_starts": 9.32,
+    "line_runs": 27.95,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2016: Contains information licensed under the [Open Government Licence - Squamish](https://squamish.ca/government-and-administration/maps-and-data/open-data/)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}
