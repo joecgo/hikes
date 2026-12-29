@@ -42,12 +42,26 @@ def page(title, description, body, up, image=None, address=''):
 </html>
 '''
 
+NEEDS = {   # what a trail's `needs` can name: the words, and a drawing on a 24 by 24 square
+    'snowshoes': ('Snowshoes required', '<g stroke-width="1.8" transform="rotate(16 12 12) translate(12 12) scale(.82) translate(-12 -12)"><g transform="translate(-5.7 -2.2)"><path d="M12.6 22.3c0-3.6.2-5.2 1.1-6.7 1.3-2.2 3-4.7 3-8.3 0-3.3-1.7-5.6-4.7-5.6S7.3 4 7.3 7.3c0 3.6 1.7 6.1 3 8.3.9 1.5 1.1 3.1 1.1 6.7zM7.5 5.8h9M8.3 11.3h7.4M12 1.7v4.1M12 11.3v4"/></g><g transform="translate(5.7 2.2)"><path d="M12.6 22.3c0-3.6.2-5.2 1.1-6.7 1.3-2.2 3-4.7 3-8.3 0-3.3-1.7-5.6-4.7-5.6S7.3 4 7.3 7.3c0 3.6 1.7 6.1 3 8.3.9 1.5 1.1 3.1 1.1 6.7zM7.5 5.8h9M8.3 11.3h7.4M12 1.7v4.1M12 11.3v4"/></g></g>'),
+    'ticket': ('Ticket required', '<path d="M2 6.5h20v3.3a2.2 2.2 0 0 0 0 4.4v3.3H2v-3.3a2.2 2.2 0 0 0 0-4.4zM15.5 6.5v1.8M15.5 11.1v1.8M15.5 15.7v1.8"/>'),
+    'gondola': ('Gondola ticket required', '<path d="M2 5 22 2M12 3.5v5M6.5 8.5h11A2.5 2.5 0 0 1 20 11v7.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V11a2.5 2.5 0 0 1 2.5-2.5zM4 15.5h16M9.3 8.5v7M14.7 8.5v7"/>')}
+def icon(need, words=False):
+    """the drawing with its words beside it, or with the words only for a pointer that rests on it and for screen readers"""
+    text, drawing = NEEDS[need]; drawn = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"'
+    return f'<span class="need"><svg {drawn} aria-hidden="true">{drawing}</svg>{e(text)}</span>' if words else f'<svg class="need" {drawn} role="img" aria-label="{e(text)}"><title>{e(text)}</title>{drawing}</svg>'
+def with_icons(t):
+    """the trail's name, with an icon for each thing in `needs` that stays on the line of the last word"""
+    if not t.get('needs'): return e(t['name'])
+    *first, last = t['name'].split(' ')
+    return e(' '.join(first) + ' ') + f'<span class="last">{e(last)} {"".join(icon(n) for n in t["needs"])}</span>'
+
 def card(name, t):
     credit = f'<p class="credit">{rich(t["summary_credit"])}</p>' if t.get('summary_credit') else ''
     link = f'#{name}' if preview else f'{name}/'
     picture = f'<img src="{name}/{named(f"trails/{name}/card.jpg")}" width="1280" height="600" alt="{e(t["name"])} drawn in yellow on the ground, seen from the air.">' if os.path.exists(f'{here}/trails/{name}/card.jpg') else '<p class="empty">The picture goes here.</p>'
     return f'''<li><div class="card">{picture}<div>
-  <h3><a href="{link}">{e(t['name'])}</a></h3><p class="small">{e(t['place'])}</p><p>{e(t['summary'])}</p><p class="stats">{''.join(f'<span>{e(s)}</span>' for s in t['card'])}</p></div></div>{credit}</li>'''
+  <h3><a href="{link}">{with_icons(t)}</a></h3><p class="small">{e(t['place'])}</p><p>{e(t['summary'])}</p><p class="stats">{''.join(f'<span>{e(s)}</span>' for s in t['card'])}</p></div></div>{credit}</li>'''
 
 def where(s, trails):
     """the map at the top of a section. Where two or more of its hikes sit in the part that one of the `closer` maps covers, that part gets a map of its own."""
@@ -71,16 +85,16 @@ def area_map(s, m, file, lines, trails, about, boxes=()):
     a = json.loads(read(f'areas/{file}.json')); at = lambda lon, lat: ((lon - a['west']) * a['kx'], (a['north'] - lat) * a['ky'])
     big, small = (62, 50) if boxes else (46, 36)   # beside a closer map this one is drawn smaller, so its names are larger
     wide = lambda words, size: max(map(len, words)) * size * .55
-    def put_text(words, x, place): return ''.join(f'<tspan x="{x:.0f}" dy="{"1.1em" if i else 0}">{e(w)}</tspan>' for i, w in enumerate(words)) if len(words) > 1 else e(words[0])
+    def put_text(words, x): return ''.join(f'<tspan x="{x:.0f}" dy="{"1.1em" if i else 0}">{e(w)}</tspan>' for i, w in enumerate(words)) if len(words) > 1 else e(words[0])
     taken = []   # boxes that a name may not cover
     def clash(b): return sum(max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1])) for c in taken) + 1e4 * max(0, (350 if boxes else 510) - b[0], b[2] - (1650 if boxes else 1490), 10 - b[1], b[3] - 990)
     def spot(x, y, words, size, gap, side=None):
-        """right, left, below or above the point: the side that the map's `sides` names, or the first with room"""
+        """right, left, below or above the point: the side that the map's `sides` names, or the first with room."""
         w, h, more = wide(words, size), size * (1.15 + 1.1 * (len(words) - 1)), size * 1.1 * (len(words) - 1)
         sides = [(x + gap, y + size * .35 - more / 2, 'start', x + gap), (x - gap, y + size * .35 - more / 2, 'end', x - gap - w), (x, y + gap + size * .8, 'middle', x - w / 2), (x, y - gap - size * .1 - more, 'middle', x - w / 2)]
         tx, ty, anchor, left = sides[('right', 'left', 'below', 'above').index(side)] if side else min(sides, key=lambda q: clash((q[3], q[1] - size * .85, q[3] + w, q[1] - size * .85 + h)))
         b = (left, ty - size * .85, left + w, ty - size * .85 + h); taken.append(b)
-        return f'x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anchor}">{put_text(words, tx, anchor)}', b
+        return f'x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anchor}">{put_text(words, tx)}</text>', b
     def pin(n):
         """where the hike starts, or as far along it as `pins` says, where two hikes start side by side"""
         return at(*lines[n][round(m.get('pins', {}).get(n, 0) * (len(lines[n]) - 1))][:2])
@@ -96,7 +110,7 @@ def area_map(s, m, file, lines, trails, about, boxes=()):
     frames = [(words, to, *at(*box[:2]), *at(*box[2:]), side) for words, to, box, side in boxes]; taken += [f[2:6] for f in frames]
     for words, to, l, t, r, b, side in frames:
         place, text = spot((l + r) / 2, (t + b) / 2, words, big, (r - l) / 2 + 16, side)
-        frame += f'<a href="#{to}"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><rect x="{min(l, text[0]):.0f}" y="{text[1] - 45:.0f}" width="{max(r, text[2]) - min(l, text[0]):.0f}" height="{text[3] - text[1] + 90:.0f}"/><text class="hike" {place}</text></a>'
+        frame += f'<a href="#{to}"><rect class="frame" x="{l:.0f}" y="{t:.0f}" width="{r - l:.0f}" height="{b - t:.0f}"/><rect x="{min(l, text[0]):.0f}" y="{text[1] - 45:.0f}" width="{max(r, text[2]) - min(l, text[0]):.0f}" height="{text[3] - text[1] + 90:.0f}"/><text class="hike" {place}</a>'
     hikes = ''; put = {}
     for n, (x, y) in pins.items():
         place, (l, t, r, b) = spot(x, y, title(n), big, 28, m.get('sides', {}).get(n)); put[n] = place, (min(l, x - 24), min(t, y - 24), max(r, x + 24), max(b, y + 24))
@@ -106,22 +120,26 @@ def area_map(s, m, file, lines, trails, about, boxes=()):
             if o != n and q[0] < r and q[2] > l:
                 if pins[o][1] < y: up = max(up, (q[3] + t) / 2)
                 else: down = min(down, (b + q[1]) / 2)
-        hikes += f'<a href="{"#" + n if preview else n + "/"}" aria-label="{e(trails[n]["name"])}"><rect x="{l:.0f}" y="{up:.0f}" width="{r - l:.0f}" height="{down - up:.0f}"/><polyline class="way" points="{way[n]}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{14 if boxes else 10}"/><text class="hike" {place}</text></a>'
-    names = ''.join((f'<circle class="town" cx="{x:.0f}" cy="{y:.0f}" r="7"/>' if kind == 'town' else '') + f'<text class="{kind}" {spot(x, y, words.split(chr(10)), small, (26 if boxes else 16) if kind != "water" else 0, m.get('sides', {}).get(words))[0]}</text>' for words, x, y, kind in marks)
+        hikes += f'<a href="{"#" + n if preview else n + "/"}" aria-label="{e(trails[n]["name"])}"><rect x="{l:.0f}" y="{up:.0f}" width="{r - l:.0f}" height="{down - up:.0f}"/><polyline class="way" points="{way[n]}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{14 if boxes else 10}"/><text class="hike" {place}</a>'
+    names = ''.join((f'<circle class="town" cx="{x:.0f}" cy="{y:.0f}" r="7"/>' if kind == 'town' else '') + f'<text class="{kind}" {spot(x, y, words.split(chr(10)), small, (26 if boxes else 16) if kind != "water" else 0, m.get('sides', {}).get(words))[0]}' for words, x, y, kind in marks)
     miles = 10 if m['km'] > 60 else 5 if m['km'] > 20 else 1; bar = miles * 1609.344 / m['km']; right = (370 if boxes else 530) + bar if m.get('bar') == 'left' else 1470
     return f'''<svg{' class="far"' if boxes else ''} viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" role="group" aria-label="{e(about)}">
   <path class="thin" d="{a['lines']['thin']}"/><path class="water" d="{a['lines']['water']}"/><path class="road" d="{a['lines']['road']}"/>
   {names}{frame}{hikes}<path class="bar" d="M{right - bar:.0f} 72v12h{bar:.0f}v-12"/><text x="{right - bar / 2:.0f}" y="60" text-anchor="middle">{miles} mile{'s' if miles > 1 else ''}</text>
 </svg>'''
 
+def key(s, trails):
+    used = [n for n in NEEDS if any(n in trails[x].get('needs', []) for x in s['trails'])]
+    return f'<p class="needs key">{"".join(icon(n, True) for n in used)}</p>' if used else ''
+
 def index(trails):
     return f'''<main class="wrap" id="view-hikes">
 <div class="title"><h1>{e(site['title'])}</h1><nav class="jump" aria-label="Areas">{''.join(f'<a href="#{slug(s)}">{e(s["name"])}</a>' for s in site['sections'])}</nav></div>
-{''.join(f'<section class="area" id="{slug(s)}"><h2>{e(s["name"])}</h2>{where(s, trails)}<ul class="cards">{"".join(card(n, trails[n]) for n in s["trails"])}</ul></section>' for s in site['sections'])}
+{''.join(f'<section class="area" id="{slug(s)}"><h2>{e(s["name"])}</h2>{where(s, trails)}{key(s, trails)}<ul class="cards">{"".join(card(n, trails[n]) for n in s["trails"])}</ul></section>' for s in site['sections'])}
 </main>'''
 
 def trail(name, t, base):
-    g = json.loads(read(f'trails/{name}/drawn.json')); v = t['video']; M = g['miles']; prof = g['profile']; VW, VH = g['view']
+    g = json.loads(read(f'trails/{name}/drawn.json')); v = t['video']; M = v.get('miles', g['miles']); prof = [[a * M / g['miles'], b] for a, b in g['profile']] if 'miles' in v else g['profile']; VW, VH = g['view']
     rung = 250 if g['high_ft'] - g['low_ft'] > 400 else 100; low, high = g['low_ft'] // rung * rung, -(-(g['high_ft'] + 40) // rung) * rung
     X = lambda mi: mi / M * 1000; Y = lambda ft: (high - ft) / (high - low) * 200
     ridge = 'M' + 'L'.join(f'{X(a):.1f} {Y(b):.1f}' for a, b in prof)
@@ -145,7 +163,7 @@ def trail(name, t, base):
     winter = f'''<section class="part"><h2>In winter</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}</p>' for a, b in t['winter'])}</div></section>
 ''' if t.get('winter') else ''
     return f'''<main class="wrap" id="view-{name}">
-<div class="title"><p class="back"><a href="{back}">← All hikes</a></p><h1>{e(t['name'])}</h1><p>{e(t['place'])}</p></div>
+<div class="title"><p class="back"><a href="{back}">← All hikes</a></p><h1>{e(t['name'])}</h1>{'<p class="needs">' + ''.join(icon(n, True) for n in t['needs']) + '</p>' if t.get('needs') else ''}<p>{e(t['place'])}</p></div>
 
 <figure class="flight" id="flight-{name}">
   <script type="application/json">{data}</script>

@@ -6,7 +6,8 @@
         "train-wreck",
         "nairn-falls",
         "valley-trail",
-        "function-junction"
+        "function-junction",
+        "cheakamus-river"
       ],
       "map": {
         "center": [
@@ -78,14 +79,16 @@
           "pins": {
             "valley-trail": 0.44,
             "train-wreck": 0.55,
-            "function-junction": 0.36
+            "function-junction": 0.36,
+            "cheakamus-river": 0.5
           },
           "sides": {
             "train-wreck": "below",
             "valley-trail": "left",
             "Highway 99": "above",
             "Creekside\nVillage": "right",
-            "function-junction": "below"
+            "function-junction": "below",
+            "cheakamus-river": "right"
           },
           "bar": "left",
           "name": "Creekside"

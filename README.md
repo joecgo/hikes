@@ -38,6 +38,7 @@ Replace a video in as few commits as possible: every version stays in the histor
 ## Facts
 In `about`, `credits` and `summary_credit`, `[words](https://address)` makes a link.
 `"loop": true` gives the trail's map one pin for the start and the end.
+`needs` is optional: any of `snowshoes`, `ticket` and `gondola`, for a trail that can't be walked without them. Each puts an icon beside the trail's name, and a key above the cards shows the icons in use. The drawings are in `build.py`.
 `winter` is optional: a list of [heading, words] pairs that makes an "In winter" section.
 `summary_credit` is optional: a line under the list of trails that credits the words on the trail's card.
 Each trail's `sources` list names the page behind each fact, and `checked` says when it was read.

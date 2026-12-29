@@ -1,0 +1,232 @@
+{
+  "name": "Cheakamus River Loop",
+  "place": "Whistler Interpretive Forest, Whistler, BC",
+  "destination": "Parking lot",
+  "finish": "the parking lot again",
+  "loop": true,
+  "summary": "A forest loop up one side of a canyon and back down the other, joined by a suspension bridge.",
+  "summary_credit": "Cheakamus River loop description based on [Happiest Outdoors](https://happiestoutdoors.ca/cheakamus-river-snowshoe/).",
+  "about": [
+    "This video starts at the Whistler Interpretive Forest parking lot and follows the Valley Trail toward the river. It takes the Farside Trail up the east bank, crosses a suspension bridge, and comes back down the west bank on the Riverside Trail. A road bridge leads back over the river to the Valley Trail.",
+    "The two riverside trails are narrow forest paths, with viewpoints over the canyon. The biggest hill is on the Riverside Trail, after the suspension bridge.",
+    "[Happiest Outdoors](https://happiestoutdoors.ca/cheakamus-river-snowshoe/) describes this loop as a snowshoe trip, and its route is the one shown here."
+  ],
+  "card": [
+    "4.1 mi loop",
+    "520 ft climb"
+  ],
+  "map_name": [
+    "Cheakamus",
+    "River Loop"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "4.1 mi loop",
+      "The mapped path in the video measures {miles} mi ({km} km). Happiest Outdoors gives 6.5 km."
+    ],
+    [
+      "Climb",
+      "About {climb} ft",
+      "Measured on the mapped path, which can miss small ups and downs. Happiest Outdoors gives 820 ft (250 m)."
+    ],
+    [
+      "Time",
+      "2 to 3 hours",
+      "By Happiest Outdoors' estimate."
+    ],
+    [
+      "Dogs",
+      "Allowed",
+      "Happiest Outdoors says that a leash is optional."
+    ],
+    [
+      "Bikes",
+      "Shared trail",
+      "The area has both hiking and biking trails."
+    ]
+  ],
+  "winter": [
+    [
+      "Open",
+      "The town says that its [multi-use trails](https://www.whistler.ca/parks-recreation-culture/trails/multi-use-trail-network/), which include the Interpretive Forest, can be used all year. It doesn't say that it clears them."
+    ],
+    [
+      "Finding the way",
+      "There are [few trail markers in winter](https://happiestoutdoors.ca/cheakamus-river-snowshoe/). Bring a map or a phone app that works without a signal."
+    ],
+    [
+      "Footing",
+      "The snow is [often packed down](https://www.hikeinwhistler.com/index.php/snowshoe/cheakamus-snow), so you may not need snowshoes. Wear snow boots, and bring slip-on ice spikes in case it is icy."
+    ],
+    [
+      "Canyon edges",
+      "The ground drops steeply beside the viewpoints. Deep snow on the suspension bridge can leave its [railings lower than usual](https://happiestoutdoors.ca/cheakamus-river-snowshoe/)."
+    ],
+    [
+      "Parking",
+      "The lot [may not be well plowed](https://happiestoutdoors.ca/cheakamus-river-snowshoe/), so bring a shovel."
+    ],
+    [
+      "Daylight",
+      "The sun sets at about [4:15 p.m.](https://timeanddate.com/sun/canada/whistler?month=12) in late December. Start by early afternoon at the latest."
+    ],
+    [
+      "Driving",
+      "[Winter tires](https://www.whistler.ca/news/whistler-weekly-key-updates-for-the-week-of-december-28/) are required on most BC highways from October 1 to March 31."
+    ]
+  ],
+  "getting_there": [
+    "The Whistler Interpretive Forest parking lot is just off Highway 99 on Cheakamus Lake Road, across from Function Junction. It is on the left as you leave the highway. Parking is free, and there is an outhouse.",
+    "By bus from Whistler Village, take route 10 or 20 to the first stop on Cheakamus Lake Road."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=50.0866,-123.0351",
+  "before_you_go": [
+    [
+      "Closures and warnings",
+      "Whistler advisories",
+      "https://www.whistler.ca/advisories/"
+    ],
+    [
+      "Trail map",
+      "Interpretive Forest map, Resort Municipality of Whistler",
+      "https://www.whistler.ca/wp-content/uploads/2025/Whistler-Interpretive-Forest_Pamphlet-Map_Dec.2024.pdf"
+    ],
+    [
+      "Weather",
+      "Whistler forecast, Environment Canada",
+      "https://weather.gc.ca/en/location/index.html?coords=50.12,-122.96"
+    ],
+    [
+      "Highway 99",
+      "Road conditions, DriveBC",
+      "https://www.drivebc.ca/mobile/pub/events/Highway99.html"
+    ]
+  ],
+  "stops": [
+    [
+      0,
+      "Start, Interpretive Forest lot"
+    ],
+    [
+      0.52,
+      "Farside Trail"
+    ],
+    [
+      2.07,
+      "Suspension bridge"
+    ],
+    [
+      3.65,
+      "Road bridge"
+    ],
+    [
+      "end",
+      "Back at the lot"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "note": "The video shows early summer, not winter: its photos are from 2018.",
+    "line_starts": 9.32,
+    "line_runs": 30.98,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "map": {
+    "heights": "canada",
+    "box": [
+      -123.0505,
+      50.0642,
+      -123.0135,
+      50.0882
+    ],
+    "contour_ft": 100,
+    "labels": [
+      {
+        "text": "Cheakamus River",
+        "at": [
+          -123.0265,
+          50.0655
+        ],
+        "kind": "water"
+      },
+      {
+        "text": "Farside",
+        "at": [
+          -123.0305,
+          50.0785
+        ]
+      },
+      {
+        "text": "Riverside",
+        "at": [
+          -123.0445,
+          50.0725
+        ]
+      }
+    ],
+    "pins": {
+      "start": [
+        26,
+        -8,
+        "start"
+      ]
+    },
+    "bridges": [
+      [
+        [
+          -123.032134,
+          50.06723
+        ],
+        [
+          -123.032693,
+          50.06701
+        ]
+      ],
+      [
+        [
+          -123.036839,
+          50.081052
+        ],
+        [
+          -123.036912,
+          50.081434
+        ]
+      ]
+    ]
+  },
+  "sources": [
+    [
+      "",
+      "Happiest Outdoors",
+      "https://happiestoutdoors.ca/cheakamus-river-snowshoe/"
+    ],
+    [
+      "",
+      "Hike in Whistler",
+      "https://www.hikeinwhistler.com/index.php/snowshoe/cheakamus-snow"
+    ],
+    [
+      "",
+      "Resort Municipality of Whistler",
+      "https://www.whistler.ca/parks-recreation-culture/trails/multi-use-trail-network/"
+    ],
+    [
+      "",
+      "timeanddate.com",
+      "https://timeanddate.com/sun/canada/whistler?month=12"
+    ]
+  ],
+  "credits": [
+    "Route, map lines, buildings and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos, 2018: Contains information licensed under the [Open Government Licence – Resort Municipality of Whistler](https://portal-rmow.opendata.arcgis.com/pages/policy)",
+    "Satellite color of the land farther away: Contains modified Copernicus Sentinel data 2023",
+    "Terrain, heights and contours: Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), from Natural Resources Canada's elevation models",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 28, 2026"
+}

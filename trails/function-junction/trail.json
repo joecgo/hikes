@@ -125,7 +125,8 @@
     "line_eases": [
       1.9,
       2.6
-    ]
+    ],
+    "miles": 2.92
   },
   "map": {
     "heights": "canada",
