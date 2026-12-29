@@ -154,7 +154,7 @@ def trail(name, t, base, section):
     ys = marks(500 if high - low > 800 else 250 if high - low > 500 else 100) or marks(50)
     step = .25 if M < 1.2 else .5 if M < 3.5 else 1 if M < 12 else 5
     xs = [i * step for i in range(int(M / step) + 1) if M - i * step > step * .2]
-    ends = g['route'][0], g['route'][-1]; bar = g['units_per_mile'] / 4
+    ends = g['route'][0], g['route'][-1]; bar = g['units_per_mile'] / 4; right = 60 + bar if t['map'].get('bar') == 'left' else VW - 60
     data = json.dumps(dict(profile=prof, route=g['route'], starts=v.get('line_starts'), runs=v.get('line_runs'), eases=v.get('line_eases')), separators=(',', ':'))
     finish = t.get('finish', 'the ' + t['destination'].lower())   # the end of the trail inside a sentence
     files = f'trails/{name}/'; pins = t['map'].get('pins', {}); filmed = os.path.exists(f'{here}/{files}{v["file"]}')
@@ -179,7 +179,7 @@ def trail(name, t, base, section):
       {''.join(f'<path class="grid-line" d="M0 {Y(y):.1f}H1000"/>' for y in ys)}
       <path class="under" d="{ridge}V200H0Z"/>{''.join(f'<path class="cross" d="M{X(a):.1f} {Y(feet(a)):.1f}V200"/>' for a, _ in stops[1:-1])}
       <path class="outline" d="{ridge}"/><path class="ridge" d="{ridge}"/><path class="done" clip-path="url(#clip-{name})" d="{ridge}"/></svg>
-      {''.join(f'<span class="y" style="top:{Y(y) / 2:.1f}%">{y:,} ft</span>' for y in ys)}<span class="dot" style="left:0;top:{Y(g['start_ft']) / 2:.1f}%"></span></div>
+      {''.join(f'<span class="y{" far" if y in t["map"].get("ft_right", []) else ""}" style="top:{Y(y) / 2:.1f}%">{y:,} ft</span>' for y in ys)}<span class="dot" style="left:0;top:{Y(g['start_ft']) / 2:.1f}%"></span></div>
     <div class="ticks">{''.join(f'<span{' class="last"' if x / M > .93 else ''} style="left:{x / M * 100:.1f}%">{x:g}{" mi" if x else ""}</span>' for x in xs)}</div></div>
   <div class="map"><svg viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the trail with height lines every {t['map'].get('contour_ft', 100)} feet.">
     <path class="thin" d="{g['contours']['thin']}"/><path class="bold" d="{g['contours']['bold']}"/>
@@ -188,7 +188,7 @@ def trail(name, t, base, section):
     {''.join(f'<text class="{l.get("kind", "")}" x="{l["x"]}" y="{l["y"]}">{e(l["text"])}</text>' for l in g['labels'])}
     <circle class="end" cx="{ends[0][0]}" cy="{ends[0][1]}" r="10"/><circle class="end" cx="{ends[1][0]}" cy="{ends[1][1]}" r="10"/><circle class="here" cx="{ends[0][0]}" cy="{ends[0][1]}" r="12"/>
     {pin('start', ends[0], 22, 34, 'Start and end' if t.get('loop') else 'Start')}{'' if t.get('loop') else pin('end', ends[1], 4, 50, t['destination'], 'middle')}
-    <path class="bar" d="M{VW - 60 - bar:.0f} 118v12h{bar:.0f}v-12"/><text x="{VW - 60 - bar / 2:.0f}" y="106" text-anchor="middle">¼ mi</text>
+    <path class="bar" d="M{right - bar:.0f} 118v12h{bar:.0f}v-12"/><text x="{right - bar / 2:.0f}" y="106" text-anchor="middle">¼ mi</text>
   </svg></div>
   <figcaption class="small">Tap or drag along the climb to move the video.{' ' + e(v['note']) if v.get('note') else ''}</figcaption>
 </figure>
