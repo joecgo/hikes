@@ -1,0 +1,138 @@
+{
+  "name": "Rattlesnake Ledge",
+  "place": "Rattlesnake Lake Recreation Area, King County, WA",
+  "destination": "The Ledge",
+  "finish": "the ledge",
+  "summary": "Well-built switchbacks through second-growth forest to a bare rock ledge above Rattlesnake Lake.",
+  "summary_credit": "Rattlesnake Ledge description based on the [Washington Trails Association](https://www.wta.org/go-hiking/hikes/rattlesnake-ledge).",
+  "about": [
+    "This hike starts at the Rattlesnake Lake parking lot. Long switchbacks climb through second-growth forest, past mossy boulders and a few openings over the lake.",
+    "The ledge is a large bare rock. The [Washington Trails Association](https://www.wta.org/go-hiking/hikes/rattlesnake-ledge) names Rattlesnake Lake, Mount Si, Mount Washington, Chester Morse Lake and the Cedar River watershed in the view, and says that the two higher ledges just past the junction are usually quieter.",
+    "The ledge has sheer cliffs. Walk up to it slowly, stay well back from the edge, and keep children and dogs close."
+  ],
+  "card": [
+    "4.3 mi round trip",
+    "1,210 ft climb"
+  ],
+  "facts": [
+    [
+      "Distance",
+      "4.3 mi round trip",
+      "{miles} mi each way, measured on the mapped path. The Washington Trails Association gives 4 mi in all."
+    ],
+    [
+      "Climb",
+      "1,210 ft",
+      "1,170 ft on the way there and 40 ft on the way back."
+    ],
+    [
+      "Hours",
+      "Dawn to dusk",
+      "Every day of the year."
+    ],
+    [
+      "Parking",
+      "Free",
+      "No pass needed at the lake."
+    ],
+    [
+      "Dogs",
+      "On a leash",
+      "The City of Seattle's rule."
+    ],
+    [
+      "Bikes",
+      "Not on this trail",
+      "It is for walkers only."
+    ]
+  ],
+  "winter": [
+    [
+      "Weather",
+      "[Seattle Public Utilities](https://www.seattle.gov/utilities/environment-and-conservation/our-watersheds/cedar-river-watershed/rattlesnake-ledge) says to expect winter conditions on the trail through April."
+    ]
+  ],
+  "getting_there": [
+    "From I-90, take exit 32 at North Bend and turn right onto 436th Avenue SE, which becomes Cedar Falls Road SE. Go about 4 miles to the Rattlesnake Lake parking lot on the right. There are portable toilets at the trailhead."
+  ],
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=47.4347,-121.7687",
+  "before_you_go": [
+    [
+      "Closures and rules",
+      "Rattlesnake Lake, Seattle Public Utilities",
+      "https://www.seattle.gov/utilities/environment-and-conservation/our-watersheds/cedar-river-watershed/rattlesnake-ledge"
+    ],
+    [
+      "Recent trail conditions",
+      "Trip reports, Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/rattlesnake-ledge"
+    ],
+    [
+      "Weather",
+      "National Weather Service forecast",
+      "https://forecast.weather.gov/MapClick.php?textField1=47.4359&textField2=-121.7786"
+    ]
+  ],
+  "sources": [
+    [
+      "Route, distance, view and directions",
+      "Washington Trails Association",
+      "https://www.wta.org/go-hiking/hikes/rattlesnake-ledge"
+    ],
+    [
+      "Hours, parking, dogs and bikes",
+      "Seattle Public Utilities",
+      "https://www.seattle.gov/utilities/environment-and-conservation/our-watersheds/cedar-river-watershed/rattlesnake-ledge"
+    ]
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "poster.jpg",
+    "line_starts": 9.32,
+    "line_runs": 17.42,
+    "line_eases": [
+      1.9,
+      2.6
+    ]
+  },
+  "credits": [
+    "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
+    "Aerial photos: USDA NAIP 2017, USGS The National Map",
+    "Terrain, heights and contours: USGS 3DEP",
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+  ],
+  "checked": "December 29, 2026",
+  "map": {
+    "box": [
+      -121.78986,
+      47.42778,
+      -121.76401,
+      47.44486
+    ],
+    "contour_ft": 100,
+    "labels": [
+      {
+        "text": "Rattlesnake Lake",
+        "at": [
+          -121.7768,
+          47.4303
+        ],
+        "kind": "water"
+      }
+    ]
+  },
+  "stops": [
+    [
+      0,
+      "Start, Rattlesnake Lake"
+    ],
+    [
+      2.09,
+      "Junction below the ledge"
+    ],
+    [
+      "end",
+      "Rattlesnake Ledge"
+    ]
+  ]
+}

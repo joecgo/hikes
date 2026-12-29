@@ -253,7 +253,8 @@
     {
       "name": "Near Seattle",
       "trails": [
-        "poo-poo-point"
+        "poo-poo-point",
+        "rattlesnake-ledge"
       ],
       "map": {
         "center": [
@@ -263,6 +264,7 @@
         "km": 22,
         "contour_ft": 500,
         "sides": {
+          "rattlesnake-ledge": "left",
           "poo-poo-point": "right"
         },
         "landmarks": [
@@ -286,6 +288,10 @@
           ]
         ],
         "nudge": {
+          "rattlesnake-ledge": [
+            0,
+            28
+          ],
           "poo-poo-point": [
             0,
             -12
