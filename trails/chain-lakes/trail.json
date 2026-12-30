@@ -110,11 +110,20 @@
       2.6
     ]
   },
+  "second_video": {
+    "title": "When the snow melts",
+    "file": "snow-melt-2022.mp4",
+    "poster": "snow-melt-2022.jpg",
+    "label": "Video of the snow melting off the Chain Lakes Loop from May 22 to August 30, 2022. The line along the trail turns from blue to yellow as the snow melts.",
+    "words": "This video shows when the snow melted off the trail in summer 2022. The line is blue where the trail is under snow and yellow where the snow has melted. The first stretches were melted by July 11, and the whole loop by August 10.",
+    "made_from": "It is made from 16 clear satellite pictures, blended in between. The snow melted later in 2022 than in 2021 and in 2023 to 2025. Trees can hide snow, and the video doesn't show current conditions."
+  },
   "credits": [
     "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
     "Aerial photos: USDA NAIP 2017, USGS The National Map",
     "Terrain, heights and contours: USGS 3DEP",
-    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor",
+    "Snow melt video: [Contains modified Copernicus Sentinel data 2022](https://ads.atmosphere.copernicus.eu/licences/ec-sentinel), trail © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), terrain USGS 3DEP"
   ],
   "checked": "December 29, 2026",
   "map": {

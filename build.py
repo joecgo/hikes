@@ -182,6 +182,10 @@ def trail(name, t, base, section):
     if t.get('winter_title') == 'Right now' and any(c is None for *_, c in notes): sys.exit(f'{name}: every note under "Right now" needs the date it was last checked, or "standing rule"')
     winter = f'''<section class="part"><h2>{e(t.get('winter_title', 'In winter'))}</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}{checked(name, f"{a}: {b}", c)}</p>' for a, b, c in notes)}</div></section>
 ''' if t.get('winter') else ''
+    more = t.get('second_video')   # shown under The hike; it has a player of its own and moves nothing else on the page
+    if more: more = f'''<section class="part"><h2>{e(more['title'])}</h2><div><video class="second" src="{base}{named(files + more['file'])}" poster="{base}{named(files + more['poster'])}" width="1280" height="720" controls playsinline preload="none" aria-label="{e(more['label'])}"></video>
+  <p>{rich(more['words'])}</p><p class="small">{rich(more['made_from'])}</p></div></section>
+'''
     return f'''<main class="wrap" id="view-{name}">
 <div class="title"><p class="back"><a href="{back}">← All hikes</a></p><h1>{e(t['name'])}</h1>{'<p class="needs">' + ''.join(icon(n, True) for n in t['needs']) + '</p>' if t.get('needs') else ''}<p>{e(t['place'])}</p></div>
 
@@ -213,10 +217,10 @@ def trail(name, t, base, section):
 
 <section class="part"><h2>The hike</h2><div>{''.join(f'<p>{rich(p)}{checked(name, p, d, False)}</p>' for p, d in about)}
   <ol class="stops">{''.join(f'<li><button type="button" data-flight="flight-{name}" data-part="{a / M:.4f}"><span>{a:.2f} mi</span><b>{e(b)}</b></button></li>' for a, b in stops)}</ol>
-  <p class="small">These distances are measured on the mapped path, like the ones in the video.</p></div></section>
-{winter}<section class="part"><h2>Getting there</h2><div>{''.join(f'<p>{e(p)}</p>' for p in t['getting_there'])}{ext(t['directions'], 'Directions', ' class="btn"')}</div></section>
+  <p class="small">These distances are measured on the mapped path, like the ones in the {'trail ' if more else ''}video.</p></div></section>
+{more or ''}{winter}<section class="part"><h2>Getting there</h2><div>{''.join(f'<p>{e(p)}</p>' for p in t['getting_there'])}{ext(t['directions'], 'Directions', ' class="btn"')}</div></section>
 <section class="part"><h2>Before you go</h2><ul class="links">{''.join(f'<li>{ext(u, b)}<span class="small">{e(a)}</span></li>' for a, b, u in t['before_you_go'])}</ul></section>
-<div class="credits"><p>Facts from {', '.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(b)}</a>' for _, b, u in t['sources'])}, checked {e(t['checked'])}. The video's trees are modeled, and it doesn't show today's conditions.</p>
+<div class="credits"><p>Facts from {', '.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(b)}</a>' for _, b, u in t['sources'])}, checked {e(t['checked'])}. {"The trail video's trees are modeled, and neither video shows" if more else "The video's trees are modeled, and it doesn't show"} today's conditions.</p>
   <p>{' · '.join(rich(c) for c in t['credits'])}</p></div>
 </main>'''
 
@@ -241,7 +245,7 @@ const views = [...document.querySelectorAll('main')];
 const route = () => {
   const spot = document.getElementById(location.hash.slice(1));   // a place inside a view, such as a section of the list
   const pick = views.find((v) => v.id === 'view-' + location.hash.slice(1)) || spot?.closest('main') || views[0];
-  for (const v of views) { v.hidden = v !== pick; if (v !== pick) v.querySelector('video')?.pause(); }
+  for (const v of views) { v.hidden = v !== pick; if (v !== pick) for (const x of v.querySelectorAll('video')) x.pause(); }
   if (spot) spot.scrollIntoView(); else scrollTo(0, 0);
 };
 addEventListener('hashchange', route); route();
@@ -252,7 +256,7 @@ def write(p, s):
     p = os.path.join(out, p); os.makedirs(os.path.dirname(p) or '.', exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 def media(n, t):
     os.makedirs(f'{out}/{n}', exist_ok=True)
-    for f in sorted({t['video']['file'], t['video']['poster'], 'card.jpg'}):
+    for f in sorted({t['video']['file'], t['video']['poster'], 'card.jpg', *(t['second_video'][k] for k in ('file', 'poster') if 'second_video' in t)}):
         if os.path.exists(f'{here}/trails/{n}/{f}'): shutil.copyfile(f'{here}/trails/{n}/{f}', f'{out}/{n}/{named(f"trails/{n}/{f}")}')
         else: print('missing:', f'trails/{n}/{f}')
 for n, t in trails: media(n, t)
