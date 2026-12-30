@@ -75,3 +75,9 @@ for (const flight of document.querySelectorAll('.flight')) {
   for (const s of stops) s.addEventListener('click', () => { jump(+s.dataset.part); video.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
   reach(); now();
 }
+
+// A second video fetches its length once it comes near the screen: until then, browsers ignore a press on its picture.
+const near = new IntersectionObserver((seen) => {
+  for (const { target, isIntersecting } of seen) if (isIntersecting) { target.preload = 'metadata'; near.unobserve(target); }
+}, { rootMargin: '600px' });
+for (const video of document.querySelectorAll('video.second')) near.observe(video);
