@@ -112,11 +112,11 @@
   },
   "second_video": {
     "title": "When the snow melts",
-    "file": "snow-melt-2022.mp4",
-    "poster": "snow-melt-2022.jpg",
-    "label": "Video of the snow melting off the Chain Lakes Loop from May 22 to August 30, 2022. The line along the trail turns from blue to yellow as the snow melts.",
-    "words": "This video shows when the snow melted off the trail in summer 2022. The line is blue where the trail is under snow and yellow where the snow has melted. The first stretches were melted by July 11, and the whole loop by August 10.",
-    "made_from": "It is made from 16 clear satellite pictures, blended in between. The snow melted later in 2022 than in 2021 and in 2023 to 2025. Trees can hide snow, and the video doesn't show current conditions."
+    "file": "snow-colors-2022.mp4",
+    "poster": "snow-colors-2022.jpg",
+    "label": "Video of the snow melting off the Chain Lakes Loop from May 22 to August 30, 2022. The line along the trail turns from red to yellow to blue as the snow melts.",
+    "words": "This video shows how the snow melted off the trail in summer 2022. The line is red where the snow was solid, or where there was snow on a hillside of 30 degrees or steeper. It is yellow where there was patchy snow on gentler ground, and blue where the snow had melted. The road to Artist Point [opened on July 11](https://www.mountbakerexperience.com/stories/road-to-artist-point-cleared-for-summer,860) that year.",
+    "made_from": "It is made from 16 clear satellite pictures, blended in between. The snow melted later in 2022 than in 2021 and in 2023 to 2025. The colors are an estimate. They don't show how deep or icy the snow was, trees can hide snow, and a few small patches can be left where the line is blue. The video isn't a guide to current conditions."
   },
   "credits": [
     "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
