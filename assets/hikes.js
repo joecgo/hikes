@@ -81,3 +81,28 @@ const near = new IntersectionObserver((seen) => {
   for (const { target, isIntersecting } of seen) if (isIntersecting) { target.preload = 'metadata'; near.unobserve(target); }
 }, { rootMargin: '600px' });
 for (const video of document.querySelectorAll('video.second')) near.observe(video);
+
+// Two pictures to compare: the first lies over the second, up to a line that a finger, a mouse or the arrow keys can move.
+for (const box of document.querySelectorAll('.compare')) {
+  const line = document.createElement('button'), { first, last } = box.dataset;
+  line.type = 'button'; line.className = 'line';
+  line.setAttribute('role', 'slider'); line.setAttribute('aria-label', `Compare ${first} with ${last}`);
+  line.setAttribute('aria-valuemin', 0); line.setAttribute('aria-valuemax', 100);
+  let at = 50;
+  const put = (to) => {
+    at = Math.min(Math.max(to, 0), 100);
+    box.style.setProperty('--at', at + '%');
+    box.classList.toggle('first-gone', at < 30); box.classList.toggle('last-gone', at > 70);
+    line.setAttribute('aria-valuenow', Math.round(at));
+    line.setAttribute('aria-valuetext', `${Math.round(at)}% ${first}, ${Math.round(100 - at)}% ${last}`);
+  };
+  const follow = (e) => { const r = box.getBoundingClientRect(); put((e.clientX - r.left) / r.width * 100); };
+  box.addEventListener('pointerdown', (e) => box.setPointerCapture(e.pointerId));
+  box.addEventListener('pointermove', (e) => { if (box.hasPointerCapture(e.pointerId)) follow(e); });
+  box.addEventListener('click', (e) => { if (e.detail) follow(e); }); // a tap or a press; a key press on the line has no place
+  line.addEventListener('keydown', (e) => {
+    const to = { ArrowLeft: at - 5, ArrowDown: at - 5, ArrowRight: at + 5, ArrowUp: at + 5, Home: 0, End: 100 }[e.key];
+    if (to !== undefined) { e.preventDefault(); put(to); }
+  });
+  box.append(line); box.classList.add('drag'); put(50);
+}

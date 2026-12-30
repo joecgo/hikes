@@ -120,11 +120,24 @@
       2.6
     ]
   },
+  "second_video": {
+    "title": "The glacier since 1985",
+    "file": "coleman-glacier.mp4",
+    "poster": "coleman-glacier.jpg",
+    "label": "Time-lapse of the Coleman Glacier from 1985 to 2026. A yellow line marks the edge of the ice in 1985.",
+    "words": "The low end of the Coleman Glacier has moved back about 1,900 feet since 1985. In the satellite pictures, the nearest ice to the end of this hike was about 400 feet away in 1985 and about 700 feet in 2026. The yellow line is the edge of the ice in 1985.",
+    "made_from": "It is made from satellite pictures. Each year blends the late summers around it, with the least snow kept. The last picture is a sharper one from September 16, 2026.",
+    "link": [
+      "See all of Mt. Baker's glaciers",
+      "baker-glaciers"
+    ]
+  },
   "credits": [
     "Route, map lines and water: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps",
     "Aerial photos: USDA NAIP 2017, USGS The National Map",
     "Terrain, heights and contours: USGS 3DEP",
-    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor"
+    "Tree heights, adapted: Meta and World Resources Institute, CHMv2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source imagery © 2016 Vantor",
+    "Glacier video: Landsat images courtesy of the U.S. Geological Survey; contains modified [Copernicus Sentinel data](https://ads.atmosphere.copernicus.eu/licences/ec-sentinel), 2017 to 2026"
   ],
   "checked": "December 29, 2026",
   "map": {

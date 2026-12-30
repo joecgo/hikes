@@ -183,8 +183,10 @@ def trail(name, t, base, section):
     winter = f'''<section class="part"><h2>{e(t.get('winter_title', 'In winter'))}</h2><div>{''.join(f'<p><b>{e(a)}:</b> {rich(b)}{checked(name, f"{a}: {b}", c)}</p>' for a, b, c in notes)}</div></section>
 ''' if t.get('winter') else ''
     more = t.get('second_video')   # shown under The hike; it has a player of its own and moves nothing else on the page
-    if more: more = f'''<section class="part"><h2>{e(more['title'])}</h2><div><video class="second" src="{base}{named(files + more['file'])}" poster="{base}{named(files + more['poster'])}" width="1280" height="720" controls playsinline preload="none" aria-label="{e(more['label'])}"></video>
-  <p>{rich(more['words'])}</p><p class="small">{rich(more['made_from'])}</p></div></section>
+    if more:
+        link = f'''<a class="btn" href="{'#' if preview else '../../'}{more['link'][1]}{'' if preview else '/'}">{e(more['link'][0])}</a>''' if 'link' in more else ''   # to one of the `pages`
+        more = f'''<section class="part"><h2>{e(more['title'])}</h2><div>{player(more, lambda f: base + named(files + f), name)}
+  <p>{rich(more['words'])}</p><p class="small">{rich(more['made_from'])}</p>{link}</div></section>
 '''
     return f'''<main class="wrap" id="view-{name}">
 <div class="title"><p class="back"><a href="{back}">← All hikes</a></p><h1>{e(t['name'])}</h1>{'<p class="needs">' + ''.join(icon(n, True) for n in t['needs']) + '</p>' if t.get('needs') else ''}<p>{e(t['place'])}</p></div>
@@ -224,6 +226,45 @@ def trail(name, t, base, section):
   <p>{' · '.join(rich(c) for c in t['credits'])}</p></div>
 </main>'''
 
+def stand_in(m, where):
+    """marks a picture or video in the private preview that the right one has yet to replace. The site build stops at it."""
+    if 'stand_in' not in m: return ''
+    if not preview: sys.exit(f'{where}: {m["file"] if "file" in m else "a picture"} is a stand-in. Put the right one in and take out "stand_in"')
+    return f'<p class="stand-in"><b>Draft:</b> {e(m["stand_in"])}</p>'
+
+def player(v, at, where, preload='none'):
+    """a video that moves nothing else on the page"""
+    return f'''<video class="second" src="{at(v['file'])}" poster="{at(v['poster'])}" width="1280" height="720" controls playsinline preload="{preload}" aria-label="{e(v['label'])}"></video>{stand_in(v, where)}'''
+
+def story(name, p, trails):
+    """a page of its own with a video on top, a few numbers, and parts with words, a video, a photo or a pair of pictures to compare"""
+    where = lambda f: f if f.startswith('trails/') else f'pages/{name}/{f}'   # a video that a trail's page shows too stays in that trail's folder
+    def at(f): return (('' if preview else '../hikes/') + f.split('/')[1] + '/' if f.startswith('trails/') else name + '/' if preview else '') + named(where(f))
+    def compare(c):
+        w, h = c['size']
+        pictures = ''.join(f'<div><img src="{at(f)}" width="{w}" height="{h}" alt="{e(alt)}" draggable="false"><b>{e(year)}</b></div>' for year, f, alt in c['pictures'])
+        return f'<div class="compare" data-first="{e(c["pictures"][0][0])}" data-last="{e(c["pictures"][1][0])}">{pictures}</div>{stand_in(c, name)}'
+    def photo(m):
+        w, h = m['size']
+        return f'<figure><img src="{at(m["file"])}" width="{w}" height="{h}" alt="{e(m["alt"])}"><figcaption class="small">{rich(m["caption"])}</figcaption></figure>{stand_in(m, name)}'
+    def part(x):
+        t = x.get('trail'); link = f'''<a class="btn" href="{'#' if preview else '../hikes/'}{t}{'' if preview else '/'}">{e(trails[t]['name'])} hike</a>''' if t else ''
+        return f'''<section class="part"><h2>{e(x['title'])}</h2><div>{player(x['video'], at, name) if 'video' in x else ''}{''.join(f'<p>{rich(w)}</p>' for w in x.get('words', []))}{compare(x['compare']) if 'compare' in x else ''}{photo(x['photo']) if 'photo' in x else ''}{link}</div></section>'''
+    v = p['video']
+    return f'''<main class="wrap story" id="view-{name}">
+<div class="title"><p class="back"><a href="{HOME if preview else '../'}hikes/#{p['back']}">← All hikes</a></p><h1>{e(p['title'])}</h1><p>{e(p['place'])}</p></div>
+<figure>{player(v, at, name, 'metadata')}<figcaption class="small">{e(v['caption'])}</figcaption></figure>
+<dl class="facts">{''.join(f'<div><dt class="label">{e(a)}</dt><dd class="v">{e(b)}</dd><dd class="small">{e(c)}</dd></div>' for a, b, c in p['facts'])}</dl>
+{chr(10).join(map(part, p['parts']))}
+<div class="credits"><p>{' · '.join(rich(c) for c in p['credits'])}</p></div>
+</main>'''
+
+def story_files(name, p):
+    """the page's own files, as it asks for them; those of a trail go up with that trail"""
+    media = [p['video'], *(x[k] for x in p['parts'] for k in ('video', 'photo') if k in x)]
+    files = {m[k] for m in media for k in ('file', 'poster') if k in m} | {f for x in p['parts'] if 'compare' in x for _, f, _ in x['compare']['pictures']} | {p['share']}
+    return [f for f in sorted(files) if not f.startswith('trails/') and os.path.exists(f'{here}/pages/{name}/{f}')]
+
 def extra(p, trails, base):
     """a page of its own with pictures and steps, reached only by its address"""
     def one(r):
@@ -260,10 +301,19 @@ def media(n, t):
         if os.path.exists(f'{here}/trails/{n}/{f}'): shutil.copyfile(f'{here}/trails/{n}/{f}', f'{out}/{n}/{named(f"trails/{n}/{f}")}')
         else: print('missing:', f'trails/{n}/{f}')
 for n, t in trails: media(n, t)
-if preview: write('index.html', page('Hikes', site['description'], index(dict(trails)) + ''.join(trail(n, t, n + '/', section[n]) for n, t in trails), ''))
+def stories(): return [(n, p) for n in sorted(os.listdir(f'{here}/pages')) for p in [json.loads(read(f'pages/{n}/page.json'))] if p.get('layout') == 'story']
+if preview:
+    for n, p in stories():
+        os.makedirs(f'{out}/{n}', exist_ok=True)
+        for f in story_files(n, p): shutil.copyfile(f'{here}/pages/{n}/{f}', f'{out}/{n}/{named(f"pages/{n}/{f}")}')
+    write('index.html', page('Hikes', site['description'], index(dict(trails)) + ''.join(trail(n, t, n + '/', section[n]) for n, t in trails) + ''.join(story(n, p, dict(trails)) for n, p in stories()), ''))
 else:
     for n in sorted(os.listdir(f'{here}/pages')) if top else []:
         p = json.loads(read(f'pages/{n}/page.json')); os.makedirs(f'{top}/{n}')   # stops if the site has something there already
+        if p.get('layout') == 'story':   # made to be found and shared
+            for f in story_files(n, p): shutil.copyfile(f'{here}/pages/{n}/{f}', f'{top}/{n}/{named(f"pages/{n}/{f}")}')
+            open(f'{top}/{n}/index.html', 'w', encoding='utf-8').write(page(p['title'], p['description'], story(n, p, dict(trails)), '../hikes/', f'../{n}/{named(f"pages/{n}/{p["share"]}")}', f'{n}/').replace(f'{HOME}hikes/../', HOME).replace('<meta property="og:type"', '<meta name="twitter:card" content="summary_large_image">\n<meta property="og:type"', 1))
+            continue
         shutil.copyfile(f'{here}/pages/{n}/{p["image"]}', f'{top}/{n}/{named(f"pages/{n}/{p["image"]}")}')
         words = page(f'{p["title"]} · Hikes', p['intro'], extra(p, dict(trails), lambda f: named(f'pages/{n}/{f}')), '../hikes/', address=f'{n}/')
         open(f'{top}/{n}/index.html', 'w', encoding='utf-8').write(words.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))

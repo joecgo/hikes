@@ -148,6 +148,23 @@ span.need { display: inline-flex; align-items: center; gap: 8px; white-space: no
 .links { display: grid; gap: 14px; }
 .links .small { display: block; }
 
+/* A page that tells a story: a video, a few numbers, and parts with pictures */
+.story .facts { grid-template-columns: minmax(0, 1fr); }
+.story figure { display: grid; gap: 10px; }
+.story .part img { width: 100%; height: auto; }
+.stand-in { padding: 10px 14px; font-size: 0.875rem; line-height: 1.5; border: 1px dashed var(--trail); }
+/* Two pictures with their years, one above the other. The script lays the first over the second, with a line to drag. */
+.compare { display: grid; gap: 14px; max-width: 760px; }
+.compare > div { position: relative; }
+.compare b { position: absolute; left: 12px; top: 8px; font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.2; color: var(--trail); text-shadow: 0 0 4px var(--edge), 0 0 8px var(--edge); }
+.compare b { transition: opacity 0.15s; }
+.compare.first-gone > div:first-child b, .compare.last-gone > div:nth-child(2) b { opacity: 0; }   /* no room for its name */
+.compare.drag { position: relative; display: block; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.compare.drag > div:first-child { position: absolute; inset: 0; z-index: 1; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.compare.drag > div:nth-child(2) b { left: auto; right: 12px; }
+.compare .line { position: absolute; z-index: 2; top: 0; bottom: 0; left: var(--at); width: 44px; margin-left: -22px; padding: 0; border: 0; background: linear-gradient(var(--trail), var(--trail)) center / 3px 100% no-repeat; cursor: ew-resize; }
+.compare .line::before { content: ""; position: absolute; left: 0; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: var(--trail) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23181408' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5'/%3E%3C/svg%3E") center / 28px no-repeat; box-shadow: 0 0 0 2px var(--edge); }
+
 /* A page with pictures of the way to a trail */
 .way-there img { width: 100%; height: auto; border: 1px solid var(--rule); }
 .way-there ol { list-style: decimal; margin: 24px 0 36px; padding-left: 1.4em; display: grid; gap: 8px; }
@@ -169,7 +186,7 @@ span.need { display: inline-flex; align-items: center; gap: 8px; white-space: no
   .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards > :only-child { grid-column: 1 / -1; }
-  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts, .story .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
 }
 @media (min-width: 900px) {

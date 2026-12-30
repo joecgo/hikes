@@ -36,6 +36,9 @@ GitHub refuses files over 100 MB. At these settings 36 seconds comes to about 14
 The build adds a mark to each file's name that changes with the file (`video-1a2b3c4d.mp4`), so a page saved on a phone can't play a newer video against its old timing.
 Replace a video in as few commits as possible: every version stays in the history.
 
+## Pages of their own
+Each folder in `pages` becomes a page beside the hikes, at the site's top level. With `"layout": "story"` in its `page.json` it is a page to find and share: a video on top, a few numbers, then parts with words, a video, a photo or two pictures to compare with a line to drag. `share` is the picture that a shared link shows, 1200x630. A trail's `second_video` can link to it with `"link": [words, folder]`. `"stand_in"` on a video or picture marks one that is still to be replaced: the preview says so, and the site build stops.
+
 ## Facts
 In `about`, `credits` and `summary_credit`, `[words](https://address)` makes a link.
 `"loop": true` gives the trail's map one pin for the start and the end.

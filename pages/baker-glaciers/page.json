@@ -1,0 +1,101 @@
+{
+ "layout": "story",
+ "title": "Mt. Baker glaciers, 1985 to 2026",
+ "place": "Whatcom County, Washington",
+ "description": "Watch 41 years of change in Mt. Baker's glaciers, in a time-lapse made from satellite pictures.",
+ "share": "share.jpg",
+ "back": "mt-baker",
+ "video": {
+  "file": "glaciers.mp4",
+  "poster": "glaciers.jpg",
+  "label": "Time-lapse of Mt. Baker's glaciers from 1985 to 2026: the whole mountain, then closer views of its sides, then the first and last year next to each other.",
+  "caption": "White and blue are ice and lasting snow. In the closer views, the yellow line is the edge of the ice in 1985."
+ },
+ "facts": [
+  [
+   "Easton Glacier",
+   "About 2,300 ft back",
+   "How far its low end has moved up the south side since 1985."
+  ],
+  [
+   "Coleman Glacier",
+   "About 1,900 ft back",
+   "The same measure on the north side, beside the Heliotrope Ridge trail."
+  ],
+  [
+   "Ice and lasting snow",
+   "About a quarter less",
+   "From 17.3 to 12.7 square miles on the whole mountain."
+  ]
+ ],
+ "parts": [
+  {
+   "title": "1985 and 2026",
+   "compare": {
+    "pictures": [
+     [
+      "1985",
+      "1985.jpg",
+      "Mt. Baker from above in 1985, when the ice reached farther down on all sides."
+     ],
+     [
+      "2026",
+      "2026.jpg",
+      "Mt. Baker from above in 2026. The ice is smaller all the way around, with bare rock where its edges were."
+     ]
+    ],
+    "size": [
+     930,
+     836
+    ]
+   },
+   "words": [
+    "Drag the line to compare."
+   ]
+  },
+  {
+   "title": "The Coleman Glacier",
+   "video": {
+    "file": "trails/heliotrope-ridge/coleman-glacier.mp4",
+    "poster": "trails/heliotrope-ridge/coleman-glacier.jpg",
+    "label": "Closer time-lapse of the Coleman Glacier from 1985 to 2026. A yellow line marks the edge of the ice in 1985."
+   },
+   "words": [
+    "You can see this glacier up close, because the Heliotrope Ridge hike ends at an overlook beside it. In the satellite pictures, the nearest ice to that spot was about 400 feet away in 1985 and about 700 feet in 2026.",
+    "In the 2026 pictures, the lowest piece of ice lies apart from the rest, though rock may hide ice between them. The 1,900 feet is measured to the ice above it, which is still joined to the glacier."
+   ],
+   "photo": {
+    "file": "coleman-2018.jpg",
+    "size": [
+     1600,
+     1066
+    ],
+    "alt": "Two glaciers side by side with dark rock between them, under a cloudy sky. The nearer one is full of cracks, with people small on the ice.",
+    "caption": "The Coleman Glacier in front and the Roosevelt Glacier behind, from the end of the Heliotrope Ridge trail, September 2018."
+   },
+   "trail": "heliotrope-ridge"
+  },
+  {
+   "title": "How it was made",
+   "words": [
+    "The time-lapse is made from 217 clear satellite pictures, taken between August 10 and October 5 when the least winter snow is left.",
+    "Each year's picture blends the summers around it and keeps the least snow seen at each spot. Snow that melts away in some summers drops out. Snow that lasts about seven summers in a row stays in, along with the ice.",
+    "The colors are enhanced with infrared light, so ice stands out from rock. Shaded snow also looks blue."
+   ]
+  },
+  {
+   "title": "How sure the numbers are",
+   "words": [
+    "Distances are good to about 100 feet. Ice buried under rock looks like rock from above, so it isn't counted.",
+    "The first years blend pictures taken through 1991, so the change since 1985 may be a little larger than shown.",
+    "Others have measured it too. [NASA](https://science.nasa.gov/earth/earth-observatory/todays-glacial-retreat-is-a-recent-phenomenon-153482/) found the front of the Easton Glacier about 2,000 feet farther uphill in 2024 than in 1990. These pictures give about 2,100. The [North Cascade Glacier Climate Project](https://glacierchange.blog/2023/07/26/mount-baker-glaciers-perspective-on-climate-change-1984-2022-disastrous/) found 20 percent less glacier area in 2022 than in 1984. These pictures give 18 percent."
+   ]
+  }
+ ],
+ "credits": [
+  "Landsat 5, 7 and 8 images courtesy of the U.S. Geological Survey, [free to use](https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data)",
+  "Contains modified Copernicus Sentinel data, 2017 to 2026, [Sentinel data licence](https://ads.atmosphere.copernicus.eu/licences/ec-sentinel)",
+  "Heights: USGS 3DEP",
+  "Trail: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), via Overture Maps"
+ ]
+}
