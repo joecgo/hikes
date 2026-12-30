@@ -32,7 +32,7 @@ The pages want an H.264 mp4 with its index at the front. This makes one from the
     ffmpeg -i full.mp4 -an -vf scale=1280:-2 -c:v libx264 -preset medium -crf 25 -pix_fmt yuv420p -movflags +faststart video.mp4
 
 GitHub refuses files over 100 MB. At these settings 36 seconds comes to about 14 MB. An optional `"note"` in the `video` part of `trail.json` shows a line under the video.
-`second_video` is optional: another video in a section of its own under The hike, such as the snow melt on Chain Lakes. It has a `title`, a `file`, a `poster`, a `label` for screen readers, and two paragraphs, `words` and `made_from`. Only its picture loads with the page. Its length follows when it comes near the screen, and the rest when someone plays it. The climb and map don't follow it. Its credits go in `credits`.
+`second_video` is optional: another video in a section of its own under The hike, such as the snow melt on Chain Lakes. It has a `title`, a `file`, a `poster`, a `label` for screen readers, and two paragraphs, `words` and `made_from`. An optional `photo` under them has a `file`, a `size`, an `alt` and a `caption`. Only its picture loads with the page. Its length follows when it comes near the screen, and the rest when someone plays it. The climb and map don't follow it. Its credits go in `credits`.
 The build adds a mark to each file's name that changes with the file (`video-1a2b3c4d.mp4`), so a page saved on a phone can't play a newer video against its old timing.
 Replace a video in as few commits as possible: every version stays in the history.
 

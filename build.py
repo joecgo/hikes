@@ -185,8 +185,9 @@ def trail(name, t, base, section):
     more = t.get('second_video')   # shown under The hike; it has a player of its own and moves nothing else on the page
     if more:
         link = f'''<a class="btn" href="{'#' if preview else '../../'}{more['link'][1]}{'' if preview else '/'}">{e(more['link'][0])}</a>''' if 'link' in more else ''   # to one of the `pages`
-        more = f'''<section class="part"><h2>{e(more['title'])}</h2><div>{player(more, lambda f: base + named(files + f), name)}
-  <p>{rich(more['words'])}</p><p class="small">{rich(more['made_from'])}</p>{link}</div></section>
+        at = lambda f: base + named(files + f); picture = photo(more['photo'], at, name) if 'photo' in more else ''
+        more = f'''<section class="part"><h2>{e(more['title'])}</h2><div>{player(more, at, name)}
+  <p>{rich(more['words'])}</p><p class="small">{rich(more['made_from'])}</p>{picture}{link}</div></section>
 '''
     return f'''<main class="wrap" id="view-{name}">
 <div class="title"><p class="back"><a href="{back}">← All hikes</a></p><h1>{e(t['name'])}</h1>{'<p class="needs">' + ''.join(icon(n, True) for n in t['needs']) + '</p>' if t.get('needs') else ''}<p>{e(t['place'])}</p></div>
@@ -236,20 +237,21 @@ def player(v, at, where, preload='none'):
     """a video that moves nothing else on the page"""
     return f'''<video class="second" src="{at(v['file'])}" poster="{at(v['poster'])}" width="1280" height="720" controls playsinline preload="{preload}" aria-label="{e(v['label'])}"></video>{stand_in(v, where)}'''
 
+def photo(m, at, where):
+    w, h = m['size']
+    return f'<figure class="photo"><img src="{at(m["file"])}" width="{w}" height="{h}" alt="{e(m["alt"])}"><figcaption class="small">{rich(m["caption"])}</figcaption></figure>{stand_in(m, where)}'
+
 def story(name, p, trails):
     """a page of its own with a video on top, a few numbers, and parts with words, a video, a photo or a pair of pictures to compare"""
-    where = lambda f: f if f.startswith('trails/') else f'pages/{name}/{f}'   # a video that a trail's page shows too stays in that trail's folder
+    where = lambda f: f if f.startswith('trails/') else f'pages/{name}/{f}'   # a video or photo that a trail's page shows too stays in that trail's folder
     def at(f): return (('' if preview else '../hikes/') + f.split('/')[1] + '/' if f.startswith('trails/') else name + '/' if preview else '') + named(where(f))
     def compare(c):
         w, h = c['size']
         pictures = ''.join(f'<div><img src="{at(f)}" width="{w}" height="{h}" alt="{e(alt)}" draggable="false"><b>{e(year)}</b></div>' for year, f, alt in c['pictures'])
         return f'<div class="compare" data-first="{e(c["pictures"][0][0])}" data-last="{e(c["pictures"][1][0])}">{pictures}</div>{stand_in(c, name)}'
-    def photo(m):
-        w, h = m['size']
-        return f'<figure><img src="{at(m["file"])}" width="{w}" height="{h}" alt="{e(m["alt"])}"><figcaption class="small">{rich(m["caption"])}</figcaption></figure>{stand_in(m, name)}'
     def part(x):
         t = x.get('trail'); link = f'''<a class="btn" href="{'#' if preview else '../hikes/'}{t}{'' if preview else '/'}">{e(trails[t]['name'])} hike</a>''' if t else ''
-        return f'''<section class="part"><h2>{e(x['title'])}</h2><div>{player(x['video'], at, name) if 'video' in x else ''}{''.join(f'<p>{rich(w)}</p>' for w in x.get('words', []))}{compare(x['compare']) if 'compare' in x else ''}{photo(x['photo']) if 'photo' in x else ''}{link}</div></section>'''
+        return f'''<section class="part"><h2>{e(x['title'])}</h2><div>{player(x['video'], at, name) if 'video' in x else ''}{''.join(f'<p>{rich(w)}</p>' for w in x.get('words', []))}{compare(x['compare']) if 'compare' in x else ''}{photo(x['photo'], at, name) if 'photo' in x else ''}{link}</div></section>'''
     v = p['video']
     return f'''<main class="wrap story" id="view-{name}">
 <div class="title"><p class="back"><a href="{HOME if preview else '../'}hikes/#{p['back']}">← All hikes</a></p><h1>{e(p['title'])}</h1><p>{e(p['place'])}</p></div>
@@ -297,7 +299,8 @@ def write(p, s):
     p = os.path.join(out, p); os.makedirs(os.path.dirname(p) or '.', exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 def media(n, t):
     os.makedirs(f'{out}/{n}', exist_ok=True)
-    for f in sorted({t['video']['file'], t['video']['poster'], 'card.jpg', *(t['second_video'][k] for k in ('file', 'poster') if 'second_video' in t)}):
+    more = t.get('second_video', {})
+    for f in sorted({t['video']['file'], t['video']['poster'], 'card.jpg', *(more[k] for k in ('file', 'poster') if k in more), *([more['photo']['file']] if 'photo' in more else [])}):
         if os.path.exists(f'{here}/trails/{n}/{f}'): shutil.copyfile(f'{here}/trails/{n}/{f}', f'{out}/{n}/{named(f"trails/{n}/{f}")}')
         else: print('missing:', f'trails/{n}/{f}')
 for n, t in trails: media(n, t)

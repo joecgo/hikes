@@ -150,8 +150,8 @@ span.need { display: inline-flex; align-items: center; gap: 8px; white-space: no
 
 /* A page that tells a story: a video, a few numbers, and parts with pictures */
 .story .facts { grid-template-columns: minmax(0, 1fr); }
-.story figure { display: grid; gap: 10px; }
-.story .part img { width: 100%; height: auto; }
+.story figure, .photo { display: grid; gap: 10px; }
+.story .part img, .photo img { width: 100%; height: auto; }
 .stand-in { padding: 10px 14px; font-size: 0.875rem; line-height: 1.5; border: 1px dashed var(--trail); }
 /* Two pictures with their years, one above the other. The script lays the first over the second, with a line to drag. */
 .compare { display: grid; gap: 14px; max-width: 760px; }

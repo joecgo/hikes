@@ -127,6 +127,15 @@
     "label": "Time-lapse of the Coleman Glacier from 1985 to 2026. A yellow line marks the edge of the ice in 1985.",
     "words": "The low end of the Coleman Glacier has moved back about 1,900 feet since 1985. In the satellite pictures, the nearest ice to the end of this hike was about 400 feet away in 1985 and about 700 feet in 2026. The yellow line is the edge of the ice in 1985.",
     "made_from": "It is made from satellite pictures. Each year blends the late summers around it, with the least snow kept. The last picture is a sharper one from September 16, 2026.",
+    "photo": {
+      "file": "coleman-2018.jpg",
+      "size": [
+        1600,
+        1066
+      ],
+      "alt": "Two glaciers side by side with dark rock between them, under a cloudy sky. The nearer one is full of cracks, with people small on the ice.",
+      "caption": "The Coleman Glacier in front and the Roosevelt Glacier behind, from the end of the Heliotrope Ridge trail, September 2018."
+    },
     "link": [
       "See all of Mt. Baker's glaciers",
       "baker-glaciers"
